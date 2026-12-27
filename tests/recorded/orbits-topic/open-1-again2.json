@@ -1,0 +1,20 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Split into two calls.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-a3cd8946e4ab736f",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"args\": {\"M\": \"5.972e24 kg\", \"R\": \"6.371e6 m\", \"h\": \"4.0e5 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_iss\"}, {\"args\": {\"R\": \"6.371e6 m\", \"h\": \"4.0e5 m\"}, \"fn\": \"gravity.surfaceRatio\", \"id\": \"ratio_iss\"}, {\"args\": {\"M\": \"5.972e24 kg\", \"R\": \"6.371e6 m\", \"h\": \"0 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_surf\"}, {\"args\": {\"m\": \"60 kg\", \"g\": \"$g_iss\"}, \"fn\": \"gravity.weight\", \"id\": \"W_iss\"}, {\"args\": {\"m\": \"60 kg\", \"g\": \"$g_surf\"}, \"fn\": \"gravity.weight\", \"id\": \"W_surf\"}]}"
+    }
+   }
+  ]
+ }
+}

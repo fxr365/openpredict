@@ -1,0 +1,36 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Now write the three replacement questions: warmup 1 (value), warmup 2 (change), and exit E2 (critical angle compare, without 90°).\n\nWarmup 1 prompt: \"A green laser beam passes through a glass block. Its frequency stays at 5.5×10¹⁴ Hz and its speed inside the block is 2.0×10⁸ m/s. What is the wavelength of the light inside the block?\"\nanswer_unit \"m\". wrong: [\"5.45×10⁻⁷ m\", \"1.82×10⁻⁷ m\"].\nwhy: \"Wavelength is speed divided by frequency: $(2.0 \\times 10^8)/(5.5 \\times 10^{14}) = 3.64 \\times 10^{-7}$ m.\"\n\nWarmup 2 (change): \"A light pulse passes through a plastic block at 2.0×10⁸ m/s. A lamp in front of the block sends light of frequency 5.0×10¹⁴ Hz. It is replaced by a lamp of frequency 2.5×10¹⁴ Hz, and the pulse speed inside the block is still 2.0×10⁸ m/s. By what factor does the wavelength inside the block change?\"\nquantity: \"the wavelength inside the block\".\n\nE2 prompt without 90: \"A lamp sits under the flat surface of a glass block (refractive index 1.50) with air above it. A second lamp sits under the flat surface of a water tank (refractive index 1.33) with air above it. Each beam is tilted further from the vertical normal until it can no longer leave the surface at all. Which surface has the larger critical angle from the normal?\"\nwhy: \"The larger index makes light slower, so the glass traps its beam at a smaller tilt: the glass-air surface has a critical angle of 41.8° and the water-air surface 48.8°.\" Fine, no 90.\n\nCareful, no forbidden words (\"simply\",\"obviously\",\"clearly\",\"just\"). OK.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-b71a049749587b09",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"value\", \"prompt\": \"A green laser beam passes through a glass block. Its frequency stays at 5.5×10¹⁴ Hz, and its speed inside the block is 2.0×10⁸ m/s. What is the wavelength of this light inside the block?\", \"concepts\": [\"Speed of light in a material\"], \"why\": \"Wavelength is speed divided by frequency: $(2.0 \\\\times 10^8 \\\\text{ m/s}) / (5.5 \\\\times 10^{14} \\\\text{ Hz}) = 3.64 \\\\times 10^{-7}$ m.\", \"steps\": [{\"fn\": \"waves.wavelength\", \"args\": {\"v\": \"2.0e8 m/s\", \"f\": \"5.5e14 Hz\"}}], \"wrong\": [\"5.45×10⁻⁷ m\", \"1.82×10⁻⁷ m\"], \"answer_unit\": \"m\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-b06c68f3bc1ea2b7",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"change\", \"prompt\": \"A light pulse travels through a plastic block at 2.0×10⁸ m/s. A lamp in front of the block sends light of frequency 5.0×10¹⁴ Hz. It is swapped for a lamp of frequency 2.5×10¹⁴ Hz, and the speed of the pulse inside the block is still 2.0×10⁸ m/s. By what factor does the wavelength inside the block change?\", \"concepts\": [\"Speed of light in a material\"], \"why\": \"With the speed fixed, halving the frequency doubles the wavelength: from 4.00×10⁻⁷ m to 8.00×10⁻⁷ m.\", \"before\": [{\"fn\": \"waves.wavelength\", \"args\": {\"v\": \"2.0e8 m/s\", \"f\": \"5.0e14 Hz\"}}], \"after\": [{\"fn\": \"waves.wavelength\", \"args\": {\"v\": \"2.0e8 m/s\", \"f\": \"2.5e14 Hz\"}}], \"quantity\": \"the wavelength inside the block\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-8d902711684fdae7",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"compare\", \"prompt\": \"A lamp sits under the flat surface of a glass block (refractive index 1.50) with air above it. A second lamp sits under the flat surface of a water tank (refractive index 1.33) with air above it. Each beam is tilted further from the vertical normal until it can no longer leave the surface at all. Which surface has the larger critical angle from the normal?\", \"concepts\": [\"Critical angle\", \"Total internal reflection\", \"Refractive index\"], \"why\": \"The bigger index means slower light and a smaller tilt is enough to trap the beam: the glass-air surface has a critical angle of 41.8°, the water-air surface 48.8°.\", \"a\": [{\"fn\": \"waves.criticalAngle\", \"args\": {\"n2\": \"1.00\", \"n1\": \"1.50\"}}], \"b\": [{\"fn\": \"waves.criticalAngle\", \"args\": {\"n2\": \"1.00\", \"n1\": \"1.33\"}}], \"options\": {\"a_bigger\": \"the glass-air surface has the larger critical angle\", \"same\": \"both surfaces have the same critical angle\", \"b_bigger\": \"the water-air surface has the larger critical angle\"}}"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Done. Finish part.\n\nprecheck: cq1, cq11, cq2\nwarmup: cq12, cq4\nexit: cq7, cq5\nlater: cq8, cq9\nrefreshers: ratios, scientific notation.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-86595b728912b482",
+    "type": "function",
+    "function": {
+     "name": "finish_part",
+     "arguments": "{\"precheck\": [\"cq1\", \"cq11\", \"cq2\"], \"warmup\": [\"cq12\", \"cq4\"], \"exit\": [\"cq7\", \"cq5\"], \"later\": [\"cq8\", \"cq9\"], \"refreshers\": [\"scientific notation\", \"ratios\"]}"
+    }
+   }
+  ]
+ }
+}

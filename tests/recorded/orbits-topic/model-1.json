@@ -1,0 +1,28 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Let me check units with a different form for G: maybe \"N*m^2/kg^2\".",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-89d5652fe79c5290",
+    "type": "function",
+    "function": {
+     "name": "check_units",
+     "arguments": "{\"equation\": \"v = sqrt(G*M/r)\", \"units\": {\"v\": \"m/s\", \"G\": \"N*m^2/kg^2\", \"M\": \"kg\", \"r\": \"m\"}}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-9427eba7208b81f9",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.972e24 kg\", \"R\": \"6.371e6 m\", \"h\": \"20000e3 m\"}}, {\"fs\": \"gravity.surfaceRatio\", \"fn\": \"gravity.surfaceRatio\", \"args\": {\"R\": \"6.371e6 m\", \"h\": \"10000e3 m\"}}, {\"fn\": \"gravity.field\", \"args\": {\"M\": \"5.972e24 kg\", \"r\": \"6.371e6 m\"}}]}"
+    }
+   }
+  ]
+ }
+}

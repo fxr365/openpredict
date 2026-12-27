@@ -1,0 +1,251 @@
+import { defineArea } from "./engine";
+import { CONST } from "./constants";
+
+const G = CONST.G.value;
+const M: [string, string, number, number] = ["mass of the central body", "kg", 1e10, 1e36];
+const m: [string, string, number, number] = ["mass of the object", "kg", 1e-31, 1e28];
+const r: [string, string, number, number] = ["distance from the centre", "m", 1, 1e14];
+
+/** Adds up force × distance in small steps, which is the long way to get gravitational energy. */
+const work = (M: number, m: number, r1: number, r2: number) => {
+  const n = 2000, ratio = (r2 / r1) ** (1 / n);
+  let sum = 0;
+  for (let i = 0, a = r1; i < n; i++) {
+    const b = a * ratio, mid = Math.sqrt(a * b);
+    sum += ((G * M * m) / mid ** 2) * (b - a);
+    a = b;
+  }
+  return sum;
+};
+
+export const gravity = defineArea("gravity", {
+  force: {
+    title: "Gravitational force between two masses",
+    eq: "Fg = G*m1*m2/r^2",
+    in: { m1: ["first mass", "kg", 1e-31, 1e36], m2: ["second mass", "kg", 1e-31, 1e36], r: ["distance between centres", "m", 1e-15, 1e22] },
+    use: ["G"],
+    out: ["gravitational force", "N"],
+    idea: "Every mass pulls on every other mass. The pull grows with both masses and falls with the square of the distance between centres.",
+  },
+  field: {
+    title: "Gravitational field strength at a distance",
+    eq: "g = G*M/r^2",
+    in: { M, r },
+    use: ["G"],
+    out: ["gravitational field strength", "N/kg"],
+    idea: "Field strength is the pull on each kilogram. It depends on the central mass and the distance from its centre, and not on what you put there.",
+  },
+  fieldAtAltitude: {
+    title: "Gravitational field strength at a height above a surface",
+    eq: "g = G*M/(R+h)^2",
+    in: { M, R: ["radius of the body", "m", 1e3, 1e12], h: ["height above the surface", "m", 0, 1e12] },
+    use: ["G"],
+    out: ["gravitational field strength", "N/kg"],
+    idea: "Distance is measured from the centre of the body, so add its radius to the height.",
+    slips: [["g = G*M/h^2", "the distance must be from the centre, so add the radius to the height"], ["g = G*M/R^2", "this is the value at the surface, not at the height"]],
+  },
+  surfaceRatio: {
+    title: "Field at a height compared with the surface",
+    eq: "ratio = (R/(R+h))^2",
+    in: { R: ["radius of the body", "m", 1e3, 1e12], h: ["height above the surface", "m", 0, 1e12] },
+    out: ["fraction of the surface field", ""],
+    idea: "The field follows an inverse-square rule, so compare the two distances from the centre and square the ratio.",
+  },
+  weight: {
+    title: "Weight in a gravitational field",
+    eq: "Fg = m*g",
+    in: { m, g: ["field strength", "N/kg", 0, 1e4] },
+    out: ["weight", "N"],
+    idea: "The field strength says how many newtons act on each kilogram, so multiply it by the mass.",
+  },
+  fieldFromForce: {
+    title: "Field strength from the force on a mass",
+    eq: "g = Fg/m",
+    in: { Fg: ["gravitational force", "N", 0, 1e30], m },
+    out: ["gravitational field strength", "N/kg"],
+    idea: "Field strength is force per kilogram.",
+  },
+  zeroFieldPoint: {
+    title: "Where two masses' fields cancel",
+    eq: "x = d/(1+sqrt(m2/m1))",
+    in: { d: ["distance between centres", "m", 1, 1e14], m1: ["mass at x = 0", "kg", 1, 1e36], m2: ["mass at x = d", "kg", 1, 1e36] },
+    out: ["distance from the first mass", "m"],
+    idea: "Between two masses the fields point opposite ways. They cancel where their sizes match, which is nearer the smaller mass.",
+    check: ({ d, m1, m2 }) => { let a = 0, b = d; for (let i = 0; i < 80; i++) { const x = (a + b) / 2; if (m1 / x ** 2 > m2 / (d - x) ** 2) a = x; else b = x; } return a; },
+  },
+  orbitSpeed: {
+    title: "Speed of a circular orbit",
+    eq: "v = sqrt(G*M/r)",
+    in: { M, r },
+    use: ["G"],
+    out: ["orbital speed", "m/s"],
+    idea: "In a circular orbit, gravity is the only force and it supplies exactly the centripetal force. The satellite's own mass cancels.",
+    slips: [["v = sqrt(2*G*M/r)", "this is escape speed, not orbital speed"]],
+    check: ({ M, r }) => Math.sqrt(((G * M) / r ** 2) * r),
+  },
+  orbitPeriod: {
+    title: "Period of a circular orbit",
+    eq: "T = 2*pi*sqrt(r^3/(G*M))",
+    in: { M, r },
+    use: ["G"],
+    out: ["orbital period", "s"],
+    idea: "The period is the distance around the orbit divided by the orbital speed. That gives Kepler's third law.",
+    check: ({ M, r }) => (2 * Math.PI * r) / Math.sqrt((G * M) / r),
+  },
+  orbitRadius: {
+    title: "Orbit radius from the period",
+    eq: "r = (G*M*T^2/(4*pi^2))^(1/3)",
+    in: { M, T: ["orbital period", "s", 1, 1e12] },
+    use: ["G"],
+    out: ["orbit radius", "m"],
+    idea: "Kepler's third law links the period squared to the radius cubed, so rearrange it for the radius.",
+  },
+  centralMass: {
+    title: "Mass of a body from something orbiting it",
+    eq: "M = 4*pi^2*r^3/(G*T^2)",
+    in: { r, T: ["orbital period", "s", 1, 1e12] },
+    use: ["G"],
+    out: ["mass of the central body", "kg"],
+    idea: "The orbit's size and period fix the mass at its centre. The orbiting object's mass doesn't matter.",
+  },
+  keplerPeriod: {
+    title: "Comparing two orbits round the same body",
+    eq: "T2 = T1*(r2/r1)^(3/2)",
+    in: { T1: ["first period", "s", 1, 1e12], r1: ["first radius", "m", 1, 1e14], r2: ["second radius", "m", 1, 1e14] },
+    out: ["second period", "s"],
+    idea: "For orbits round the same body, the period squared grows in step with the radius cubed.",
+    check: ({ T1, r1, r2 }) => T1 * Math.sqrt((r2 / r1) ** 3),
+  },
+  potentialEnergy: {
+    title: "Gravitational potential energy (zero at infinity)",
+    eq: "Eg = -G*M*m/r",
+    in: { M, m, r },
+    use: ["G"],
+    out: ["gravitational potential energy", "J"],
+    signs: ["above the zero level", "below the zero level, so the object is bound"],
+    idea: "With zero chosen infinitely far away, an object nearer in has less than zero, so the energy is negative.",
+    slips: [["Eg = G*M*m/r", "potential energy measured from infinity is negative", "sign"], ["Eg = -G*M*m/r^2", "energy goes with 1/r. The 1/r² rule is for force"]],
+    check: ({ M, m, r }) => -work(M, m, r, r * 1e7),
+  },
+  energyToMove: {
+    title: "Energy needed to move between two distances",
+    eq: "dE = G*M*m*(1/r1-1/r2)",
+    in: { M, m, r1: ["starting distance from the centre", "m", 1, 1e14], r2: ["final distance from the centre", "m", 1, 1e14] },
+    use: ["G"],
+    out: ["change in gravitational potential energy", "J"],
+    signs: ["energy must be added", "energy is released"],
+    idea: "The pull weakens with distance, so mgh overestimates over long climbs. Subtract the potential energies instead.",
+    check: ({ M, m, r1, r2 }) => (r1 === r2 ? 0 : work(M, m, r1, r2)),
+  },
+  energyNearSurface: {
+    title: "Potential energy change over a small height",
+    eq: "dE = m*g*h",
+    in: { m, g: ["field strength", "N/kg", 0, 1e4], h: ["change in height", "m", -1e7, 1e7] },
+    out: ["change in gravitational potential energy", "J"],
+    idea: "Over a small height the field hardly changes, so the energy is weight times height.",
+  },
+  escapeSpeed: {
+    title: "Escape speed",
+    eq: "v = sqrt(2*G*M/r)",
+    in: { M, r },
+    use: ["G"],
+    out: ["escape speed", "m/s"],
+    idea: "To escape, kinetic energy must at least cancel the negative potential energy, so the total reaches zero.",
+    slips: [["v = sqrt(G*M/r)", "this is the orbital speed, not the escape speed"]],
+    check: ({ M, r }) => Math.sqrt(2 * work(M, 1, r, r * 1e7)),
+  },
+  orbitTotalEnergy: {
+    title: "Total energy of a circular orbit",
+    eq: "E = -G*M*m/(2*r)",
+    in: { M, m, r },
+    use: ["G"],
+    out: ["total energy", "J"],
+    idea: "In a circular orbit the kinetic energy is half the size of the potential energy, so the total is half the potential energy and still negative.",
+    check: ({ M, m, r }) => 0.5 * m * ((G * M) / r) - (G * M * m) / r,
+  },
+  orbitKineticEnergy: {
+    title: "Kinetic energy in a circular orbit",
+    eq: "Ek = G*M*m/(2*r)",
+    in: { M, m, r },
+    use: ["G"],
+    out: ["kinetic energy", "J"],
+    idea: "Put the orbital speed into ½mv². Lower orbits are faster, so they have more kinetic energy.",
+  },
+  speedAfterFall: {
+    title: "Speed after falling between two distances",
+    eq: "v2 = sqrt(v1^2+2*G*M*(1/r2-1/r1))",
+    in: { v1: ["starting speed", "m/s", 0, 1e7], M, r1: ["starting distance from the centre", "m", 1, 1e14], r2: ["final distance from the centre", "m", 1, 1e14] },
+    use: ["G"],
+    out: ["final speed", "m/s"],
+    idea: "With only gravity acting, kinetic plus potential energy stays the same.",
+  },
+  massFromWeight: {
+    title: "Mass from weight",
+    eq: "m = Fg/g",
+    in: { Fg: ["weight", "N", 0, 1e30], g: ["field strength", "N/kg", 1e-9, 1e4] },
+    out: ["mass", "kg"],
+    idea: "The field gives the pull on each kilogram, so divide the weight by it.",
+  },
+  scaledField: {
+    title: "Surface field of a world compared with another",
+    eq: "g2 = g1*Mr/Rr^2",
+    in: { g1: ["surface field of the first world", "N/kg", 0, 1e4], Mr: ["mass, as a multiple of the first", "", 1e-6, 1e9], Rr: ["radius, as a multiple of the first", "", 1e-6, 1e9] },
+    out: ["surface field of the second world", "N/kg"],
+    idea: "The field grows in step with the mass and falls with the square of the radius, so G and the actual masses cancel.",
+  },
+  netFieldBetween: {
+    title: "Net gravitational field between two bodies",
+    eq: "gnet = G*M1/r1^2-G*M2/r2^2",
+    in: { M1: ["mass of the first body", "kg", 1, 1e36], r1: ["distance to the first body's centre", "m", 1, 1e14], M2: ["mass of the second body", "kg", 1, 1e36], r2: ["distance to the second body's centre", "m", 1, 1e14] },
+    use: ["G"],
+    out: ["net gravitational field", "N/kg"],
+    signs: ["toward the first body", "toward the second body"],
+    idea: "Between two bodies the two fields point opposite ways, so subtract their sizes.",
+  },
+  energyToOrbit: {
+    title: "Energy to put a satellite from rest on the ground into a circular orbit",
+    eq: "dE = G*M*m*(1/R-1/(2*r))",
+    in: { M, m, R: ["radius of the body", "m", 1, 1e14], r: ["orbit radius", "m", 1, 1e14] },
+    use: ["G"],
+    out: ["energy needed", "J"],
+    idea: "Compare total energies. On the ground it is −GMm/R, and in orbit it is −GMm/(2r). The rocket has to supply the difference.",
+    slips: [["dE = G*M*m*(1/R-1/r)", "this only lifts it to that height. It also needs kinetic energy to stay in orbit"]],
+    check: ({ M, m, R, r }) => work(M, m, R, r) + 0.5 * m * ((G * M) / r),
+  },
+  centreDistance: {
+    title: "Distance from the centre of a body",
+    eq: "r = R+h",
+    in: { R: ["radius of the body", "m", 1e3, 1e12], h: ["height above the surface", "m", 0, 1e12] },
+    out: ["distance from the centre", "m"],
+    idea: "Gravity acts as if all the mass were at the centre, so distance is measured from there. Add the radius to the height.",
+    slips: [["r = h", "distance is measured from the centre, so add the radius to the height"]],
+  },
+  speedToReach: {
+    title: "Launch speed needed to reach a distance",
+    eq: "v = sqrt(2*G*M*(1/r1-1/r2))",
+    in: { M, r1: ["starting distance from the centre", "m", 1, 1e14], r2: ["greatest distance from the centre", "m", 1, 1e14] },
+    use: ["G"],
+    out: ["launch speed", "m/s"],
+    idea: "At the top all the kinetic energy has become potential energy. Set ½mv² equal to the potential energy gained, and the object's mass cancels.",
+    check: ({ M, r1, r2 }) => Math.sqrt(2 * work(M, 1, r1, r2)),
+  },
+  totalEnergy: {
+    title: "Total energy of a moving object near a body",
+    eq: "E = 1/2*m*v^2-G*M*m/r",
+    in: { m, v: ["speed", "m/s", 0, 1e7], M, r },
+    use: ["G"],
+    out: ["total energy", "J"],
+    signs: ["above zero, so it can escape", "below zero, so it is bound"],
+    idea: "Add the kinetic energy to the potential energy, which is negative. The sign of the total tells you whether the object can escape.",
+    slips: [["E = 1/2*m*v^2+G*M*m/r", "the potential energy is negative, so it lowers the total", "sign"]],
+  },
+  bindingEnergy: {
+    title: "Extra energy a satellite in a circular orbit needs to escape",
+    eq: "Eb = G*M*m/(2*r)",
+    in: { M, m, r },
+    use: ["G"],
+    out: ["binding energy", "J"],
+    idea: "To escape, the total energy must reach zero. In a circular orbit the total is −GMm/(2r), so that much has to be added.",
+    check: ({ M, m, r }) => (G * M * m) / r - 0.5 * m * ((G * M) / r),
+  },
+});

@@ -1,0 +1,1812 @@
+{
+ "version": 1,
+ "id": "test-refraction-photo",
+ "createdAt": 1766700000000,
+ "source": {
+  "kind": "photo"
+ },
+ "plan": {
+  "title": "Refraction: bending at a boundary by speed change",
+  "area": "waves",
+  "mainIdea": "When light crosses a boundary into a medium where its speed is different, it changes direction at the surface; the size of the bend is set by Snell's law, n1 sin θ1 = n2 sin θ2, with both angles measured from the normal. Slower light bends toward the normal, faster light bends away from it.",
+  "needs": [
+   "Light travels in straight lines in one medium",
+   "A wave's speed depends on the medium (v = fλ)",
+   "How to measure an angle from the normal",
+   "Multiplying and dividing, and finding the sine of an angle"
+  ],
+  "ideas": [
+   "Refraction",
+   "Refractive index",
+   "Speed of light in a material",
+   "Normal line",
+   "Angle from the normal",
+   "Snell's law",
+   "Critical angle",
+   "Total internal reflection"
+  ],
+  "equations": [
+   {
+    "equation": "n = c / v",
+    "units": {
+     "c": "m/s",
+     "n": "unitless",
+     "v": "m/s"
+    }
+   },
+   {
+    "equation": "n1 * sin(theta1) = n2 * sin(theta2)",
+    "units": {
+     "n1": "unitless",
+     "n2": "unitless",
+     "theta1": "degrees",
+     "theta2": "degrees"
+    }
+   }
+  ],
+  "misconception": {
+   "wrong": "Bending is caused by the material being heavier or denser than the one the light came from, so a beam leaving water into air keeps bending toward the normal just as it did going in.",
+   "right": "Bending is caused by the change in speed at the boundary. Entering a slower medium (higher n) bends the ray toward the normal; entering a faster medium (lower n) bends it away from the normal, so water to air bends the opposite way to air to water."
+  },
+  "situation": "A lamp on the bottom of a pool shines a narrow beam up so it hits the flat water surface at about 40° from the vertical. Someone who thinks bending always goes toward the normal predicts the beam leaves the surface steeper, closer to vertical. Predict which way it really leaves, and what happens if you tilt the lamp so the beam hits the surface at a much shallower angle.",
+  "functions": [
+   "waves.lightSpeedInMaterial",
+   "waves.refraction",
+   "waves.criticalAngle"
+  ],
+  "templates": [
+   "refraction"
+  ],
+  "notCovered": [],
+  "level": "senior high school"
+ },
+ "status": "calculated",
+ "open": {
+  "question": "oq1",
+  "view": "ov1",
+  "explanation": {
+   "plain": "The beam in the water meets the surface 40° from the normal, and it does not come out steeper. It leaves into the air at 58.7° from the normal, lying flatter and further from the vertical. What decides the bend is speed: the light crawls at 2.26×10⁸ m/s in water and travels at 3.00×10⁸ m/s in air, and a beam that gets faster at a surface swings away from the normal. Send the beam the other way, from air into water at 40°, and it slows down and ends at 28.9°, pulled in toward the normal. Same surface, opposite bend, because the speed changes the other way round.",
+   "course": "Take the water as medium 1 and the air as medium 2: $n_1 = 1.33$, $\\theta_1 = 40^\\circ$, $n_2 = 1.00$. Snell's law, $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$, gives $\\sin\\theta_2 = \\frac{1.33 \\sin 40^\\circ}{1.00} = 0.855$, so $\\theta_2 = 58.7^\\circ$. Because $n_2 < n_1$, the ray bends away from the normal: 58.7° from it instead of 40°. The speed follows $v = c/n$: 2.26×10⁸ m/s in the water and 3.00×10⁸ m/s in the air, so $v_2 > v_1$. For the reversed crossing, air into water at 40° from the normal, the same law gives 28.9°, toward the normal, because there the light slows down. Tilt the lamp so the beam hits the surface at a shallow angle and the outgoing angle climbs fast: 45° in gives 70.1° out, and 48° in gives 81.3° out. At 48.8° the formula asks for $\\sin\\theta_2$ greater than 1, no light enters the air, and the whole beam is reflected back into the pool.",
+   "deeper": "Snell's law follows from matching wavefronts along the surface. In a time $t$ one part of a wavefront travels $v_1 t$ in the first medium while the neighbouring part travels $v_2 t$ in the second. The trace of the wavefront along the boundary must have the same spacing on both sides, $\\lambda_1/\\sin\\theta_1 = \\lambda_2/\\sin\\theta_2$. Frequency does not change across the boundary, so $\\lambda = v/f$ and $v_1/\\sin\\theta_1 = v_2/\\sin\\theta_2$; with $n = c/v$ this becomes $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$. The equation is symmetric in the two media, so nothing in it prefers one direction: only the sign of the speed change sets which way the ray leans. Head on, at 0° from the normal, nothing bends; equal indices bend nothing either. Leaving a slower medium, $\\theta_2 = \\arcsin(n_1 \\sin\\theta_1 / n_2)$ climbs quickly: 40° gives 58.7°, 45° gives 70.1°, 48° gives 81.3°, and at 48.8° the ratio passes 1, no transmitted wave exists, and total internal reflection takes over. The ray picture is an idealisation: the index depends on wavelength, so white light fans into colours; the index varies sharply near absorption bands; and a beam narrower than a wavelength no longer follows a single straight ray."
+  },
+  "students": [
+   {
+    "name": "Nadia",
+    "picks": "v1.03",
+    "says": "The light is the slow one while it is in the water, so crossing into air lets it speed up. Light that speeds up at a surface splays away from the vertical, and a beam leaving the water at 40° opens out to about 59°."
+   },
+   {
+    "name": "Tomas",
+    "picks": "v0.504",
+    "says": "It is the same water surface either way, and crossing water pulls a beam in toward the normal, which is what turned 40° into 29° in our notes. So this beam also leaves at 29° and rises more steeply into the air above the pool."
+   }
+  ]
+ },
+ "model": {
+  "wrongIdea": "Light bends because the material it enters is heavier or denser than the one it left, and the bend always goes the same way: toward the normal. So a beam going from air into water turns in toward the vertical, and the same beam leaving water for air keeps turning in toward the vertical too. The denser the material, the harder the pull toward the normal.",
+  "contradiction": "Follow the beam from the lamp in the pool: it meets the surface at 40° from the normal and leaves into the air at 58.7°, further from the normal than it was in the water. The bend has reversed. And of two beams that both leave for air at 40° from the normal, the glass one (index 1.50) leaves at 74.6° while the water one (1.33) leaves at 58.7° — the higher index gives the bigger angle, not the smaller one.",
+  "contradictionQuestion": "mq1",
+  "model": {
+   "plain": "Light runs at its top speed in air and slower in water or glass. When a beam crosses into a material where it moves more slowly, it swings toward the normal line drawn through the surface. When it crosses into a material where it moves faster, it swings away from the normal line. So a beam going down into water closes in on the normal, and the same beam climbing back out of water opens away from it: the two bends undo each other. How far it turns depends on how much the speed changes, not on how heavy the material feels.",
+   "course": "Each material has a refractive index $n = c/v$, where $c = 3.0 \\times 10^8$ m/s is the speed of light in vacuum and $v$ is its speed in the material. Air has 1.00, water 1.33 ($v = 2.26 \\times 10^8$ m/s) and glass 1.50 ($v = 2.00 \\times 10^8$ m/s). At the boundary, Snell's law holds: $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$, with both angles measured from the normal, the line perpendicular to the surface. A beam leaving water for air at 40° leaves at 58.7°, while a beam entering water from air at 40° goes to 28.9°; the direction of the bend flips with the direction of travel. Going from a higher index to a lower one, the largest angle that still gets out is the critical angle $\\theta_c = \\arcsin(n_2/n_1)$: 48.8° for water into air, 41.8° for glass into air. Past that angle the ray is totally internally reflected.",
+   "deeper": "Snell's law comes from the wave picture. While a wavefront crosses the boundary, the part already in the new material travels at a different speed, so the crests must turn to stay joined along the surface: $\\sin\\theta_1/v_1 = \\sin\\theta_2/v_2$. The frequency is unchanged, so the wavelength changes with the speed ($v = f\\lambda$), and multiplying through by $c$ gives $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$. Limiting cases: at $\\theta_1 = 0$ there is no bend at all; a small change of $n$ gives a small bend; and the ray bends by exactly the same amount backwards if the light travels the other way, because the equation is symmetric. When $n_1 > n_2$ and $\\sin\\theta_1 > n_2/n_1$ there is no real $\\theta_2$ at all, so nothing leaves the surface: total internal reflection, which is how an optical fibre holds light inside. The model assumes a flat boundary, a single frequency and an isotropic, non-absorbing material; it breaks down at a rough surface, in absorbing media, and because $n$ depends slightly on colour, which is what spreads white light into a spectrum."
+  },
+  "diagram": "mv2",
+  "graph": "mv3",
+  "activity": "mq2",
+  "experiment": "mq3",
+  "equation": {
+   "text": "n1 * sin(theta1) = n2 * sin(theta2)",
+   "latex": "n_{1} \\sin\\left(\\theta_{1}\\right) = n_{2} \\sin\\left(\\theta_{2}\\right)",
+   "symbols": [
+    {
+     "symbol": "n1",
+     "meaning": "refractive index of the material the light comes from (also n = c/v)",
+     "unit": "no unit",
+     "latex": "n_{1}"
+    },
+    {
+     "symbol": "theta1",
+     "meaning": "angle the incoming ray makes with the normal",
+     "unit": "deg",
+     "latex": "\\theta_{1}"
+    },
+    {
+     "symbol": "n2",
+     "meaning": "refractive index of the material the light enters",
+     "unit": "no unit",
+     "latex": "n_{2}"
+    },
+    {
+     "symbol": "theta2",
+     "meaning": "angle the ray makes with the normal after the boundary",
+     "unit": "deg",
+     "latex": "\\theta_{2}"
+    },
+    {
+     "symbol": "c",
+     "meaning": "speed of light in vacuum, 3.0×10⁸",
+     "unit": "m/s",
+     "latex": "c"
+    },
+    {
+     "symbol": "v",
+     "meaning": "speed of light in the material",
+     "unit": "m/s",
+     "latex": "v"
+    }
+   ]
+  }
+ },
+ "practice": {
+  "worked": "pq1",
+  "whys": [
+   {
+    "step": 0,
+    "ask": "Why do we work with the sine of the angle instead of dividing 35° by 1.52?",
+    "answer": "Snell's law relates the sines of the angles measured from the normal: 1.00 × sin 35° = 1.52 × sin θ₂. Rearranging gives sin θ₂ = sin 35°/1.52, and only then do we take the inverse sine to get 22.2°."
+   },
+   {
+    "step": 0,
+    "ask": "Why is the angle inside the glass smaller than the 35° in air?",
+    "answer": "Glass has the larger refractive index, so light travels slower in it. Slowing down at the boundary turns the ray toward the normal, which means a smaller angle from the normal."
+   }
+  ],
+  "faded": "pq2",
+  "full": "pq3",
+  "extra": "pq4",
+  "transfer": "pq5"
+ },
+ "checks": {
+  "precheck": [
+   "cq1",
+   "cq2",
+   "cq3"
+  ],
+  "warmup": [
+   "cq7",
+   "cq8"
+  ],
+  "exit": [
+   "cq4",
+   "cq9"
+  ],
+  "later": [
+   "cq5",
+   "cq6"
+  ],
+  "refreshers": [
+   "scientific notation",
+   "rearranging equations"
+  ]
+ },
+ "views": {
+  "ov1": {
+   "kind": "sim",
+   "id": "ov1",
+   "template": "refraction",
+   "settings": {
+    "angle": 40,
+    "n1": 1.33,
+    "n2": 1
+   },
+   "controls": [
+    "angle",
+    "n2"
+   ],
+   "show": [
+    "angles",
+    "reflected"
+   ],
+   "readouts": [
+    "out",
+    "crit",
+    "v2"
+   ],
+   "ask": "Water is the top half here and air the bottom half, so the beam crosses downwards. Start at 40° from the normal and watch the ray. Then sweep the angle from the normal up towards 80°: at what angle does the beam stop coming out?"
+  },
+  "mv1": {
+   "kind": "experiment",
+   "id": "mv1",
+   "template": "refraction",
+   "settings": {
+    "angle": 25,
+    "n1": 1,
+    "n2": 1.45
+   },
+   "change": [
+    "angle"
+   ],
+   "measure": "out",
+   "hidden": "n2",
+   "spread": 0.03,
+   "ask": "Air (refractive index 1.00) is above the surface. Below it is a clear liquid whose refractive index is not shown. Take readings of the Angle after the boundary at several values of the Angle from the normal, and work out the refractive index of the liquid."
+  },
+  "mv2": {
+   "kind": "still",
+   "id": "mv2",
+   "template": "refraction",
+   "settings": {
+    "angle": 40,
+    "n1": 1.33,
+    "n2": 1
+   },
+   "show": [
+    "angles"
+   ],
+   "ask": "The water (index 1.33) is above the surface and the air (1.00) is below, so the beam goes down from water into air. It meets the surface at 40° from the normal. Why is the angle in the air bigger than the angle in the water?"
+  },
+  "mv3": {
+   "kind": "graph",
+   "id": "mv3",
+   "fn": "waves.refraction",
+   "x": "theta1",
+   "from": 0,
+   "to": 0.83775804095728,
+   "args": {
+    "n1": "1.33",
+    "n2": "1.00"
+   },
+   "sliders": [],
+   "ask": "Light goes from water (1.33) into air (1.00). Sketch the Angle after the boundary against the Angle from the normal. Does the curve sit above or below the line where the two angles would be equal?"
+  },
+  "mv4": {
+   "kind": "sim",
+   "id": "mv4",
+   "template": "refraction",
+   "settings": {
+    "angle": 20,
+    "n1": 1.33,
+    "n2": 1
+   },
+   "controls": [
+    "angle"
+   ],
+   "show": [
+    "angles"
+   ],
+   "readouts": [
+    "out",
+    "crit"
+   ],
+   "ask": "Water (1.33) is above the surface and air (1.00) is below it, so the beam leaves the water for air. Drag the Angle from the normal upward and watch the Angle after the boundary. Does the beam in the air stay closer to the normal or move further away?"
+  }
+ },
+ "questions": {
+  "oq1": {
+   "id": "oq1",
+   "spec": {
+    "type": "value",
+    "prompt": "A lamp on the floor of a pool shines a narrow beam up through still water and hits the flat surface at 40° from the vertical normal. From there the beam leaves the water into the air above. The water has refractive index 1.33 and the air 1.00. Pick the angle the beam makes with the normal once it is in the air.",
+    "concepts": [
+     "Refraction",
+     "Refractive index",
+     "Snell's law"
+    ],
+    "why": "The light moves faster in air (3.00×10⁸ m/s) than in water (2.26×10⁸ m/s), so leaving the water the beam turns away from the normal. Snell's law gives $\\sin\\theta_2 = 1.33\\sin 40^\\circ / 1.00$, so $\\theta_2 = 58.7^\\circ$, further from the normal than the 40° it had in the water.",
+    "view": "ov1",
+    "misconception": true,
+    "hint": "Ask yourself whether the light speeds up or slows down as it leaves the water, and which way that turns the beam.",
+    "steps": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.33",
+       "theta1": "0.6981 rad",
+       "n2": "1.00"
+      }
+     }
+    ],
+    "wrong": [
+     "28.9 deg",
+     "40 deg",
+     "75 deg"
+    ],
+    "answer_unit": "deg",
+    "tempting": "28.9 deg"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v0.504",
+      "text": "29°"
+     },
+     {
+      "key": "v0.698",
+      "text": "40°"
+     },
+     {
+      "key": "v1.03",
+      "text": "59°"
+     },
+     {
+      "key": "v1.31",
+      "text": "75°"
+     }
+    ],
+    "correct": "v1.03",
+    "temptingKey": "v0.504",
+    "answer": "58.7°"
+   }
+  },
+  "pq1": {
+   "id": "pq1",
+   "spec": {
+    "type": "calculate",
+    "prompt": "In an optics lab, Tomás sends a narrow laser beam through air (refractive index 1.00) onto the flat front face of a glass block (refractive index 1.52). At the face, the beam makes 35° with the normal. Find the angle the beam makes with the normal inside the glass. Give your answer in degrees.",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Angle from the normal"
+    ],
+    "why": "Snell's law gives $1.00 \\times \\sin 35° = 1.52 \\times \\sin \\theta_2$, so $\\sin \\theta_2 = \\sin 35° / 1.52$ and $\\theta_2 = 22.2°$. Glass is the slower medium, so the ray bends toward the normal and the angle shrinks from 35° to 22.2°.",
+    "hint": "Write Snell's law with air as medium 1 and glass as medium 2, then solve for the sine of the unknown angle.",
+    "steps": [
+     {
+      "id": "theta_glass",
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "35 deg",
+       "n2": "1.52"
+      }
+     }
+    ],
+    "answer_unit": "deg"
+   },
+   "solved": {
+    "answer": "22.2°",
+    "work": [
+     {
+      "idea": "Light bends toward the normal when it slows down, and away when it speeds up.",
+      "symbolic": "theta2 = asin(n1*sin(theta1)/n2)",
+      "filled": "theta2 = asin((1.00) * sin((35 deg)) / (1.52))",
+      "result": "theta2 = 22.2°",
+      "latex": "\\theta_{2} = \\arcsin\\left(\\frac{n_{1} \\sin\\left(\\theta_{1}\\right)}{n_{2}}\\right)",
+      "filledLatex": "\\theta_{2} = \\arcsin\\left(\\frac{1.00 \\allowbreak \\sin\\left(35^\\circ\\right)}{1.52}\\right)",
+      "resultLatex": "\\theta_{2} = 22.2^\\circ"
+     }
+    ]
+   }
+  },
+  "pq2": {
+   "id": "pq2",
+   "spec": {
+    "type": "calculate",
+    "prompt": "At a winter festival, a lamp in air (refractive index 1.00) shines a thin beam at the flat, polished face of a clear ice block (refractive index 1.31). The beam meets the face at 50° from the normal. Find the angle the beam makes with the normal inside the ice. Give your answer in degrees.",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Refractive index"
+    ],
+    "why": "$1.00 \\times \\sin 50° = 1.31 \\times \\sin \\theta_2$, so $\\sin \\theta_2 = \\sin 50°/1.31$ and $\\theta_2 = 35.8°$. Ice is slower than air, so the beam bends toward the normal.",
+    "hint": "The two media are air and ice. Multiply the sine of 50° by 1.00 and divide by 1.31, then take the inverse sine.",
+    "steps": [
+     {
+      "id": "theta_ice",
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "50 deg",
+       "n2": "1.31"
+      }
+     }
+    ],
+    "answer_unit": "deg"
+   },
+   "solved": {
+    "answer": "35.8°",
+    "work": [
+     {
+      "idea": "Light bends toward the normal when it slows down, and away when it speeds up.",
+      "symbolic": "theta2 = asin(n1*sin(theta1)/n2)",
+      "filled": "theta2 = asin((1.00) * sin((50 deg)) / (1.31))",
+      "result": "theta2 = 35.8°",
+      "latex": "\\theta_{2} = \\arcsin\\left(\\frac{n_{1} \\sin\\left(\\theta_{1}\\right)}{n_{2}}\\right)",
+      "filledLatex": "\\theta_{2} = \\arcsin\\left(\\frac{1.00 \\allowbreak \\sin\\left(50^\\circ\\right)}{1.31}\\right)",
+      "resultLatex": "\\theta_{2} = 35.8^\\circ"
+     }
+    ]
+   }
+  },
+  "pq3": {
+   "id": "pq3",
+   "spec": {
+    "type": "calculate",
+    "prompt": "A food chemist uses a thin laser beam in air (refractive index 1.00) to probe a rectangular tank holding two flat, parallel layers: cooking oil of refractive index 1.47 on top, and water of refractive index 1.33 underneath. The beam meets the oil surface at 55° from the normal. Find the angle the beam makes with the normal once it is in the water. Give your answer in degrees.",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Angle from the normal"
+    ],
+    "why": "First crossing (air to oil): $\\sin \\theta = \\sin 55°/1.47$, giving 33.9° in the oil. Second crossing (oil to water): $1.47 \\sin 33.9° = 1.33 \\sin \\theta$, giving 38.0° in the water. Water is faster than oil, so the beam bends away from the normal at the second boundary, undoing part of the first bend.",
+    "hint": "The beam bends twice, once at each flat boundary. Work through the oil layer first, then treat the oil angle as the incoming angle for the oil–water boundary.",
+    "steps": [
+     {
+      "id": "theta_oil",
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "55 deg",
+       "n2": "1.47"
+      }
+     },
+     {
+      "id": "theta_water",
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.47",
+       "theta1": "$theta_oil",
+       "n2": "1.33"
+      }
+     }
+    ],
+    "answer_unit": "deg"
+   },
+   "solved": {
+    "answer": "38.0°",
+    "work": [
+     {
+      "idea": "Light bends toward the normal when it slows down, and away when it speeds up.",
+      "symbolic": "theta2 = asin(n1*sin(theta1)/n2)",
+      "filled": "theta2 = asin((1.00) * sin((55 deg)) / (1.47))",
+      "result": "theta2 = 33.9°",
+      "latex": "\\theta_{2} = \\arcsin\\left(\\frac{n_{1} \\sin\\left(\\theta_{1}\\right)}{n_{2}}\\right)",
+      "filledLatex": "\\theta_{2} = \\arcsin\\left(\\frac{1.00 \\allowbreak \\sin\\left(55^\\circ\\right)}{1.47}\\right)",
+      "resultLatex": "\\theta_{2} = 33.9^\\circ"
+     },
+     {
+      "idea": "Light bends toward the normal when it slows down, and away when it speeds up.",
+      "symbolic": "theta2 = asin(n1*sin(theta1)/n2)",
+      "filled": "theta2 = asin((1.47) * sin((33.87°)) / (1.33))",
+      "result": "theta2 = 38.0°",
+      "latex": "\\theta_{2} = \\arcsin\\left(\\frac{n_{1} \\sin\\left(\\theta_{1}\\right)}{n_{2}}\\right)",
+      "filledLatex": "\\theta_{2} = \\arcsin\\left(\\frac{1.47 \\allowbreak \\sin\\left(33.87^\\circ\\right)}{1.33}\\right)",
+      "resultLatex": "\\theta_{2} = 38.0^\\circ"
+     }
+    ]
+   }
+  },
+  "pq4": {
+   "id": "pq4",
+   "spec": {
+    "type": "rank",
+    "prompt": "Four narrow beams travel inside water (refractive index 1.33) and each meets a flat boundary at 30° from the normal. One beam passes into air (refractive index 1.00). One passes into ice (refractive index 1.31). One passes into glass (refractive index 1.50). One passes into diamond (refractive index 2.42). Put the beams in order of the angle each one then makes with the normal, smallest angle first.",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Refractive index"
+    ],
+    "why": "The beam that enters the fastest medium leaves the normal the furthest: air gives 41.7°, ice 30.5°, glass 26.3°, diamond 15.9°. Leaving water for air does not keep bending toward the normal, it reverses the bend, because the light speeds up there.",
+    "misconception": true,
+    "hint": "Compare the refractive index of each new material with the 1.33 of water. A larger index means slower light and a smaller angle; a smaller index means faster light and a larger angle.",
+    "items": [
+     {
+      "label": "Beam entering air",
+      "steps": [
+       {
+        "fn": "waves.refraction",
+        "args": {
+         "n1": "1.33",
+         "theta1": "30 deg",
+         "n2": "1.00"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Beam entering ice",
+      "steps": [
+       {
+        "fn": "waves.refraction",
+        "args": {
+         "n1": "1.33",
+         "theta1": "30 deg",
+         "n2": "1.31"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Beam entering glass",
+      "steps": [
+       {
+        "fn": "waves.refraction",
+        "args": {
+         "n1": "1.33",
+         "theta1": "30 deg",
+         "n2": "1.50"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Beam entering diamond",
+      "steps": [
+       {
+        "fn": "waves.refraction",
+        "args": {
+         "n1": "1.33",
+         "theta1": "30 deg",
+         "n2": "2.42"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "solved": {
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ],
+    "answer": "15.9°, 26.3°, 30.5°, 41.7°"
+   }
+  },
+  "pq5": {
+   "id": "pq5",
+   "spec": {
+    "type": "calculate",
+    "prompt": "A museum display uses a clear acrylic rod of refractive index 1.49 with air (refractive index 1.00) all around it. A red laser beam of wavelength 650 nm travels along inside the rod and strikes a flat side wall from the inside. Find the smallest angle from the normal at which the beam can strike the wall and still stay inside the rod. Give your answer in degrees.",
+    "concepts": [
+     "Critical angle",
+     "Total internal reflection",
+     "Refraction"
+    ],
+    "why": "At this limiting angle the beam would leave along the wall itself, so the angle in the air is a right angle and its sine equals 1. Then Snell's law reads $1.49 \\sin \\theta = 1.00$, which gives $\\theta = 42.2°$. At any larger angle from the normal the beam stays inside the rod.",
+    "steps": [
+     {
+      "fn": "waves.criticalAngle",
+      "args": {
+       "n1": "1.49",
+       "n2": "1.00"
+      }
+     }
+    ],
+    "answer_unit": "deg",
+    "extra_info": "The laser's wavelength, 650 nm, has no effect on the answer: the bend at the boundary depends only on the refractive indices of acrylic and air."
+   },
+   "solved": {
+    "answer": "42.2°",
+    "work": [
+     {
+      "idea": "At the critical angle the refracted ray runs along the surface. Beyond it, all the light reflects.",
+      "symbolic": "thetac = asin(n2/n1)",
+      "filled": "thetac = asin((1.00) / (1.49))",
+      "result": "thetac = 42.2°",
+      "latex": "\\theta_{c} = \\arcsin\\left(\\frac{n_{2}}{n_{1}}\\right)",
+      "filledLatex": "\\theta_{c} = \\arcsin\\left(\\frac{1.00}{1.49}\\right)",
+      "resultLatex": "\\theta_{c} = 42.2^\\circ"
+     }
+    ]
+   }
+  },
+  "mq1": {
+   "id": "mq1",
+   "spec": {
+    "type": "compare",
+    "prompt": "Two narrow beams each travel up a transparent block and meet a flat horizontal surface from below, with air (refractive index 1.00) above the surface. The beam in the glass block travels in glass of refractive index 1.50. The beam in the tank travels in water of refractive index 1.33. Each beam meets the surface at 40° from the normal. Which beam makes the larger angle with the normal once it is out in the air?",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Refractive index"
+    ],
+    "why": "Both beams are leaving a slower material for a faster one, so both bend away from the normal. The glass has the larger refractive index, so light in it is slowed most and bends away most: the glass beam leaves at 74.6° and the water beam at 58.7°.",
+    "misconception": true,
+    "hint": "Light is going from a slower material into a faster one in both cases. Which way does the bend go when the light speeds up?",
+    "a": [
+     {
+      "id": "glassbeam",
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.50",
+       "theta1": "40 deg",
+       "n2": "1.00"
+      }
+     }
+    ],
+    "b": [
+     {
+      "id": "waterbeam",
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.33",
+       "theta1": "40 deg",
+       "n2": "1.00"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "The beam leaving the glass block leaves at the larger angle.",
+     "same": "Both beams leave at the same angle.",
+     "b_bigger": "The beam leaving the water tank leaves at the larger angle."
+    },
+    "tempting": "b_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "The beam leaving the glass block leaves at the larger angle."
+     },
+     {
+      "key": "same",
+      "text": "Both beams leave at the same angle."
+     },
+     {
+      "key": "b_bigger",
+      "text": "The beam leaving the water tank leaves at the larger angle."
+     }
+    ],
+    "correct": "a_bigger",
+    "temptingKey": "b_bigger",
+    "answer": "74.6° and 58.7°"
+   }
+  },
+  "mq2": {
+   "id": "mq2",
+   "spec": {
+    "type": "set",
+    "prompt": "Water (refractive index 1.33) is above the surface and air (refractive index 1.00) is below it, so the beam travels from water into air. Using the Angle from the normal slider, find the setting where the Angle after the boundary reads 70°.",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Angle from the normal"
+    ],
+    "why": "At an Angle from the normal of 45° the beam in the air sits at 70.1°. The beam speeds up as it leaves the water, so it turns away from the normal and the angle in the air is always the larger of the two.",
+    "view": "mv4",
+    "misconception": true,
+    "hint": "The angle in the air has to grow past the angle in the water, so the Angle from the normal must be a good deal below 70°.",
+    "controls": [
+     "angle"
+    ],
+    "readout": "out",
+    "goal": "70 deg"
+   },
+   "solved": {
+    "goal": {
+     "readout": "out",
+     "value": 1.221730476396,
+     "tolerance": 0.053790100463287915,
+     "example": {
+      "angle": 45,
+      "n1": 1.33,
+      "n2": 1,
+      "up": 0
+     }
+    },
+    "answer": "Angle from the normal: 45.0°"
+   }
+  },
+  "mq3": {
+   "id": "mq3",
+   "spec": {
+    "type": "measure",
+    "prompt": "Air (refractive index 1.00) is above the flat surface. Below it is a clear liquid whose refractive index is not shown. Take readings of the Angle after the boundary at several values of the Angle from the normal, then work out the refractive index of the liquid.",
+    "concepts": [
+     "Refractive index",
+     "Snell's law",
+     "Refraction"
+    ],
+    "why": "For every reading, the sine of the Angle from the normal divided by the sine of the Angle after the boundary gives the same number. Because the light started in air with refractive index 1.00, that number is the refractive index of the liquid.",
+    "view": "mv1",
+    "misconception": true,
+    "hint": "The angles are measured from the normal, not from the surface. Compare the sines, not the angles themselves."
+   },
+   "solved": {
+    "hidden": {
+     "param": "n2",
+     "value": 1.45,
+     "unit": ""
+    },
+    "answer": "1.45"
+   }
+  },
+  "cq1": {
+   "id": "cq1",
+   "spec": {
+    "type": "value",
+    "prompt": "A lifeguard's waterproof torch shines a beam from the air into a calm swimming pool. The beam meets the water surface at 30° from the vertical normal. Air has refractive index 1.00 and the pool water 1.33. What angle does the beam make with the normal once it is in the water?",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Angle from the normal"
+    ],
+    "why": "Water is the slower material, so the beam turns toward the normal: $1.00 \\times \\sin 30° = 1.33 \\times \\sin\\theta_2$ gives 22.1°.",
+    "steps": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "30 deg",
+       "n2": "1.33"
+      }
+     }
+    ],
+    "wrong": [
+     "41.7 deg",
+     "30 deg"
+    ],
+    "answer_unit": "deg"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v0.385",
+      "text": "22°"
+     },
+     {
+      "key": "v0.524",
+      "text": "30°"
+     },
+     {
+      "key": "v0.728",
+      "text": "42°"
+     }
+    ],
+    "correct": "v0.385",
+    "answer": "22.1°"
+   }
+  },
+  "cq2": {
+   "id": "cq2",
+   "spec": {
+    "type": "compare",
+    "prompt": "Two beams come in from the air at 45° from the normal. The first beam enters a glass block of refractive index 1.50. The second beam enters a tank of water of refractive index 1.33. Both beams end up inside their material. Which beam makes the larger angle with the normal after it has crossed the surface?",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Refractive index"
+    ],
+    "why": "Both materials are slower than air, so both beams turn toward the normal. The glass has the larger index, so its beam turns more: 28.1° in the glass and 32.1° in the water.",
+    "a": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "45 deg",
+       "n2": "1.50"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "45 deg",
+       "n2": "1.33"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the beam in the glass block is further from the normal",
+     "same": "both beams are the same angle from the normal",
+     "b_bigger": "the beam in the tank of water is further from the normal"
+    }
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the beam in the glass block is further from the normal"
+     },
+     {
+      "key": "same",
+      "text": "both beams are the same angle from the normal"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the beam in the tank of water is further from the normal"
+     }
+    ],
+    "correct": "b_bigger",
+    "answer": "28.1° and 32.1°"
+   }
+  },
+  "cq3": {
+   "id": "cq3",
+   "spec": {
+    "type": "compare",
+    "prompt": "In a harbour, one beam travels through the air and hits the flat surface of the water at 40° from the normal, going in. A second beam comes up from under the water and hits the same kind of surface at 40° from the normal, going out into the air. Air has refractive index 1.00 and the water 1.33. Which beam makes the larger angle with the normal after it has crossed the surface?",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Angle from the normal"
+    ],
+    "why": "Light is slower in water, so going in it turns toward the normal, to 28.9°. Coming out into the faster air it turns away from the normal, to 58.7°.",
+    "misconception": true,
+    "a": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "40 deg",
+       "n2": "1.33"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.33",
+       "theta1": "40 deg",
+       "n2": "1.00"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the beam that goes from the air into the water is further from the normal",
+     "same": "both beams end up the same angle from the normal",
+     "b_bigger": "the beam that comes out of the water into the air is further from the normal"
+    },
+    "tempting": "a_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the beam that goes from the air into the water is further from the normal"
+     },
+     {
+      "key": "same",
+      "text": "both beams end up the same angle from the normal"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the beam that comes out of the water into the air is further from the normal"
+     }
+    ],
+    "correct": "b_bigger",
+    "temptingKey": "a_bigger",
+    "answer": "28.9° and 58.7°"
+   }
+  },
+  "cq4": {
+   "id": "cq4",
+   "spec": {
+    "type": "compare",
+    "prompt": "A narrow red beam travels through air (refractive index 1.00) and strikes the flat face of a glass block (refractive index 1.50) at 25° from the normal. In a second set-up, the same beam travels inside the glass and meets the flat glass-air face at 25° from the normal, heading out. Which beam makes the larger angle with the normal after it has crossed the face?",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Refractive index"
+    ],
+    "why": "Going into the slower glass the beam turns toward the normal, to 16.4°. Leaving the glass for the faster air it turns away from the normal, to 39.3°.",
+    "misconception": true,
+    "a": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "25 deg",
+       "n2": "1.50"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.50",
+       "theta1": "25 deg",
+       "n2": "1.00"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the beam going from the air into the glass is further from the normal",
+     "same": "both beams end up the same angle from the normal",
+     "b_bigger": "the beam coming out of the glass into the air is further from the normal"
+    },
+    "tempting": "a_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the beam going from the air into the glass is further from the normal"
+     },
+     {
+      "key": "same",
+      "text": "both beams end up the same angle from the normal"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the beam coming out of the glass into the air is further from the normal"
+     }
+    ],
+    "correct": "b_bigger",
+    "temptingKey": "a_bigger",
+    "answer": "16.4° and 39.3°"
+   }
+  },
+  "cq5": {
+   "id": "cq5",
+   "spec": {
+    "type": "compare",
+    "prompt": "A laser in air (refractive index 1.00) hits the still surface of a bottle of cooking oil (refractive index 1.45) at 30° from the normal. In a second test the beam starts inside the oil and reaches the flat oil-air surface at 30° from the normal, heading out into the air. Which beam ends up further from the normal after it has crossed the surface?",
+    "concepts": [
+     "Refraction",
+     "Snell's law",
+     "Angle from the normal"
+    ],
+    "why": "The oil is the slower material, so entering it the beam turns toward the normal, to 20.2°. Leaving the oil for the faster air it turns away from the normal, to 46.5°.",
+    "misconception": true,
+    "a": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.00",
+       "theta1": "30 deg",
+       "n2": "1.45"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "waves.refraction",
+      "args": {
+       "n1": "1.45",
+       "theta1": "30 deg",
+       "n2": "1.00"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the beam going from the air into the oil is further from the normal",
+     "same": "both beams end up the same angle from the normal",
+     "b_bigger": "the beam coming out of the oil into the air is further from the normal"
+    },
+    "tempting": "a_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the beam going from the air into the oil is further from the normal"
+     },
+     {
+      "key": "same",
+      "text": "both beams end up the same angle from the normal"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the beam coming out of the oil into the air is further from the normal"
+     }
+    ],
+    "correct": "b_bigger",
+    "temptingKey": "a_bigger",
+    "answer": "20.2° and 46.5°"
+   }
+  },
+  "cq6": {
+   "id": "cq6",
+   "spec": {
+    "type": "value",
+    "prompt": "A light pulse travels along the glass core of a fibre-optic cable. The core has refractive index 1.48. Take the speed of light in vacuum as $3.0 \\times 10^8$ m/s. How fast does the pulse travel in the core?",
+    "concepts": [
+     "Speed of light in a material",
+     "Refractive index"
+    ],
+    "why": "The index compares the vacuum speed with the speed in the material: $v = \\frac{c}{n} = \\frac{3.0 \\times 10^8}{1.48} = 2.03 \\times 10^8$ m/s.",
+    "steps": [
+     {
+      "fn": "waves.lightSpeedInMaterial",
+      "args": {
+       "n": "1.48"
+      }
+     }
+    ],
+    "wrong": [
+     "1.50×10⁸ m/s",
+     "1.00×10⁸ m/s"
+    ],
+    "answer_unit": "m/s"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v100000000",
+      "text": "1.0×10⁸ m/s"
+     },
+     {
+      "key": "v150000000",
+      "text": "1.5×10⁸ m/s"
+     },
+     {
+      "key": "v203000000",
+      "text": "2.0×10⁸ m/s"
+     }
+    ],
+    "correct": "v203000000",
+    "answer": "2.03×10⁸ m/s"
+   }
+  },
+  "cq7": {
+   "id": "cq7",
+   "spec": {
+    "type": "value",
+    "prompt": "A green laser beam passes through a glass block. Its frequency stays at 5.5×10¹⁴ Hz, and its speed inside the block is 2.0×10⁸ m/s. What is the wavelength of this light inside the block?",
+    "concepts": [
+     "Speed of light in a material"
+    ],
+    "why": "Wavelength is speed divided by frequency: $(2.0 \\times 10^8 \\text{ m/s}) / (5.5 \\times 10^{14} \\text{ Hz}) = 3.64 \\times 10^{-7}$ m.",
+    "steps": [
+     {
+      "fn": "waves.wavelength",
+      "args": {
+       "v": "2.0e8 m/s",
+       "f": "5.5e14 Hz"
+      }
+     }
+    ],
+    "wrong": [
+     "5.45×10⁻⁷ m",
+     "1.82×10⁻⁷ m"
+    ],
+    "answer_unit": "m"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v1.82e-7",
+      "text": "1.8×10⁻⁷ m"
+     },
+     {
+      "key": "v3.64e-7",
+      "text": "3.6×10⁻⁷ m"
+     },
+     {
+      "key": "v5.45e-7",
+      "text": "5.4×10⁻⁷ m"
+     }
+    ],
+    "correct": "v3.64e-7",
+    "answer": "3.64×10⁻⁷ m"
+   }
+  },
+  "cq8": {
+   "id": "cq8",
+   "spec": {
+    "type": "change",
+    "prompt": "A light pulse travels through a plastic block at 2.0×10⁸ m/s. A lamp in front of the block sends light of frequency 5.0×10¹⁴ Hz. It is swapped for a lamp of frequency 2.5×10¹⁴ Hz, and the speed of the pulse inside the block is still 2.0×10⁸ m/s. By what factor does the wavelength inside the block change?",
+    "concepts": [
+     "Speed of light in a material"
+    ],
+    "why": "With the speed fixed, halving the frequency doubles the wavelength: from 4.00×10⁻⁷ m to 8.00×10⁻⁷ m.",
+    "before": [
+     {
+      "fn": "waves.wavelength",
+      "args": {
+       "v": "2.0e8 m/s",
+       "f": "5.0e14 Hz"
+      }
+     }
+    ],
+    "after": [
+     {
+      "fn": "waves.wavelength",
+      "args": {
+       "v": "2.0e8 m/s",
+       "f": "2.5e14 Hz"
+      }
+     }
+    ],
+    "quantity": "the wavelength inside the block"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "x0.5",
+      "text": "The wavelength inside the block halves"
+     },
+     {
+      "key": "x1",
+      "text": "The wavelength inside the block stays the same"
+     },
+     {
+      "key": "x1.41",
+      "text": "The wavelength inside the block becomes 1.4 times as large"
+     },
+     {
+      "key": "x2",
+      "text": "The wavelength inside the block doubles"
+     }
+    ],
+    "correct": "x2",
+    "answer": "4.00×10⁻⁷ m to 8.00×10⁻⁷ m"
+   }
+  },
+  "cq9": {
+   "id": "cq9",
+   "spec": {
+    "type": "compare",
+    "prompt": "A lamp sits under the flat surface of a glass block (refractive index 1.50) with air above it. A second lamp sits under the flat surface of a water tank (refractive index 1.33) with air above it. Each beam is tilted further from the vertical normal until it can no longer leave the surface at all. Which surface has the larger critical angle from the normal?",
+    "concepts": [
+     "Critical angle",
+     "Total internal reflection",
+     "Refractive index"
+    ],
+    "why": "The bigger index means slower light and a smaller tilt is enough to trap the beam: the glass-air surface has a critical angle of 41.8°, the water-air surface 48.8°.",
+    "a": [
+     {
+      "fn": "waves.criticalAngle",
+      "args": {
+       "n2": "1.00",
+       "n1": "1.50"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "waves.criticalAngle",
+      "args": {
+       "n2": "1.00",
+       "n1": "1.33"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the glass-air surface has the larger critical angle",
+     "same": "both surfaces have the same critical angle",
+     "b_bigger": "the water-air surface has the larger critical angle"
+    }
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the glass-air surface has the larger critical angle"
+     },
+     {
+      "key": "same",
+      "text": "both surfaces have the same critical angle"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the water-air surface has the larger critical angle"
+     }
+    ],
+    "correct": "b_bigger",
+    "answer": "41.8° and 48.8°"
+   }
+  }
+ },
+ "calcs": [
+  [
+   {
+    "id": "vw",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "1.33"
+    }
+   },
+   {
+    "id": "vair",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "1.00"
+    }
+   },
+   {
+    "id": "out40",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "theta1": "0.6981 rad",
+     "n2": "1.00"
+    }
+   },
+   {
+    "id": "in40",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "0.6981 rad",
+     "n2": "1.33"
+    }
+   },
+   {
+    "id": "crit",
+    "fn": "waves.criticalAngle",
+    "args": {
+     "n2": "1.00",
+     "n1": "1.33"
+    }
+   }
+  ],
+  [
+   {
+    "id": "out45",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "theta1": "0.7854 rad",
+     "n2": "1.00"
+    }
+   },
+   {
+    "id": "out48",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "theta1": "0.8378 rad",
+     "n2": "1.00"
+    }
+   }
+  ],
+  [
+   {
+    "id": "theta_glass",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "35 deg",
+     "n2": "1.52"
+    }
+   }
+  ],
+  [
+   {
+    "id": "theta_ice",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "50 deg",
+     "n2": "1.31"
+    }
+   }
+  ],
+  [
+   {
+    "id": "theta_oil",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "55 deg",
+     "n2": "1.47"
+    }
+   },
+   {
+    "id": "theta_water",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.47",
+     "theta1": "$theta_oil",
+     "n2": "1.33"
+    }
+   }
+  ],
+  [
+   {
+    "id": "crit_acrylic",
+    "fn": "waves.criticalAngle",
+    "args": {
+     "n2": "1.00",
+     "n1": "1.49"
+    }
+   }
+  ],
+  [
+   {
+    "id": "into_air",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "n2": "1.00",
+     "theta1": "30 deg"
+    }
+   },
+   {
+    "id": "into_ice",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "n2": "1.31",
+     "theta1": "30 deg"
+    }
+   },
+   {
+    "id": "into_glass",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "n2": "1.50",
+     "theta1": "30 deg"
+    }
+   },
+   {
+    "id": "into_diamond",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "n2": "2.42",
+     "theta1": "30 deg"
+    }
+   }
+  ],
+  [
+   {
+    "id": "v_glass",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "1.52"
+    }
+   }
+  ],
+  [
+   {
+    "id": "water_air",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "theta1": "40 deg",
+     "n2": "1.00"
+    }
+   },
+   {
+    "id": "glass_air",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.50",
+     "theta1": "40 deg",
+     "n2": "1.00"
+    }
+   },
+   {
+    "id": "air_glass30",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "30 deg",
+     "n2": "1.50"
+    }
+   },
+   {
+    "id": "glass30_air",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.50",
+     "theta1": "30 deg",
+     "n2": "1.00"
+    }
+   },
+   {
+    "id": "crit_water",
+    "fn": "waves.criticalAngle",
+    "args": {
+     "n2": "1.00",
+     "n1": "1.33"
+    }
+   }
+  ],
+  [
+   {
+    "id": "crit_glass",
+    "fn": "waves.criticalAngle",
+    "args": {
+     "n2": "1.00",
+     "n1": "1.50"
+    }
+   },
+   {
+    "id": "v_water",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "1.33"
+    }
+   },
+   {
+    "id": "v_glass",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "1.50"
+    }
+   },
+   {
+    "id": "v_air",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "1.00"
+    }
+   },
+   {
+    "id": "air_water40",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "40 deg",
+     "n2": "1.33"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "theta1": "45 deg",
+     "n2": "1.00"
+    }
+   },
+   {
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "30 deg",
+     "n2": "1.45"
+    }
+   },
+   {
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "60 deg",
+     "n2": "1.45"
+    }
+   }
+  ],
+  [
+   {
+    "id": "p1",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "30 deg",
+     "n2": "1.33"
+    }
+   },
+   {
+    "id": "p1w",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "theta1": "30 deg",
+     "n2": "1.00"
+    }
+   }
+  ],
+  [
+   {
+    "id": "p2glass",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "45 deg",
+     "n2": "1.50"
+    }
+   },
+   {
+    "id": "p2water",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "45 deg",
+     "n2": "1.33"
+    }
+   }
+  ],
+  [
+   {
+    "id": "p3in",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "40 deg",
+     "n2": "1.33"
+    }
+   },
+   {
+    "id": "p3out",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.33",
+     "theta1": "40 deg",
+     "n2": "1.00"
+    }
+   }
+  ],
+  [
+   {
+    "id": "w1",
+    "fn": "waves.speed",
+    "args": {
+     "f": "4.0 Hz",
+     "lambda": "0.24 m"
+    }
+   },
+   {
+    "id": "w1low",
+    "fn": "waves.speed",
+    "args": {
+     "f": "0.25 Hz",
+     "lambda": "0.24 m"
+    }
+   },
+   {
+    "id": "w2before",
+    "fn": "waves.wavelength",
+    "args": {
+     "v": "0.40 m/s",
+     "f": "2.0 Hz"
+    }
+   },
+   {
+    "id": "w2after",
+    "fn": "waves.wavelength",
+    "args": {
+     "v": "0.40 m/s",
+     "f": "6.0 Hz"
+    }
+   }
+  ],
+  [
+   {
+    "id": "e1in",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "25 deg",
+     "n2": "1.50"
+    }
+   },
+   {
+    "id": "e1out",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.50",
+     "theta1": "25 deg",
+     "n2": "1.00"
+    }
+   },
+   {
+    "id": "e2glass",
+    "fn": "waves.criticalAngle",
+    "args": {
+     "n2": "1.00",
+     "n1": "1.50"
+    }
+   },
+   {
+    "id": "e2water",
+    "fn": "waves.criticalAngle",
+    "args": {
+     "n2": "1.00",
+     "n1": "1.33"
+    }
+   }
+  ],
+  [
+   {
+    "id": "l1in",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.00",
+     "theta1": "30 deg",
+     "n2": "1.45"
+    }
+   },
+   {
+    "id": "l1out",
+    "fn": "waves.refraction",
+    "args": {
+     "n1": "1.45",
+     "theta1": "30 deg",
+     "n2": "1.00"
+    }
+   },
+   {
+    "id": "l2",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "1.48"
+    }
+   },
+   {
+    "id": "l2w1",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "2.0"
+    }
+   },
+   {
+    "id": "l2w2",
+    "fn": "waves.lightSpeedInMaterial",
+    "args": {
+     "n": "3.0"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "waves.speed",
+    "args": {
+     "f": "4.0 Hz",
+     "lambda": "2.4 m"
+    }
+   }
+  ],
+  [
+   {
+    "id": "w1",
+    "fn": "waves.wavelength",
+    "args": {
+     "v": "2.0e8 m/s",
+     "f": "5.5e14 Hz"
+    }
+   },
+   {
+    "id": "w1c",
+    "fn": "waves.wavelength",
+    "args": {
+     "v": "3.0e8 m/s",
+     "f": "5.5e14 Hz"
+    }
+   },
+   {
+    "id": "w1f",
+    "fn": "waves.wavelength",
+    "args": {
+     "v": "2.0e8 m/s",
+     "f": "1.1e15 Hz"
+    }
+   },
+   {
+    "id": "w2before",
+    "fn": "waves.wavelength",
+    "args": {
+     "v": "2.0e8 m/s",
+     "f": "5.0e14 Hz"
+    }
+   },
+   {
+    "id": "w2after",
+    "fn": "waves.wavelength",
+    "args": {
+     "v": "2.0e8 m/s",
+     "f": "2.5e14 Hz"
+    }
+   }
+  ]
+ ],
+ "ideas": [
+  {
+   "name": "Refraction",
+   "aka": [
+    "bending of light"
+   ],
+   "sentence": "Light changes direction at a boundary between two materials because its speed changes there.",
+   "area": "waves"
+  },
+  {
+   "name": "Snell's law",
+   "aka": [
+    "refraction equation"
+   ],
+   "sentence": "The angles before and after the boundary obey $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$.",
+   "area": "waves",
+   "formula": "n_1 sin theta_1 = n_2 sin theta_2"
+  },
+  {
+   "name": "Refractive index",
+   "aka": [
+    "index of refraction",
+    "n"
+   ],
+   "sentence": "The refractive index of a material is the vacuum speed of light divided by the speed in that material, so a larger index means slower light.",
+   "area": "waves",
+   "formula": "n = c / v"
+  },
+  {
+   "name": "Speed of light in a material",
+   "aka": [
+    "v in a material"
+   ],
+   "sentence": "Light travels slower in a material than in vacuum, at $v = c/n$.",
+   "area": "waves",
+   "formula": "v = c / n"
+  },
+  {
+   "name": "Angle from the normal",
+   "aka": [
+    "normal line"
+   ],
+   "sentence": "Angles at a surface are measured from the normal line, the line drawn perpendicular to the surface.",
+   "area": "waves"
+  },
+  {
+   "name": "Critical angle",
+   "aka": [
+    "limiting angle"
+   ],
+   "sentence": "The critical angle is the angle from the normal in the slower material at which the ray would leave along the surface.",
+   "area": "waves",
+   "formula": "sin theta_c = n_2 / n_1"
+  },
+  {
+   "name": "Total internal reflection",
+   "aka": [
+    "trapped light"
+   ],
+   "sentence": "Past the critical angle, none of the light leaves the slower material and the whole beam reflects back inside.",
+   "area": "waves"
+  },
+  {
+   "name": "Wave speed",
+   "aka": [
+    "v = f lambda"
+   ],
+   "sentence": "A wave of frequency f and wavelength lambda travels at $v = f\\lambda$.",
+   "area": "waves",
+   "formula": "v = f lambda"
+  }
+ ],
+ "links": [
+  {
+   "from": "Refraction",
+   "to": "Angle from the normal",
+   "type": "needs",
+   "sentence": "The size of a bend is quoted as an angle measured from the normal line, so refraction cannot be described without that reference."
+  },
+  {
+   "from": "Snell's law",
+   "to": "Angle from the normal",
+   "type": "needs",
+   "sentence": "Both angles in $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$ are measured from the normal, not from the surface."
+  },
+  {
+   "from": "Snell's law",
+   "to": "Refractive index",
+   "type": "needs",
+   "sentence": "Each material enters the equation through its refractive index, so the indices set the size of the bend."
+  },
+  {
+   "from": "Refraction",
+   "to": "Snell's law",
+   "type": "needs",
+   "sentence": "Snell's law gives the angle of the ray after the boundary from the angle before it."
+  },
+  {
+   "from": "Refractive index",
+   "to": "Speed of light in a material",
+   "type": "needs",
+   "sentence": "The index is defined as the speed of light in vacuum divided by the speed in the material, so it records a speed."
+  },
+  {
+   "from": "Speed of light in a material",
+   "to": "Wave speed",
+   "type": "is a case of",
+   "sentence": "Light in a material is a wave whose speed is $v = f\\lambda$; as with a sound wave changing medium, its frequency stays fixed and its wavelength shortens as the speed drops."
+  },
+  {
+   "from": "Refraction",
+   "to": "Speed of light in a material",
+   "type": "needs",
+   "sentence": "The bend happens because the speed changes at the surface: entering a slower material turns the ray toward the normal, and entering a faster one turns it away."
+  },
+  {
+   "from": "Critical angle",
+   "to": "Snell's law",
+   "type": "needs",
+   "sentence": "The critical angle is the angle of incidence for which Snell's law gives a refracted ray at 90 degrees from the normal."
+  },
+  {
+   "from": "Critical angle",
+   "to": "Refractive index",
+   "type": "needs",
+   "sentence": "The critical angle depends only on the two indices and is found from $\\sin\\theta_c = n_2/n_1$."
+  },
+  {
+   "from": "Total internal reflection",
+   "to": "Critical angle",
+   "type": "needs",
+   "sentence": "Total internal reflection starts once the angle of incidence in the slower material passes the critical angle."
+  }
+ ],
+ "handsOn": "pencil",
+ "reviewNotes": []
+}

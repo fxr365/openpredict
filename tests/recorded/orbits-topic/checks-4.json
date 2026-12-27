@@ -1,0 +1,76 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": "Two fixes needed: the interactives aren't created yet, and one story used a banned word.",
+  "reasoning_content": "Two issues: view \"climb\" doesn't exist (interactive ids not created yet in this part?). I'll drop the view field. And the last question's \"tool box\" contains \"tool\" — rename to \"equipment box\".\n\nResubmit the failed ones without view.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-a0b5178ab2710dba",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"compare\", \"prompt\": \"A weather balloon carries a 1.0 kg box of instruments up to 100 km above the ground, well above the air. Earth's mass is 5.97×10^24 kg and its radius is 6370 km. Compare the pull of the Earth on the box while it rests on the ground (a) with the pull of the Earth on the box at 100 km (b).\", \"concepts\": [\"gravity acts at every distance\"], \"why\": \"The distance is measured from the Earth's centre, so 100 km on top of 6370 km changes little: the pull per kilogram eases only from 9.81 N/kg to 9.51 N/kg.\", \"a\": [{\"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"0 m\"}}], \"b\": [{\"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"100000 m\"}}], \"options\": {\"a_bigger\": \"the pull on the box on the ground is bigger\", \"same\": \"the two pulls on the box are the same size\", \"b_bigger\": \"the pull on the box at 100 km is bigger\"}}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-9483aa35882b5e9e",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"value\", \"prompt\": \"A satellite circles 10 000 km above the ground. Earth's mass is 5.97×10^24 kg and its radius is 6370 km. What gravitational field strength acts on the satellite?\", \"concepts\": [\"inverse-square weakening of gravity\", \"distance from the centre\"], \"why\": \"From the Earth's centre the satellite sits at 16 370 km, and the field there is 1.49 N/kg, a long way from zero.\", \"misconception\": true, \"hint\": \"The formula needs the distance from the Earth's centre, not the height above the ground.\", \"steps\": [{\"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"1.0e7 m\"}}], \"wrong\": [\"0.01 N/kg\", \"0.75 N/kg\", \"4.5 N/kg\"], \"answer_unit\": \"N/kg\", \"tempting\": \"0.01 N/kg\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-a643d4b210275600",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"compare\", \"prompt\": \"Someone claims that a scale 400 km above the ground would read almost zero, since that height is above the air. Earth's mass is 5.97×10^24 kg and its radius is 6370 km. Mars has mass 6.42×10^23 kg and radius 3390 km. Compare the pull of the Earth per kilogram at 400 km above the Earth (a) with the pull of Mars per kilogram at its own surface (b).\", \"concepts\": [\"gravity acts at every distance\", \"inverse-square weakening of gravity\"], \"why\": \"At 400 km the Earth still pulls with 8.69 N/kg, more than twice the 3.73 N/kg that Mars gives at its surface.\", \"misconception\": true, \"a\": [{\"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"400000 m\"}}], \"b\": [{\"fn\": \"gravity.field\", \"args\": {\"M\": \"6.42e23 kg\", \"r\": \"3.39e6 m\"}}], \"options\": {\"a_bigger\": \"the Earth at 400 km pulls harder on each kilogram\", \"same\": \"the two pulls per kilogram are the same size\", \"b_bigger\": \"the surface of Mars pulls harder on each kilogram\"}, \"tempting\": \"b_bigger\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-9fc6f459bffc3521",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"value\", \"prompt\": \"A test probe hovers 400 km above the surface of the Moon. The Moon has mass 7.35×10^22 kg and radius 1737 km. What gravitational field strength acts on the probe?\", \"concepts\": [\"gravity acts at every distance\", \"distance from the centre\"], \"why\": \"The probe is 2137 km from the Moon's centre, and the field there is 1.07 N/kg, about two thirds of the 1.62 N/kg at the Moon's surface.\", \"misconception\": true, \"hint\": \"Add the height to the Moon's radius before using the field formula.\", \"steps\": [{\"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"7.35e22 kg\", \"R\": \"1.737e6 m\", \"h\": \"400000 m\"}}], \"wrong\": [\"0.02 N/kg\", \"0.54 N/kg\", \"2.5 N/kg\"], \"answer_unit\": \"N/kg\", \"tempting\": \"0.02 N/kg\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-931ef67224e47d95",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"compare\", \"prompt\": \"A 60 kg astronaut works 400 km above the Earth. Earth's mass is 5.97×10^24 kg and its radius is 6370 km. The Moon has mass 7.35×10^22 kg and radius 1737 km. Compare the pull of the Earth on the astronaut at 400 km (a) with the pull of the Moon on the same astronaut standing on the Moon's surface (b).\", \"concepts\": [\"gravity acts at every distance\", \"inverse-square weakening of gravity\"], \"why\": \"The field 400 km up is 8.69 N/kg, so the Earth pulls the astronaut with 521 N, while the Moon's surface gives 1.62 N/kg and only 97.5 N.\", \"misconception\": true, \"a\": [{\"id\": \"ae\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"400000 m\"}}, {\"fn\": \"gravity.weight\", \"args\": {\"m\": \"60 kg\", \"g\": \"$ae\"}}], \"b\": [{\"id\": \"bm\", \"fn\": \"gravity.field\", \"args\": {\"M\": \"7.35e22 kg\", \"r\": \"1.737e6 m\"}}, {\"fn\": \"gravity.weight\", \"args\": {\"m\": \"60 kg\", \"g\": \"$bm\"}}], \"options\": {\"a_bigger\": \"the Earth pulls the astronaut harder at 400 km\", \"same\": \"both pulls on the astronaut are the same size\", \"b_bigger\": \"the Moon pulls the astronaut harder on its surface\"}, \"tempting\": \"b_bigger\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-9a599c01640ca29e",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"value\", \"prompt\": \"A television satellite circles 35 786 km above the ground so that it hangs over one spot on the Earth. Earth's mass is 5.97×10^24 kg and its radius is 6370 km. What gravitational field strength acts on the satellite?\", \"concepts\": [\"inverse-square weakening of gravity\", \"distance from the centre\"], \"why\": \"At 42 156 km from the Earth's centre the field is 0.224 N/kg. It is small, but it is far from zero and it is the whole of the force holding the satellite on its circle.\", \"misconception\": true, \"hint\": \"Start the distance at the Earth's centre, then square it.\", \"steps\": [{\"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"3.5786e7 m\"}}], \"wrong\": [\"0.005 N/kg\", \"0.11 N/kg\", \"1.1 N/kg\"], \"answer_unit\": \"N/kg\", \"tempting\": \"0.005 N/kg\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-89d06691d49f01f1",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"compare\", \"prompt\": \"A 20 kg equipment box rides in a navigation satellite 20 200 km above the ground. On a bench on the ground sits a 1.0 kg wrench. Earth's mass is 5.97×10^24 kg and its radius is 6370 km. Compare the pull of the Earth on the equipment box (a) with the pull of the Earth on the wrench (b).\", \"concepts\": [\"gravity acts at every distance\", \"inverse-square weakening of gravity\"], \"why\": \"The field at 20 200 km is 0.564 N/kg. On 20 kg that gives 11.3 N, a little more than the 9.81 N the ground pull gives the 1.0 kg wrench.\", \"misconception\": true, \"a\": [{\"id\": \"ag\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"2.02e7 m\"}}, {\"fn\": \"gravity.weight\", \"args\": {\"m\": \"20 kg\", \"g\": \"$ag\"}}], \"b\": [{\"id\": \"bg\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"0 m\"}}, {\"fn\": \"gravity.weight\", \"args\": {\"m\": \"1.0 kg\", \"g\": \"$bg\"}}], \"options\": {\"a_bigger\": \"the Earth pulls the equipment box harder\", \"same\": \"the two pulls are the same size\", \"b_bigger\": \"the Earth pulls the wrench harder\"}, \"tempting\": \"b_bigger\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-b814a407e65f89c9",
+    "type": "function",
+    "function": {
+     "name": "update_graph",
+     "arguments": "{\"ideas\": [{\"name\": \"gravity acts at every distance\", \"aka\": [\"gravity never switches off\", \"universal gravitation\"], \"sentence\": \"Any two masses pull on each other wherever they are, so 400 km up the Earth still pulls on a satellite.\", \"area\": \"gravity\", \"formula\": \"$F_g = \\\\frac{G m_1 m_2}{r^2}$\"}, {\"name\": \"distance from the centre\", \"aka\": [\"r is measured from the centre\"], \"sentence\": \"The distance in the gravity formulas starts at the centre of the planet, so radius plus height.\", \"area\": \"gravity\"}, {\"name\": \"inverse-square weakening of gravity\", \"aka\": [\"inverse-square law\", \"field falls as 1/r squared\"], \"sentence\": \"The gravitational field falls with the square of the distance from the centre, so at twice the distance it is a quarter as strong.\", \"area\": \"gravity\", \"formula\": \"$g = \\\\frac{GM}{r^2}$\"}, {\"name\": \"circular motion needs a centre-pointing force\", \"aka\": [\"centripetal force\"], \"sentence\": \"Anything going round a circle must have a net force pointing at the centre of that circle.\", \"area\": \"motion\"}, {\"name\": \"sideways launch curves downwards\", \"aka\": [\"projectile path\"], \"sentence\": \"A ball thrown sideways curves away from a straight line towards the ground as it travels.\", \"area\": \"motion\"}, {\"name\": \"orbital speed for a circular orbit\", \"aka\": [\"circular orbit speed\"], \"sentence\": \"The sideways speed that makes the ground curve away at the same rate as the satellite falls is set by the pull at that distance.\", \"area\": \"gravity\", \"formula\": \"$v = \\\\sqrt{\\\\frac{GM}{r}}$\"}, {\"name\": \"free fall around the Earth\", \"aka\": [\"staying in orbit\", \"satellite in orbit\"], \"sentence\": \"A satellite stays up because gravity is the only force on it and it keeps falling while its sideways speed carries it round the Earth.\", \"area\": \"gravity\"}], \"links\": [{\"from\": \"free fall around the Earth\", \"to\": \"gravity acts at every distance\", \"type\": \"needs\", \"sentence\": \"A satellite at 400 km still feels 8.69 N/kg of pull, so its orbit is set by gravity acting there, not by leaving gravity behind.\"}, {\"from\": \"free fall around the Earth\", \"to\": \"circular motion needs a centre-pointing force\", \"type\": \"needs\", \"sentence\": \"For a circular orbit the single pull of gravity supplies the whole centre-pointing force, so no engine fires and nothing pushes the satellite outward.\"}, {\"from\": \"free fall around the Earth\", \"to\": \"sideways launch curves downwards\", \"type\": \"is like\", \"sentence\": \"An orbit follows the same pattern as a ball thrown sideways, because both paths curve down toward the Earth; the difference is that at orbital speed the ground curves away as fast as the satellite falls.\"}, {\"from\": \"free fall around the Earth\", \"to\": \"orbital speed for a circular orbit\", \"type\": \"needs\", \"sentence\": \"The orbit only closes into a circle when the sideways speed equals the value set by the pull at that distance.\"}, {\"from\": \"orbital speed for a circular orbit\", \"to\": \"circular motion needs a centre-pointing force\", \"type\": \"needs\", \"sentence\": \"Writing the gravity pull as the centre-pointing force needed for a circle gives $v = \\\\sqrt{GM/r}$, with the satellite's own mass cancelling out.\"}, {\"from\": \"inverse-square weakening of gravity\", \"to\": \"distance from the centre\", \"type\": \"needs\", \"sentence\": \"The $r$ in $g = GM/r^2$ is measured from the planet's centre, so the height above the ground has to be added to the radius before it is squared.\"}]}"
+    }
+   }
+  ]
+ }
+}

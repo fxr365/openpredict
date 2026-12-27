@@ -1,0 +1,52 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Now write questions.\n\nWorked (id: worked_glass): A technician at an optics lab directs a narrow laser beam through air (n = 1.00) onto the flat face of a glass block (n = 1.52). The beam makes 35° with the normal at the face. Find the angle the beam makes with the normal inside the glass. Answer unit deg, steps: refraction.\n\nFaded (id: faded_ice): A caterer's ice sculpture... light from a lamp in air (1.00) enters flat polished ice face (n = 1.31) at 50° from normal. Find angle in ice. 35.8°.\n\nFull (id: full_layers): An air layer, oil, water. A beam from a green laser in air (n = 1.00) hits the flat top of a tank of cooking oil (n = 1.47) at 55° from the normal. Below the oil is a layer of water (n = 1.33) with a flat boundary parallel to the top. Find the angle the beam makes with the normal in the water. 38.0°. Steps two refractions.\n\nExtra rank (id: extra_rank): Four beams in water n=1.33 each hit a flat boundary at 30° from the normal and pass into: air (1.00), ice (1.31), glass (1.50), diamond (2.42). Rank the angle each beam makes with the normal after crossing, smallest first. misconception true.\n\nTransfer (id: transfer_acrylic): acrylic rod display, critical angle. Irrelevant info: wavelength 650 nm / red.\n\nWait — for the transfer, is there something better \"different set-up\"? The acrylic rod with TIR is fine and connects to the note in the learner's material.\n\nPrompt: \"In a science museum a clear acrylic rod (n = 1.49) is surrounded by air (n = 1.00). A red laser beam, wavelength 650 nm, travels along inside the rod and reaches a flat side wall. Find the smallest angle from the normal at which the beam can strike the side wall and still stay inside the rod. Answer in degrees.\"\n\nHmm — \"smallest angle at which it still stays inside\" = critical angle, 42.2°. Should be careful: at exactly critical angle it grazes. Fine.\n\nextra_info: \"The wavelength of the laser light, 650 nm, is not needed; the bend depends on the refractive indices, not on the colour.\"\n\nLet's include extra_info field for transfer with the irrelevant fact. And mention in prompt? \"Include one piece of irrelevant information and say what it is in extra_info.\" So the extra_info field names it. Good.\n\nConcepts: use idea names from the list: \"Refraction\", \"Refractive index\", \"Snell's law\", \"Angle from the normal\", \"Normal line\", \"Critical angle\", \"Speed of light in a material\", \"Total internal reflection\".\n\nNow write. Also need \"hint\" and \"why\".\n\nWhys for worked: step 0.\n\nLet me use ids: worked_g, faded_i, full_l, extra_r, transfer_a. ids pattern ^[a-z]\\w{0,20}$ — ok.\n\nWrite questions now.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-ad92bb0277e441bc",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"In an optics lab, Tomás sends a narrow laser beam through air (refractive index 1.00) onto the flat front face of a glass block (refractive index 1.52). At the face, the beam makes 35° with the normal. Find the angle the beam makes with the normal inside the glass. Give your answer in degrees.\", \"concepts\": [\"Refraction\", \"Snell's law\", \"Angle from the normal\"], \"why\": \"Snell's law gives $1.00 \\\\times \\\\sin 35° = 1.52 \\\\times \\\\sin \\\\theta_2$, so $\\\\sin \\\\theta_2 = \\\\sin 35° / 1.52$ and $\\\\theta_2 = 22.2°$. Glass is the slower medium, so the ray bends toward the normal and the angle shrinks from 35° to 22.2°.\", \"steps\": [{\"fn\": \"waves.refraction\", \"id\": \"theta_glass\", \"args\": {\"n1\": \"1.00\", \"theta1\": \"35 deg\", \"n2\": \"1.52\"}}], \"answer_unit\": \"deg\", \"hint\": \"Write Snell's law with air as medium 1 and glass as medium 2, then solve for the sine of the unknown angle.\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-9769bb1f34b9af17",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"At a winter festival, a lamp in air (refractive index 1.00) shines a thin beam at the flat, polished face of a clear ice block (refractive index 1.31). The beam meets the face at 50° from the normal. Find the angle the beam makes with the normal inside the ice. Give your answer in degrees.\", \"concepts\": [\"Refraction\", \"Snell's law\", \"Refractive index\"], \"why\": \"$1.00 \\\\times \\\\sin 50° = 1.31 \\\\times \\\\sin \\\\theta_2$, so $\\\\sin \\\\theta_2 = \\\\sin 50°/1.31$ and $\\\\theta_2 = 35.8°$. Ice is slower than air, so the beam bends toward the normal.\", \"steps\": [{\"fn\": \"waves.refraction\", \"id\": \"theta_ice\", \"args\": {\"n1\": \"1.00\", \"theta1\": \"50 deg\", \"n2\": \"1.31\"}}], \"answer_unit\": \"deg\", \"hint\": \"The two media are air and ice. Multiply the sine of 50° by 1.00 and divide by 1.31, then take the inverse sine.\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-912638a701412a78",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A food chemist uses a thin laser beam in air (refractive index 1.00) to probe a rectangular tank holding two flat, parallel layers: cooking oil of refractive index 1.47 on top, and water of refractive index 1.33 underneath. The beam meets the oil surface at 55° from the normal. Find the angle the beam makes with the normal once it is in the water. Give your answer in degrees.\", \"concepts\": [\"Refraction\", \"Snell's law\", \"Angle from the normal\"], \"why\": \"First crossing (air to oil): $\\\\sin \\\\theta = \\\\sin 55°/1.47$, giving 33.9° in the oil. Second crossing (oil to water): $1.47 \\\\sin 33.9° = 1.33 \\\\sin \\\\theta$, giving 38.0° in the water. Water is faster than oil, so the beam bends away from the normal at the second boundary, undoing part of the first bend.\", \"steps\": [{\"fn\": \"waves.refraction\", \"id\": \"theta_oil\", \"args\": {\"n1\": \"1.00\", \"theta1\": \"55 deg\", \"n2\": \"1.47\"}}, {\"fn\": \"waves.refraction\", \"id\": \"theta_water\", \"args\": {\"n1\": \"1.47\", \"theta1\": \"$theta_oil\", \"n2\": \"1.33\"}}], \"answer_unit\": \"deg\", \"hint\": \"The beam bends twice, once at each flat boundary. Work through the oil layer first, then treat the oil angle as the incoming angle for the oil–water boundary.\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-a94befa50e2acf6c",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"rank\", \"prompt\": \"Four narrow beams travel inside water (refractive index 1.33) and each meets a flat boundary at 30° from the normal. One beam passes into air (refractive index 1.00). One passes into ice (refractive index 1.31). One passes into glass (refractive index 1.50). One passes into diamond (refractive index 2.42). Put the beams in order of the angle each one then makes with the normal, smallest angle first.\", \"concepts\": [\"Refraction\", \"Snell's law\", \"Refractive index\"], \"why\": \"The beam that enters the fastest medium leaves the normal the furthest: air gives 41.7°, ice 30.5°, glass 26.3°, diamond 15.9°. Leaving water for air does not keep bending toward the normal — it reverses the bend, because the light speeds up there.\", \"misconception\": true, \"items\": [{\"label\": \"Beam entering air\", \"steps\": [{\"fn\": \"waves.refraction\", \"args\": {\"n1\": \"1.33\", \"theta1\": \"30 deg\", \"n2\": \"1.00\"}}]}, {\"label\": \"Beam entering ice\", \"steps\": [{\"fn\": \"waves.refraction\", \"args\": {\"n1\": \"1.33\", \"theta1\": \"30 deg\", \"n2\": \"1.31\"}}]}, {\"label\": \"Beam entering glass\", \"steps\": [{\"fn\": \"waves.refraction\", \"args\": {\"n1\": \"1.33\", \"theta1\": \"30 deg\", \"n2\": \"1.50\"}}]}, {\"label\": \"Beam entering diamond\", \"steps\": [{\"fn\": \"waves.refraction\", \"args\": {\"n1\": \"1.33\", \"theta1\": \"30 deg\", \"n2\": \"2.42\"}}]}], \"hint\": \"Compare the refractive index of each new material with the 1.33 of water. A larger index means slower light and a smaller angle; a smaller index means faster light and a larger angle.\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-b8e66402f96f2bd1",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A museum display uses a clear acrylic rod of refractive index 1.49 with air (refractive index 1.00) all around it. A red laser beam of wavelength 650 nm travels along inside the rod and strikes a flat side wall from the inside. Find the smallest angle from the normal at which the beam can strike the wall and still stay inside the rod. Give your answer in degrees.\", \"concepts\": [\"Critical angle\", \"Total internal reflection\", \"Refraction\"], \"why\": \"At the limiting angle the beam would leave along the wall itself, so the angle in the air is 90° and $\\\\sin 90° = 1$. Then $1.49 \\\\sin \\\\theta = 1.00 \\\\times 1$, giving $\\\\theta = 42.2°$. At any larger angle from the normal the beam stays inside the rod.\", \"steps\": [{\"fn\": \"waves.criticalAngle\", \"args\": {\"n2\": \"1.00\", \"n1\": \"1.49\"}}], \"answer_unit\": \"deg\", \"extra_info\": \"The laser's wavelength, 650 nm, has no effect on the answer: the bend at the boundary depends only on the refractive indices of acrylic and air.\"}"
+    }
+   }
+  ]
+ }
+}

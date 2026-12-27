@@ -1,0 +1,20 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Now ground weight for 60 kg at 9.81 N/kg, and maybe field at ground for reference.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-908c99f6c80c759a",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.371e6 m\", \"h\": \"0 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g0\"}, {\"args\": {\"m\": \"60 kg\", \"g\": \"$g0\"}, \"fn\": \"gravity.weight\", \"id\": \"W0\"}]}"
+    }
+   }
+  ]
+ }
+}

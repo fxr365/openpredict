@@ -1,0 +1,52 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Now write the questions.\n\nWorked: calculate, steps: fieldAtAltitude then weight. Actually the worked problem should be a direct problem on the main idea. Ask for the pull on the astronaut (weight) at 600 km. Steps: g then W. Answer unit N.\n\nFaded: Mars orbiter, 200 km, 25 kg. Ask for the pull on it. Steps: g then W (last step left for learner).\n\nFull: geostationary, 35 800 km above the surface, 2500 kg. Ask for the pull. Two steps. Also maybe ask g first then weight. Answer 560 N.\n\nExtra: compare, misconception true.\n\nTransfer: balloon at 30 km, 4.0 kg package, irrelevant info: balloon drifts horizontally at 8 m/s (or the balloon's envelope volume). Answer 38.8 N.\n\nWrite prompts carefully with units, no numbers not from tool. The problem values (600 km, 65 kg, etc.) are given inputs — that's fine, they're given to the tool.\n\nFor the compare, the values 70 kg, 400 km, 2000 km are inputs given to the tool. Fine.\n\nWhys: step 0 (fieldAtAltitude) and step 1 (weight).\n\nStep 0: \"Why is the distance squared 6.98×10^6 m rather than 600 km?\" — wait, 6.38e6 + 600e3 = 6.98e6. That number wasn't produced by a tool. Hmm — \"Text with a number no tool gave is rejected.\" So avoid writing 6.98e6. Rephrase: \"Why do we add Earth's radius to the 600 km before squaring?\" Answer: \"g is measured from the centre of the planet, so the distance is the radius plus the height.\"\n\nStep 1: \"Why multiply g by the 65 kg mass?\" Answer: \"Weight is the pull of gravity on a mass, W = m*g, measured in newtons.\"\n\nGood, no computed numbers in the why texts. Let me avoid other numbers. In the why fields for questions, I may mention results like \"8.19 N/kg\" — that's from tool, fine.\n\nLet me write.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-8c95ac9bff5f891b",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A survey satellite circles Earth 600 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6.38×10⁶ m. An engineer of mass 65 kg rides inside it. Work out the pull of gravity on her at that height. Give your answer in newtons.\", \"concepts\": [\"Gravitational field strength\", \"Distance from centre\", \"Weight\"], \"why\": \"The field is measured from Earth's centre, so the distance is the radius plus the 600 km height, giving 8.19 N/kg. Multiplying by her 65 kg gives a pull of 532 N, so gravity at that height is far from gone.\", \"steps\": [{\"id\": \"g\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"600e3 m\"}}, {\"id\": \"W\", \"fn\": \"gravity.weight\", \"args\": {\"m\": \"65 kg\", \"g\": \"$g\"}}], \"answer_unit\": \"N\", \"concepts_note\": \"ok\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-8af752f1287000ea",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A Mars orbiter flies 200 km above the Martian surface. Mars has mass 6.42×10²³ kg and radius 3.39×10⁶ m. A 25 kg camera package is bolted to the orbiter. Find the pull of gravity on the camera package. Give your answer in newtons. The final step is left for you.\", \"concepts\": [\"Gravitational field strength\", \"Distance from centre\", \"Weight\"], \"why\": \"The field 200 km above Mars is 3.32 N/kg, found from Mars's mass and the distance from its centre. The pull on the 25 kg package is then its mass times that field.\", \"steps\": [{\"id\": \"g\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"6.42e23 kg\", \"R\": \"3.39e6 m\", \"h\": \"200e3 m\"}}, {\"id\": \"W\", \"fn\": \"gravity.weight\", \"args\": {\"m\": \"25 kg\", \"g\": \"$g\"}}], \"answer_unit\": \"N\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-bd3dcf76ae6191f5",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A television satellite of mass 2500 kg sits in a geostationary orbit, 35 800 km above Earth's surface. Earth's mass is 5.98×10²⁴ kg and its radius is 6.38×10⁶ m. Find the pull of gravity on the satellite there. Give your answer in newtons.\", \"concepts\": [\"Gravitational field strength\", \"Inverse square law\", \"Weight\"], \"why\": \"At 35 800 km above the ground the field has dropped to 0.224 N/kg, about a fortieth of its surface value, but it is not zero. Times 2500 kg that is still a pull of 560 N.\", \"steps\": [{\"id\": \"g\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"3.58e7 m\"}}, {\"id\": \"W\", \"fn\": \"gravity.weight\", \"args\": {\"m\": \"2500 kg\", \"g\": \"$g\"}}], \"answer_unit\": \"N\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-b4a4ee269e7c69dd",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"compare\", \"prompt\": \"Two astronauts each of mass 70 kg are above the air: one is on the space station 400 km above the ground, the other is on a high satellite 2000 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6.38×10⁶ m. Compare the pull of gravity on the astronaut on the space station with the pull on the astronaut on the high satellite.\", \"concepts\": [\"Gravitational field strength\", \"Inverse square law\", \"Distance from centre\"], \"why\": \"Both astronauts are well above the air, yet Earth still pulls on each of them. The space station astronaut is closer to Earth's centre, so the field there is 8.68 N/kg against 5.68 N/kg, giving 607 N against 398 N.\", \"a\": [{\"id\": \"ga\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"400e3 m\"}}, {\"id\": \"Wa\", \"fn\": \"gravity.weight\", \"args\": {\"m\": \"70 kg\", \"g\": \"$ga\"}}], \"b\": [{\"id\": \"gb\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"2000e3 m\"}}, {\"id\": \"Wb\", \"fn\": \"gravity.weight\", \"args\": {\"m\": \"70 kg\", \"g\": \"$gb\"}}], \"options\": {\"a_bigger\": \"The pull on the space station astronaut is larger\", \"same\": \"The two pulls are equal in size\", \"b_bigger\": \"The pull on the high satellite astronaut is larger\"}, \"misconception\": true, \"tempting\": \"same\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-a7c3526bdd7b8287",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A weather balloon carries a 4.0 kg instrument package up to 30 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6.38×10⁶ m. On its way up the balloon drifts sideways at 8 m/s. Work out the pull of gravity on the package at 30 km. Give your answer in newtons.\", \"concepts\": [\"Gravitational field strength\", \"Distance from centre\", \"Weight\"], \"extra_info\": \"The 8 m/s sideways drift of the balloon.\", \"why\": \"The sideways drift plays no part: the pull of gravity depends on the package's mass and the field at that height. At 30 km the field is 9.71 N/kg, so the pull is 38.8 N, only a little less than at sea level.\", \"steps\": [{\"id\": \"g\", \"fn\": \"gravity.fieldAtAltitude\", \"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"30e3 m\"}}, {\"id\": \"W\", \"fn\": \"gravity.weight\", \"args\": {\"m\": \"4.0 kg\", \"g\": \"$g\"}}], \"answer_unit\": \"N\"}"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,1624 @@
+{
+ "version": 1,
+ "id": "test-coulomb-text",
+ "createdAt": 1766700000000,
+ "source": {
+  "kind": "text"
+ },
+ "plan": {
+  "title": "Coulomb's Law: Who Pushes Whom, and How Hard?",
+  "area": "electricity",
+  "mainIdea": "Two point charges push or pull on each other with a force that is the same size on both, proportional to each charge and falling as one over the square of their separation.",
+  "needs": [
+   "Like charges repel and unlike charges attract",
+   "Charges are measured in coulombs",
+   "Newton's third law: forces come in equal and opposite pairs"
+  ],
+  "equations": [
+   {
+    "equation": "F = k*q1*q2/r^2",
+    "units": {
+     "F": "N",
+     "q1": "C",
+     "q2": "C",
+     "r": "m"
+    }
+   },
+   {
+    "equation": "F1 = -F2",
+    "units": {
+     "F1": "N",
+     "F2": "N"
+    }
+   }
+  ],
+  "misconception": {
+   "wrong": "The object with the bigger charge pushes (or pulls) harder, so the smaller charge feels a larger force than the big one does.",
+   "right": "The two charges always feel forces equal in size and opposite in direction: each one pushes or pulls the other with the same magnitude, whatever their charges are."
+  },
+  "situation": "A small sphere holding a tiny charge is held near a much bigger sphere holding a hundred times as much charge. Someone trusting the wrong idea predicts that when both are let go, the little sphere is flung away with a far bigger push than the big one feels. Before testing: which sphere gets the bigger force, or are they the same?",
+  "functions": [
+   "electricity.force",
+   "electricity.signedForce",
+   "electricity.forceOnLine",
+   "electricity.distanceFromForce",
+   "electricity.chargeFromForce",
+   "electricity.fieldFromForce",
+   "electricity.forceRatio"
+  ],
+  "templates": [
+   "charges"
+  ],
+  "notCovered": [
+   "Adding forces from several charges at arbitrary angles in 2D is only partly covered; the engine functions treat charges lying in a line."
+  ],
+  "level": "senior high school"
+ },
+ "status": "partly",
+ "open": {
+  "question": "oq1",
+  "view": "ov1",
+  "explanation": {
+   "plain": "When the bead and the ball push on each other, the two pushes are the same strength: 1.00 N each, pointing opposite ways. That does not change when you move either charge to a new value. The bead shoots off fast because it is light and the same push gives it a big change in speed. The heavy ball creeps because the same push barely changes its speed. Carrying more charge does not mean handing out a stronger push; a bigger charge only means the forces it belongs to get bigger for both objects at once.",
+   "course": "For two point charges the size of the force on each one is $F = \\frac{kq_1q_2}{r^2}$. With $q_1 = 1.0\\ \\mu\\text{C}$, $q_2 = 10\\ \\mu\\text{C}$ and $r = 0.30\\ \\text{m}$, each charge feels 1.00 N. The signed version gives +1.00 N, meaning repulsion: the bead is pushed away from the ball with 1.00 N and the ball is pushed away from the bead with 1.00 N. This is Newton's third law, written $\\vec{F}_1 = -\\vec{F}_2$. Because the product $q_1 q_2$ is the same whichever charge you call $q_1$, the formula cannot give one of them a different force from the other, and $r$ is one shared gap between their centres.",
+   "deeper": "You can also build both forces from fields, and the uneven charges cancel out. The ball's 10 μC makes a field of 1.00×10⁶ N/C at the bead, so the force on the bead is 1.0 μC times that field, 1.00 N. The bead's 1.0 μC makes only 1.00×10⁵ N/C at the ball, a weaker field, but the ball carries the larger charge, and 10 μC times 1.00×10⁵ N/C is again 1.00 N. The pair comes from one shared interaction: the same separation $r$ appears in both laws, the products $q_1 q_2$ are identical, and the pair is equal in size and opposite in direction, so the total momentum of the two objects is unchanged. The huge difference in how they move comes from inertia, not from the force. The form $F = \\frac{kq_1q_2}{r^2}$ is a limit: it needs point charges, or spheres that are small compared with $r$; bring two conductors close enough and charge shifts on their surfaces, adding an extra attraction the formula misses. It also assumes the charges are at rest, or moving slowly, and it ignores gravity and everything else acting on the objects."
+  },
+  "students": [
+   {
+    "name": "Amara",
+    "picks": "same",
+    "says": "The push belongs to the pair, so I think both get 1.00 N. The bead gets thrown across the bench and the ball barely creeps, but that is because the bead is light, not because it is pushed harder."
+   },
+   {
+    "name": "Lukas",
+    "picks": "a_bigger",
+    "says": "The ball carries ten times the charge, so it is the one doing the real pushing here. Its big charge should throw a strong push at the bead, while the tiny charge can send back hardly anything. That is why the bead flies off and the ball stays almost put."
+   }
+  ]
+ },
+ "model": {
+  "wrongIdea": "The bigger charge is the stronger pusher, so the smaller charge gets flung away with a much larger force. When a 1.0 μC bead and a 10 μC ball push apart, the bead should feel ten times the force the ball feels, and the ball should feel only a light nudge.",
+  "contradiction": "When the two charges are released on the rails, the same 1.00 N shows up for each of them: the pair is one shared size of push, one on the bead and an equal one the other way on the ball. In the forces diagram the two arrows are the same length however unequal the charges are. The heavy ball creeps and the light bead flies because of their masses, not because one felt a weaker force.",
+  "contradictionQuestion": "mq1",
+  "model": {
+   "plain": "Two charges push or pull on each other as a pair. The push on one is always the same size as the push on the other, and the two pushes point in opposite directions. Swapping which charge is the big one does not change that: the pair shares one force size. Make either charge bigger and both pushes grow together. Move them further apart and both shrink together, falling to a quarter when the gap doubles. A small charge next to an enormous one still pushes on the enormous one exactly as hard as it is pushed. What does differ is how the two objects move: the same push gives the lighter object a much larger acceleration.",
+   "course": "Charges are measured in coulombs (C). For two point charges whose centres are a distance $r$ apart, the size of the electric force on each of them is $F = \\frac{kq_1q_2}{r^2}$, where $k$ is the Coulomb constant and $q_1$, $q_2$ are the sizes of the charges. Like charges repel, unlike charges attract; the signs decide the direction, never the size. In this equation one factor of each charge appears, so the interaction is shared: the big charge feels the product and so does the small one. Doubling either charge doubles the force on both; doubling the distance cuts the force on both to a quarter. The pair of forces obeys Newton's third law, $\\vec{F}_1 = -\\vec{F}_2$: equal in size, opposite in direction. Only the accelerations differ, because $a = F/m$ gives the smaller mass the larger acceleration.",
+   "deeper": "The magnitude is symmetric in $q_1$ and $q_2$ because the very same product sits in the law whichever charge you take as the source, and the direction comes only from the signs. Equal and opposite forces are what Newton's third law requires, and they are what conserves total momentum: the two charges separate head to tail with equal and opposite momenta, however different their masses and charges are. The $1/r^2$ fall-off appears because the field of a point charge spreads over a sphere of area $4\\pi r^2$. The form here is the electrostatic limit: charges at rest or moving slowly, and bodies small compared with their separation so that each can be treated as a point. Limits: as $r$ grows the force tends to zero but never reaches it; as $r$ becomes comparable with the sizes of the charged bodies the point-charge form fails and the shape and charge spread matter, and a neutral object can even be pulled toward a charged one; when charges move fast, magnetic effects and radiation enter; inside matter, nearby charges screen the field, which is why the law in this clean form describes point charges and vacuum rather than bulk materials. Gravity has the same $1/r^2$ shape but is always attractive and, for ordinary charged objects, enormously weaker."
+  },
+  "diagram": "mv1",
+  "graph": "mv2",
+  "activity": "mq2",
+  "experiment": "mq3",
+  "equation": {
+   "text": "Fe = k*q1*q2/r^2",
+   "latex": "F_{e} = \\frac{k q_{1} q_{2}}{r^{2}}",
+   "symbols": [
+    {
+     "symbol": "Fe",
+     "meaning": "size of the electric force on each of the two charges",
+     "unit": "N",
+     "latex": "F_{e}"
+    },
+    {
+     "symbol": "k",
+     "meaning": "Coulomb constant",
+     "unit": "N m^2/C^2",
+     "latex": "k"
+    },
+    {
+     "symbol": "q1",
+     "meaning": "size of the first charge",
+     "unit": "C",
+     "latex": "q_{1}"
+    },
+    {
+     "symbol": "q2",
+     "meaning": "size of the second charge",
+     "unit": "C",
+     "latex": "q_{2}"
+    },
+    {
+     "symbol": "r",
+     "meaning": "distance between the centres of the two charges",
+     "unit": "m",
+     "latex": "r"
+    }
+   ]
+  }
+ },
+ "practice": {
+  "worked": "pq1",
+  "whys": [
+   {
+    "step": 0,
+    "ask": "Why is it allowed to use 25 cm as the distance r for the glass bead?",
+    "answer": "Both beads are tiny compared with the 25 cm gap, so each one acts like a point charge at its centre. The gap is the distance between those centres."
+   },
+   {
+    "step": 1,
+    "ask": "Why does the second calculation give the same size, even though 5.0 μC is the bigger charge?",
+    "answer": "The formula multiplies the two charges together. That product, 3.0 μC × 5.0 μC, is the same value whichever bead you ask about, so the two forces have the same size and only their directions differ."
+   }
+  ],
+  "faded": "pq2",
+  "full": "pq4",
+  "extra": "pq5",
+  "transfer": "pq3"
+ },
+ "checks": {
+  "precheck": [
+   "cq1",
+   "cq2",
+   "cq3"
+  ],
+  "warmup": [
+   "cq4",
+   "cq5"
+  ],
+  "exit": [
+   "cq6",
+   "cq7"
+  ],
+  "later": [
+   "cq8",
+   "cq9"
+  ],
+  "refreshers": [
+   "scientific notation",
+   "ratios"
+  ]
+ },
+ "views": {
+  "ov1": {
+   "kind": "sim",
+   "id": "ov1",
+   "template": "charges",
+   "settings": {
+    "q1": 1,
+    "q2": 10,
+    "d": 30,
+    "x": 60,
+    "y": 25
+   },
+   "controls": [
+    "q1",
+    "q2"
+   ],
+   "show": [
+    "forces"
+   ],
+   "readouts": [
+    "F"
+   ],
+   "ask": "Both charges are positive, so they push apart. Look at the two force arrows. Which charge is being pushed harder, and does that change when you slide q1 or q2 to a new value?"
+  },
+  "mv1": {
+   "kind": "still",
+   "id": "mv1",
+   "template": "charges",
+   "settings": {
+    "q1": 10,
+    "q2": 1,
+    "d": 30,
+    "x": 75,
+    "y": 0
+   },
+   "show": [
+    "forces"
+   ],
+   "ask": "The left ball carries 10 μC and the small bead on the right carries 1 μC, 30 cm apart. Each one feels 1.00 N. Look at the two arrows: what do they show about the size and the direction of the two forces?"
+  },
+  "mv2": {
+   "kind": "graph",
+   "id": "mv2",
+   "fn": "electricity.force",
+   "x": "r",
+   "from": 0.1,
+   "to": 1,
+   "args": {
+    "q1": "1.0 uC",
+    "q2": "10 uC"
+   },
+   "sliders": [
+    "q1",
+    "q2"
+   ],
+   "ask": "Sketch how the force on each charge changes as the gap grows, with 1.0 μC on one ball and 10 μC on the other. Then try the sliders: when you change one charge, does the force on one of the balls change while the force on the other stays put?"
+  },
+  "mv4": {
+   "kind": "sim",
+   "id": "mv4",
+   "template": "charges",
+   "settings": {
+    "q1": 2,
+    "q2": 6,
+    "d": 40,
+    "x": 75,
+    "y": 0
+   },
+   "controls": [
+    "q1",
+    "d"
+   ],
+   "show": [
+    "forces"
+   ],
+   "readouts": [
+    "F"
+   ],
+   "ask": "Change the left charge and the gap until each charge feels 3.00 N. Keep an eye on the two arrows: do they ever turn out to be different lengths?"
+  },
+  "mv5": {
+   "kind": "experiment",
+   "id": "mv5",
+   "template": "charges",
+   "settings": {
+    "q1": 3,
+    "q2": 7,
+    "d": 30,
+    "x": 70,
+    "y": 0
+   },
+   "change": [
+    "d"
+   ],
+   "measure": "F",
+   "hidden": "q2",
+   "spread": 0.03,
+   "ask": "The left ball is fixed at 3.0 μC. The charge on the right ball is hidden. Pick several gaps, note the force each time, then work out the size of the hidden charge."
+  }
+ },
+ "questions": {
+  "oq1": {
+   "id": "oq1",
+   "spec": {
+    "type": "compare",
+    "prompt": "In a workshop, a small plastic bead carrying 1.0 μC of positive charge is held 30 cm from a heavy metal ball carrying 10 μC of positive charge. Both rest on smooth rails, so either one is free to slide. They are released at the same instant and spring apart. Which one gets the bigger push from the other?",
+    "concepts": [
+     "Coulomb's law",
+     "Newton's third law",
+     "like charges repel"
+    ],
+    "why": "The two charges always push each other with forces of the same size, 1.00 N in this case, pointing in opposite directions. The bead shoots away fast only because the same push gives a small mass a large acceleration; the heavy ball's push is not smaller.",
+    "view": "ov1",
+    "misconception": true,
+    "a": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "1.0 uC",
+       "q2": "10 uC",
+       "r": "30 cm"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "1.0 uC",
+       "q2": "10 uC",
+       "r": "30 cm"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "The small bead gets the bigger push",
+     "same": "Both get pushes of the same size",
+     "b_bigger": "The big ball gets the bigger push"
+    },
+    "tempting": "a_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "The small bead gets the bigger push"
+     },
+     {
+      "key": "same",
+      "text": "Both get pushes of the same size"
+     },
+     {
+      "key": "b_bigger",
+      "text": "The big ball gets the bigger push"
+     }
+    ],
+    "correct": "same",
+    "temptingKey": "a_bigger",
+    "answer": "1.00 N and 1.00 N"
+   }
+  },
+  "cq1": {
+   "id": "cq1",
+   "spec": {
+    "type": "compare",
+    "prompt": "On a level air track, a light bead carrying +2.0 μC is held 40 cm from a heavier slider carrying +6.0 μC. Both can slide freely. They are released at the same instant and drift apart. Compare the size of the electric push on the bead with the size of the electric push on the slider.",
+    "concepts": [
+     "Coulomb's law",
+     "equal electric forces in a pair",
+     "Newton's third law"
+    ],
+    "why": "The two charges form one interacting pair, so the push on each one has the same size, 0.675 N, even though the bead and the slider are very different objects.",
+    "a": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "2.0 uC",
+       "q2": "6.0 uC",
+       "r": "40 cm"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "6.0 uC",
+       "q2": "2.0 uC",
+       "r": "40 cm"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the push on the bead is bigger",
+     "same": "the two pushes are the same size",
+     "b_bigger": "the push on the slider is bigger"
+    }
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the push on the bead is bigger"
+     },
+     {
+      "key": "same",
+      "text": "the two pushes are the same size"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the push on the slider is bigger"
+     }
+    ],
+    "correct": "same",
+    "answer": "0.675 N and 0.675 N"
+   }
+  },
+  "cq2": {
+   "id": "cq2",
+   "spec": {
+    "type": "compare",
+    "prompt": "Two small spheres carry +3.0 μC and -3.0 μC and are held 20 cm apart, so they pull on each other. The gap between them is then widened to 40 cm and the charges stay the same. Compare the size of the pull on one sphere at the 20 cm gap with the size of the pull on it at the 40 cm gap.",
+    "concepts": [
+     "Coulomb's law",
+     "like and unlike charges"
+    ],
+    "why": "Doubling the gap from 20 cm to 40 cm makes the force four times smaller: 2.02 N becomes 0.506 N.",
+    "a": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "3.0 uC",
+       "q2": "-3.0 uC",
+       "r": "20 cm"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "3.0 uC",
+       "q2": "-3.0 uC",
+       "r": "40 cm"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the pull is bigger at the 20 cm gap",
+     "same": "the pull is the same size at both gaps",
+     "b_bigger": "the pull is bigger at the 40 cm gap"
+    },
+    "tempting": "b_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the pull is bigger at the 20 cm gap"
+     },
+     {
+      "key": "same",
+      "text": "the pull is the same size at both gaps"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the pull is bigger at the 40 cm gap"
+     }
+    ],
+    "correct": "a_bigger",
+    "temptingKey": "b_bigger",
+    "answer": "2.02 N and 0.506 N"
+   }
+  },
+  "cq3": {
+   "id": "cq3",
+   "spec": {
+    "type": "compare",
+    "prompt": "A lab bench has a tiny charged oil droplet carrying +1.0 μC, held 50 cm from a big metal sphere carrying +200 μC. Both sit in smooth grooves and can roll freely. When they are let go, compare the size of the electric push on the droplet with the size of the electric push on the sphere.",
+    "concepts": [
+     "equal electric forces in a pair",
+     "Newton's third law",
+     "Coulomb's law"
+    ],
+    "why": "Coulomb's law gives one size of force for the pair, 7.20 N. That is the push on the droplet and also the push on the sphere, however different the two charges are.",
+    "misconception": true,
+    "a": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "1.0 uC",
+       "q2": "200 uC",
+       "r": "50 cm"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "200 uC",
+       "q2": "1.0 uC",
+       "r": "50 cm"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the droplet gets the bigger push",
+     "same": "the two pushes are the same size",
+     "b_bigger": "the sphere gets the bigger push"
+    },
+    "tempting": "a_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the droplet gets the bigger push"
+     },
+     {
+      "key": "same",
+      "text": "the two pushes are the same size"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the sphere gets the bigger push"
+     }
+    ],
+    "correct": "same",
+    "temptingKey": "a_bigger",
+    "answer": "7.20 N and 7.20 N"
+   }
+  },
+  "cq4": {
+   "id": "cq4",
+   "spec": {
+    "type": "value",
+    "prompt": "A dust grain sitting on a bench picks up 5.0×10¹² extra electrons from a rubbed cloth. What size of charge does the grain now carry?",
+    "concepts": [
+     "charge in coulombs"
+    ],
+    "why": "One electron carries 1.6×10⁻¹⁹ C, so 5.0×10¹² electrons give 8.00×10⁻⁷ C of negative charge.",
+    "steps": [
+     {
+      "fn": "electricity.chargeOfElectrons",
+      "args": {
+       "n": "5.0e12"
+      }
+     }
+    ],
+    "wrong": [
+     "8.00e-6 C",
+     "4.00e-7 C",
+     "8.00e-8 C"
+    ],
+    "answer_unit": "C"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v8e-8",
+      "text": "8.0×10⁻⁸ C"
+     },
+     {
+      "key": "v4e-7",
+      "text": "4.0×10⁻⁷ C"
+     },
+     {
+      "key": "v8e-7",
+      "text": "8.0×10⁻⁷ C"
+     },
+     {
+      "key": "v0.000008",
+      "text": "8.0×10⁻⁶ C"
+     }
+    ],
+    "correct": "v8e-7",
+    "answer": "8.00×10⁻⁷ C"
+   }
+  },
+  "cq5": {
+   "id": "cq5",
+   "spec": {
+    "type": "which_way",
+    "prompt": "Two small silk-wrapped beads hang on threads 15 cm apart. One bead carries +3.0 μC and the other carries -2.0 μC. Take the force as positive if the beads push each other away and negative if they pull toward each other. What does the force between them come out as?",
+    "concepts": [
+     "like and unlike charges"
+    ],
+    "why": "A positive and a negative charge attract, so the force is negative: the beads pull toward each other and the threads swing together.",
+    "steps": [
+     {
+      "fn": "electricity.signedForce",
+      "args": {
+       "q1": "3.0 uC",
+       "q2": "-2.0 uC",
+       "r": "15 cm"
+      }
+     }
+    ],
+    "options": {
+     "positive": "the force is positive: the beads push away and the threads swing apart",
+     "negative": "the force is negative: the beads pull together and the threads swing in"
+    }
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "positive",
+      "text": "the force is positive: the beads push away and the threads swing apart"
+     },
+     {
+      "key": "negative",
+      "text": "the force is negative: the beads pull together and the threads swing in"
+     }
+    ],
+    "correct": "negative",
+    "answer": "−2.40 N"
+   }
+  },
+  "cq6": {
+   "id": "cq6",
+   "spec": {
+    "type": "compare",
+    "prompt": "A balloon rubbed on a jumper carries +6.0 μC. A hand holds the balloon still 25 cm from a light plastic bead carrying +3.0 μC that rests on a smooth table. The bead slides away. A friend says the balloon pushes the bead harder than the bead pushes the balloon. Compare the size of the push on the bead with the size of the push on the balloon.",
+    "concepts": [
+     "equal electric forces in a pair",
+     "Newton's third law"
+    ],
+    "why": "The pair shares one force size, 2.59 N. The balloon pushes the bead with 2.59 N and the bead pushes the balloon with 2.59 N the other way.",
+    "misconception": true,
+    "a": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "3.0 uC",
+       "q2": "6.0 uC",
+       "r": "25 cm"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "6.0 uC",
+       "q2": "3.0 uC",
+       "r": "25 cm"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the push on the bead is bigger",
+     "same": "the two pushes are the same size",
+     "b_bigger": "the push on the balloon is bigger"
+    },
+    "tempting": "a_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the push on the bead is bigger"
+     },
+     {
+      "key": "same",
+      "text": "the two pushes are the same size"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the push on the balloon is bigger"
+     }
+    ],
+    "correct": "same",
+    "temptingKey": "a_bigger",
+    "answer": "2.59 N and 2.59 N"
+   }
+  },
+  "cq7": {
+   "id": "cq7",
+   "spec": {
+    "type": "change",
+    "prompt": "Two small spheres carrying +4.0 μC and -7.0 μC are held 16 cm apart. A clamp then moves them until the gap is 48 cm. By what factor does the size of the force on each sphere change?",
+    "concepts": [
+     "Coulomb's law",
+     "like and unlike charges"
+    ],
+    "why": "The gap is three times bigger, and the force depends on the square of the gap, so the force falls to one ninth of its old size: 9.84 N becomes 1.09 N.",
+    "before": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "4.0 uC",
+       "q2": "-7.0 uC",
+       "r": "16 cm"
+      }
+     }
+    ],
+    "after": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "4.0 uC",
+       "q2": "-7.0 uC",
+       "r": "48 cm"
+      }
+     }
+    ],
+    "quantity": "the size of the force on each sphere",
+    "tempting": "1/3"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "x0.111",
+      "text": "The size of the force on each sphere drops to a ninth"
+     },
+     {
+      "key": "x0.333",
+      "text": "The size of the force on each sphere drops to a third"
+     },
+     {
+      "key": "x1",
+      "text": "The size of the force on each sphere stays the same"
+     },
+     {
+      "key": "x9",
+      "text": "The size of the force on each sphere becomes 9 times as large"
+     }
+    ],
+    "correct": "x0.111",
+    "temptingKey": "x0.333",
+    "answer": "9.84 N to 1.09 N"
+   }
+  },
+  "cq8": {
+   "id": "cq8",
+   "spec": {
+    "type": "compare",
+    "prompt": "A glass rod carrying +3.0 μC and a silk cloth carrying -9.0 μC are held 45 cm apart on a low-friction cart track, and both are free to roll. They are released together and slide toward one another. Compare the size of the pull on the rod with the size of the pull on the cloth.",
+    "concepts": [
+     "equal electric forces in a pair",
+     "Newton's third law",
+     "like and unlike charges"
+    ],
+    "why": "The rod and the cloth attract each other, and the pull on each one is the same size, 1.20 N. Only the directions differ.",
+    "misconception": true,
+    "a": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "3.0 uC",
+       "q2": "-9.0 uC",
+       "r": "45 cm"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "-9.0 uC",
+       "q2": "3.0 uC",
+       "r": "45 cm"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "the pull on the rod is bigger",
+     "same": "the two pulls are the same size",
+     "b_bigger": "the pull on the cloth is bigger"
+    },
+    "tempting": "b_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "the pull on the rod is bigger"
+     },
+     {
+      "key": "same",
+      "text": "the two pulls are the same size"
+     },
+     {
+      "key": "b_bigger",
+      "text": "the pull on the cloth is bigger"
+     }
+    ],
+    "correct": "same",
+    "temptingKey": "b_bigger",
+    "answer": "1.20 N and 1.20 N"
+   }
+  },
+  "cq9": {
+   "id": "cq9",
+   "spec": {
+    "type": "change",
+    "prompt": "Two beads carrying +2.0 μC and +5.0 μC sit 30 cm apart on a bench, held still. The +5.0 μC bead is taken away and a bead carrying +15 μC is put in its place, at the same 30 cm gap. By what factor does the size of the force on each bead change?",
+    "concepts": [
+     "Coulomb's law",
+     "charge in coulombs"
+    ],
+    "why": "Only one charge changed, from 5.0 μC to 15 μC, which is three times larger, so the force on each bead is three times larger: 1.00 N becomes 3.00 N.",
+    "before": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "2.0 uC",
+       "q2": "5.0 uC",
+       "r": "30 cm"
+      }
+     }
+    ],
+    "after": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "2.0 uC",
+       "q2": "15 uC",
+       "r": "30 cm"
+      }
+     }
+    ],
+    "quantity": "the size of the force on each bead",
+    "tempting": "1/3"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "x0.333",
+      "text": "The size of the force on each bead drops to a third"
+     },
+     {
+      "key": "x1",
+      "text": "The size of the force on each bead stays the same"
+     },
+     {
+      "key": "x1.73",
+      "text": "The size of the force on each bead becomes 1.7 times as large"
+     },
+     {
+      "key": "x3",
+      "text": "The size of the force on each bead becomes 3 times as large"
+     }
+    ],
+    "correct": "x3",
+    "temptingKey": "x0.333",
+    "answer": "1.00 N to 3.00 N"
+   }
+  },
+  "pq1": {
+   "id": "pq1",
+   "spec": {
+    "type": "calculate",
+    "prompt": "On a lab bench, a glass bead carrying +3.0 μC is held 25 cm from a plastic bead carrying +5.0 μC. Both beads are tiny compared with the gap. Find the size of the electric force on the glass bead, and the size of the electric force on the plastic bead. Give your answer in newtons.",
+    "concepts": [
+     "Coulomb's law",
+     "Newton's third law",
+     "point charges"
+    ],
+    "why": "The formula uses the product of the two charges, so it gives the same value whichever bead you ask about: 2.16 N on the glass bead and 2.16 N on the plastic bead. Both are pushes, and they point in opposite directions.",
+    "hint": "Write the charges in coulombs and the gap in metres. Work out the force on the glass bead first, then think about which charge sits where in the formula for the plastic bead.",
+    "steps": [
+     {
+      "id": "f_glass",
+      "fn": "electricity.force",
+      "args": {
+       "q1": "3.0 uC",
+       "q2": "5.0 uC",
+       "r": "25 cm"
+      }
+     },
+     {
+      "id": "f_plastic",
+      "fn": "electricity.force",
+      "args": {
+       "q1": "5.0 uC",
+       "q2": "3.0 uC",
+       "r": "25 cm"
+      }
+     }
+    ],
+    "answer_unit": "N"
+   },
+   "solved": {
+    "answer": "2.16 N",
+    "work": [
+     {
+      "idea": "The force on each charge depends on the product of both charges and falls with the square of the distance. The two charges push or pull each other equally hard.",
+      "symbolic": "Fe = k*abs(q1*q2)/r^2",
+      "filled": "Fe = (9.0e9 N*m^2/C^2) * abs((3.0 uC) * (5.0 uC)) / (25 cm)^2",
+      "result": "Fe = 2.16 N",
+      "latex": "F_{e} = \\frac{k \\left|q_{1} q_{2}\\right|}{r^{2}}",
+      "filledLatex": "F_{e} = \\frac{\\left(9.0 \\times 10^{9}\\,\\mathrm{N{\\cdot}m^{2}/C^{2}}\\right) \\allowbreak \\left|\\left(3.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right) \\allowbreak \\left(5.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right)\\right|}{\\left(25\\,\\mathrm{cm}\\right)^{2}}",
+      "resultLatex": "F_{e} = 2.16\\,\\mathrm{N}"
+     },
+     {
+      "idea": "The force on each charge depends on the product of both charges and falls with the square of the distance. The two charges push or pull each other equally hard.",
+      "symbolic": "Fe = k*abs(q1*q2)/r^2",
+      "filled": "Fe = (9.0e9 N*m^2/C^2) * abs((5.0 uC) * (3.0 uC)) / (25 cm)^2",
+      "result": "Fe = 2.16 N",
+      "latex": "F_{e} = \\frac{k \\left|q_{1} q_{2}\\right|}{r^{2}}",
+      "filledLatex": "F_{e} = \\frac{\\left(9.0 \\times 10^{9}\\,\\mathrm{N{\\cdot}m^{2}/C^{2}}\\right) \\allowbreak \\left|\\left(5.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right) \\allowbreak \\left(3.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right)\\right|}{\\left(25\\,\\mathrm{cm}\\right)^{2}}",
+      "resultLatex": "F_{e} = 2.16\\,\\mathrm{N}"
+     }
+    ]
+   }
+  },
+  "pq2": {
+   "id": "pq2",
+   "spec": {
+    "type": "calculate",
+    "prompt": "Inside a vacuum test chamber, a small metal sphere carrying +4.0 μC is held 12 cm from a second sphere carrying −7.0 μC. Both spheres are tiny compared with the gap. Find the size of the electric force on each sphere, in newtons.",
+    "concepts": [
+     "Coulomb's law",
+     "Newton's third law"
+    ],
+    "why": "Only the sizes of the charges and the distance enter the formula, so the sign of −7.0 μC tells you the pair pulls together but not how hard. Each sphere feels 17.5 N, and because the charges have unlike signs, each is pulled toward the other.",
+    "hint": "The sign of a charge tells you the direction of the pair's force. For the size, use both charges as positive numbers.",
+    "steps": [
+     {
+      "id": "f",
+      "fn": "electricity.force",
+      "args": {
+       "q1": "4.0 uC",
+       "q2": "-7.0 uC",
+       "r": "12 cm"
+      }
+     }
+    ],
+    "answer_unit": "N"
+   },
+   "solved": {
+    "answer": "17.5 N",
+    "work": [
+     {
+      "idea": "The force on each charge depends on the product of both charges and falls with the square of the distance. The two charges push or pull each other equally hard.",
+      "symbolic": "Fe = k*abs(q1*q2)/r^2",
+      "filled": "Fe = (9.0e9 N*m^2/C^2) * abs((4.0 uC) * (-7.0 uC)) / (12 cm)^2",
+      "result": "Fe = 17.5 N",
+      "latex": "F_{e} = \\frac{k \\left|q_{1} q_{2}\\right|}{r^{2}}",
+      "filledLatex": "F_{e} = \\frac{\\left(9.0 \\times 10^{9}\\,\\mathrm{N{\\cdot}m^{2}/C^{2}}\\right) \\allowbreak \\left|\\left(4.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right) \\allowbreak \\left(-7.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right)\\right|}{\\left(12\\,\\mathrm{cm}\\right)^{2}}",
+      "resultLatex": "F_{e} = 17.5\\,\\mathrm{N}"
+     }
+    ]
+   }
+  },
+  "pq3": {
+   "id": "pq3",
+   "spec": {
+    "type": "calculate",
+    "prompt": "In an electrostatic paint sprayer, the metal nozzle tip carries +2.0 μC and a droplet in flight carries −2.0 nC. The droplet is 5.0 cm from the nozzle tip. Find the electric force on the droplet, in newtons, taking the force toward the nozzle tip as negative, and say which way it acts. The sprayer runs from a 60 kV supply.",
+    "concepts": [
+     "Coulomb's law",
+     "repulsion and attraction",
+     "point charges"
+    ],
+    "why": "The two charges have unlike signs, so the droplet is pulled toward the nozzle tip. Using the sizes of the charges in the law, 2.0 μC and 2.0 nC at 5.0 cm, gives 0.0144 N.",
+    "hint": "Check the units first: the two charges are not given in the same unit, and the gap is in centimetres.",
+    "steps": [
+     {
+      "id": "f",
+      "fn": "electricity.signedForce",
+      "args": {
+       "q1": "2.0 uC",
+       "q2": "-2.0 nC",
+       "r": "5.0 cm"
+      }
+     }
+    ],
+    "answer_unit": "N",
+    "direction": {
+     "steps": [
+      {
+       "id": "d",
+       "fn": "electricity.signedForce",
+       "args": {
+        "q1": "2.0 uC",
+        "q2": "-2.0 nC",
+        "r": "5.0 cm"
+       }
+      }
+     ],
+     "positive": "pushed away from the nozzle tip",
+     "negative": "pulled toward the nozzle tip"
+    },
+    "extra_info": "The 60 kV supply voltage. It sets how the sprayer is powered, but it does not enter the force between the nozzle tip and the droplet."
+   },
+   "solved": {
+    "answer": "0.0144 N",
+    "work": [
+     {
+      "idea": "Like charges give a positive product and push apart. Opposite charges give a negative product and pull together.",
+      "symbolic": "Fe = k*q1*q2/r^2",
+      "filled": "Fe = (9.0e9 N*m^2/C^2) * (2.0 uC) * (-2.0 nC) / (5.0 cm)^2",
+      "result": "Fe = −0.0144 N",
+      "latex": "F_{e} = \\frac{k q_{1} q_{2}}{r^{2}}",
+      "filledLatex": "F_{e} = \\frac{\\left(9.0 \\times 10^{9}\\,\\mathrm{N{\\cdot}m^{2}/C^{2}}\\right) \\allowbreak \\left(2.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right) \\allowbreak \\left(-2.0\\,\\mathrm{nC}\\right)}{\\left(5.0\\,\\mathrm{cm}\\right)^{2}}",
+      "resultLatex": "F_{e} = -0.0144\\,\\mathrm{N}"
+     }
+    ],
+    "direction": "pulled toward the nozzle tip"
+   }
+  },
+  "pq4": {
+   "id": "pq4",
+   "spec": {
+    "type": "calculate",
+    "prompt": "A bead carrying +5.0 μC is held fixed. A second bead sits 20 cm away along the same line, and the two beads push apart with a force of 1.8 N. (a) Find the charge on the second bead. (b) That same second bead is now held 10 cm from a +2.0 μC bead. Find the size of the force on the second bead in this new spot, and say whether it is pushed away from the +2.0 μC bead or pulled toward it. Give the force in newtons.",
+    "concepts": [
+     "Coulomb's law",
+     "Newton's third law"
+    ],
+    "why": "Rearranging the law gives the second bead's charge as 1.60×10⁻⁶ C. Putting that charge into the law again with a +2.0 μC bead 10 cm away gives 2.88 N. Both charges are positive, so the beads push apart and the force on the second bead points away from the +2.0 μC bead.",
+    "hint": "Start from the force between the two beads 20 cm apart and work back to the unknown charge. Then use that charge in a fresh force calculation.",
+    "steps": [
+     {
+      "id": "qB",
+      "fn": "electricity.chargeFromForce",
+      "args": {
+       "Fe": "1.8 N",
+       "r": "20 cm",
+       "q1": "5.0 uC"
+      }
+     },
+     {
+      "id": "f2",
+      "fn": "electricity.signedForce",
+      "args": {
+       "q1": "2.0 uC",
+       "q2": "$qB",
+       "r": "10 cm"
+      }
+     }
+    ],
+    "answer_unit": "N",
+    "direction": {
+     "steps": [
+      {
+       "id": "qBdir",
+       "fn": "electricity.chargeFromForce",
+       "args": {
+        "Fe": "1.8 N",
+        "r": "20 cm",
+        "q1": "5.0 uC"
+       }
+      },
+      {
+       "id": "d",
+       "fn": "electricity.signedForce",
+       "args": {
+        "q1": "2.0 uC",
+        "q2": "$qBdir",
+        "r": "10 cm"
+       }
+      }
+     ],
+     "positive": "pushed away from the +2.0 μC bead",
+     "negative": "pulled toward the +2.0 μC bead"
+    }
+   },
+   "solved": {
+    "answer": "2.88 N",
+    "work": [
+     {
+      "idea": "Rearrange Coulomb's law for the unknown charge.",
+      "symbolic": "q2 = Fe*r^2/(k*q1)",
+      "filled": "q2 = (1.8 N) * (20 cm)^2 / ((9.0e9 N*m^2/C^2) * (5.0 uC))",
+      "result": "q2 = 1.60×10⁻⁶ C",
+      "latex": "q_{2} = \\frac{F_{e} r^{2}}{k q_{1}}",
+      "filledLatex": "q_{2} = \\frac{\\left(1.8\\,\\mathrm{N}\\right) \\allowbreak \\left(20\\,\\mathrm{cm}\\right)^{2}}{\\left(9.0 \\times 10^{9}\\,\\mathrm{N{\\cdot}m^{2}/C^{2}}\\right) \\allowbreak \\left(5.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right)}",
+      "resultLatex": "q_{2} = 1.60 \\times 10^{-6}\\,\\mathrm{C}"
+     },
+     {
+      "idea": "Like charges give a positive product and push apart. Opposite charges give a negative product and pull together.",
+      "symbolic": "Fe = k*q1*q2/r^2",
+      "filled": "Fe = (9.0e9 N*m^2/C^2) * (2.0 uC) * (1.600×10⁻⁶ C) / (10 cm)^2",
+      "result": "Fe = 2.88 N",
+      "latex": "F_{e} = \\frac{k q_{1} q_{2}}{r^{2}}",
+      "filledLatex": "F_{e} = \\frac{\\left(9.0 \\times 10^{9}\\,\\mathrm{N{\\cdot}m^{2}/C^{2}}\\right) \\allowbreak \\left(2.0\\,\\mathrm{\\mu\\mkern-2mu\\,C}\\right) \\allowbreak \\left(1.600 \\times 10^{-6}\\,\\mathrm{C}\\right)}{\\left(10\\,\\mathrm{cm}\\right)^{2}}",
+      "resultLatex": "F_{e} = 2.88\\,\\mathrm{N}"
+     }
+    ],
+    "direction": "pushed away from the +2.0 μC bead"
+   }
+  },
+  "pq5": {
+   "id": "pq5",
+   "spec": {
+    "type": "change",
+    "prompt": "A heavy metal sphere carrying +20 μC sits on an insulating stand, 50 cm from a tiny bead carrying +1.0 μC. The bead's charge is then doubled to +2.0 μC, and the gap stays at 50 cm. By what factor does the size of the force on the metal sphere change?",
+    "concepts": [
+     "Coulomb's law",
+     "Newton's third law"
+    ],
+    "why": "The force between the pair is set by the product of both charges, so doubling either charge doubles the force. Newton's third law makes the force on the metal sphere equal in size to the force on the bead, so it doubles too: from 0.720 N to 1.44 N.",
+    "misconception": true,
+    "hint": "The two spheres always feel forces of the same size. Ask what the pair's force does when one charge doubles.",
+    "before": [
+     {
+      "id": "before",
+      "fn": "electricity.signedForce",
+      "args": {
+       "q1": "20 uC",
+       "q2": "1.0 uC",
+       "r": "50 cm"
+      }
+     }
+    ],
+    "after": [
+     {
+      "id": "after",
+      "fn": "electricity.signedForce",
+      "args": {
+       "q1": "20 uC",
+       "q2": "2.0 uC",
+       "r": "50 cm"
+      }
+     }
+    ],
+    "quantity": "the size of the force on the metal sphere",
+    "tempting": "1 (unchanged)"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "x0.5",
+      "text": "The size of the force on the metal sphere halves"
+     },
+     {
+      "key": "x1",
+      "text": "The size of the force on the metal sphere stays the same"
+     },
+     {
+      "key": "x1.41",
+      "text": "The size of the force on the metal sphere becomes 1.4 times as large"
+     },
+     {
+      "key": "x2",
+      "text": "The size of the force on the metal sphere doubles"
+     }
+    ],
+    "correct": "x2",
+    "temptingKey": "x1",
+    "answer": "0.720 N to 1.44 N"
+   }
+  },
+  "mq1": {
+   "id": "mq1",
+   "spec": {
+    "type": "compare",
+    "prompt": "In a school lab a big demo sphere holds 6.0 μC of positive charge and a tiny foil ball holds 0.80 μC of positive charge. Their centres are 25 cm apart and both sit on a low-friction air track, so each one is free to slide. They are let go at the same instant and push apart. Compare the push the big sphere feels with the push the foil ball feels.",
+    "concepts": [
+     "Coulomb's law",
+     "Newton's third law",
+     "equal and opposite force pairs"
+    ],
+    "why": "In $F = \\frac{kq_1q_2}{r^2}$ each charge is multiplied by the other, so the same 0.691 N comes out for both. Newton's third law says the pair of forces is equal in size and opposite in direction.",
+    "hint": "Ask whether the formula treats the two charges differently, and whether either charge is missing from it.",
+    "a": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "6.0 uC",
+       "q2": "0.80 uC",
+       "r": "25 cm"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "electricity.force",
+      "args": {
+       "q1": "0.80 uC",
+       "q2": "6.0 uC",
+       "r": "25 cm"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "The big sphere feels the bigger push, because it carries the larger charge.",
+     "same": "They feel pushes of the same size, in opposite directions.",
+     "b_bigger": "The foil ball feels the bigger push, because the big charge drives the pair."
+    },
+    "tempting": "b_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "The big sphere feels the bigger push, because it carries the larger charge."
+     },
+     {
+      "key": "same",
+      "text": "They feel pushes of the same size, in opposite directions."
+     },
+     {
+      "key": "b_bigger",
+      "text": "The foil ball feels the bigger push, because the big charge drives the pair."
+     }
+    ],
+    "correct": "same",
+    "temptingKey": "b_bigger",
+    "answer": "0.691 N and 0.691 N"
+   }
+  },
+  "mq2": {
+   "id": "mq2",
+   "spec": {
+    "type": "set",
+    "prompt": "Use the interactive charges view. The right ball stays at 6.0 μC. Move the left charge and the gap until the force readout shows that each charge feels 3.00 N. Check the readout to see whether there is one force for the pair or two different ones.",
+    "concepts": [
+     "Coulomb's law",
+     "Newton's third law",
+     "equal and opposite force pairs"
+    ],
+    "why": "Only one number is reported, because both charges feel that same force. For example −5.0 μC on the left with the balls 30 cm apart gives 3.00 N on each one, and the two arrows stay the same length.",
+    "view": "mv4",
+    "controls": [
+     "q1",
+     "d"
+    ],
+    "readout": "F",
+    "goal": "3.00 N"
+   },
+   "solved": {
+    "goal": {
+     "readout": "F",
+     "value": 3,
+     "tolerance": 0.3000000000000007,
+     "example": {
+      "q1": 5,
+      "q2": 6,
+      "d": 30,
+      "x": 75,
+      "y": 0
+     }
+    },
+    "answer": "Left charge: 5.00 μC, Distance between them: 30.0 cm"
+   }
+  },
+  "mq3": {
+   "id": "mq3",
+   "spec": {
+    "type": "measure",
+    "prompt": "Open the experiment. The left ball holds 3.0 μC of positive charge and the charge on the right ball is hidden from you. Vary the gap, record the force each time, and work out the size of the hidden charge.",
+    "concepts": [
+     "Coulomb's law",
+     "force between point charges",
+     "solving for a charge"
+    ],
+    "why": "Rearranging $F = \\frac{kq_1q_2}{r^2}$ gives $q_2 = \\frac{Fr^2}{kq_1}$. Take any reading with the 3.0 μC ball on the left, put it in, and the right ball comes out at 7.0 μC.",
+    "view": "mv5"
+   },
+   "solved": {
+    "hidden": {
+     "param": "q2",
+     "value": 0.000007,
+     "unit": "uC"
+    },
+    "answer": "7.00 μC"
+   }
+  }
+ },
+ "calcs": [
+  [
+   {
+    "id": "Fpair",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "1.0 uC",
+     "q2": "10 uC",
+     "r": "30 cm"
+    }
+   },
+   {
+    "id": "signed",
+    "fn": "electricity.signedForce",
+    "args": {
+     "q1": "1.0 uC",
+     "q2": "10 uC",
+     "r": "30 cm"
+    }
+   },
+   {
+    "id": "EfromBig",
+    "fn": "electricity.pointField",
+    "args": {
+     "q": "10 uC",
+     "r": "30 cm"
+    }
+   },
+   {
+    "id": "EfromSmall",
+    "fn": "electricity.pointField",
+    "args": {
+     "q": "1.0 uC",
+     "r": "30 cm"
+    }
+   },
+   {
+    "id": "onBig",
+    "fn": "electricity.forceFromField",
+    "args": {
+     "q": "10 uC",
+     "E": "$EfromSmall"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "2.0 uC",
+     "q2": "6.0 uC",
+     "r": "40 cm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "before",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "3.0 uC",
+     "q2": "-3.0 uC",
+     "r": "20 cm"
+    }
+   },
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "3.0 uC",
+     "q2": "-3.0 uC",
+     "r": "40 cm"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "1.0 uC",
+     "q2": "200 uC",
+     "r": "50 cm"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "electricity.chargeOfElectrons",
+    "args": {
+     "n": "5.0e12"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "electricity.signedForce",
+    "args": {
+     "q1": "3.0 uC",
+     "q2": "-2.0 uC",
+     "r": "15 cm"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "6.0 uC",
+     "q2": "3.0 uC",
+     "r": "25 cm"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "4.0 uC",
+     "q2": "-7.0 uC",
+     "r": "16 cm"
+    }
+   },
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "4.0 uC",
+     "q2": "-7.0 uC",
+     "r": "48 cm"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "3.0 uC",
+     "q2": "-9.0 uC",
+     "r": "45 cm"
+    }
+   }
+  ],
+  [
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "2.0 uC",
+     "q2": "5.0 uC",
+     "r": "30 cm"
+    }
+   },
+   {
+    "fn": "electricity.force",
+    "args": {
+     "q1": "2.0 uC",
+     "q2": "15 uC",
+     "r": "30 cm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "f_glass",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "3.0 uC",
+     "q2": "5.0 uC",
+     "r": "25 cm"
+    }
+   },
+   {
+    "id": "f_plastic",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "5.0 uC",
+     "q2": "3.0 uC",
+     "r": "25 cm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "f",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "4.0 uC",
+     "q2": "-7.0 uC",
+     "r": "12 cm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "qB",
+    "fn": "electricity.chargeFromForce",
+    "args": {
+     "Fe": "1.8 N",
+     "r": "20 cm",
+     "q1": "5.0 uC"
+    }
+   },
+   {
+    "id": "f2",
+    "fn": "electricity.signedForce",
+    "args": {
+     "q1": "2.0 uC",
+     "q2": "$qB",
+     "r": "10 cm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "before",
+    "fn": "electricity.signedForce",
+    "args": {
+     "q1": "20 uC",
+     "q2": "1.0 uC",
+     "r": "50 cm"
+    }
+   },
+   {
+    "id": "after",
+    "fn": "electricity.signedForce",
+    "args": {
+     "q1": "20 uC",
+     "q2": "2.0 uC",
+     "r": "50 cm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "f",
+    "fn": "electricity.signedForce",
+    "args": {
+     "q1": "8.0 uC",
+     "q2": "-2.0 nC",
+     "r": "5.0 mm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "f",
+    "fn": "electricity.signedForce",
+    "args": {
+     "q1": "2.0 uC",
+     "q2": "-2.0 nC",
+     "r": "5.0 cm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "workshop",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "1.0 uC",
+     "q2": "10 uC",
+     "r": "30 cm"
+    }
+   },
+   {
+    "id": "pair",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "6.0 uC",
+     "q2": "0.80 uC",
+     "r": "25 cm"
+    }
+   },
+   {
+    "id": "goalF",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "5.0 uC",
+     "q2": "6.0 uC",
+     "r": "30 cm"
+    }
+   }
+  ],
+  [
+   {
+    "id": "expF",
+    "fn": "electricity.force",
+    "args": {
+     "q1": "3.0 uC",
+     "q2": "7.0 uC",
+     "r": "30 cm"
+    }
+   },
+   {
+    "fn": "electricity.chargeFromForce",
+    "args": {
+     "Fe": "$expF",
+     "r": "30 cm",
+     "q1": "3.0 uC"
+    }
+   }
+  ]
+ ],
+ "ideas": [
+  {
+   "name": "Coulomb's law",
+   "aka": [
+    "electric force between two point charges",
+    "coulomb force"
+   ],
+   "sentence": "Two point charges push or pull with a force of size $F = \\frac{k q_1 q_2}{r^2}$, where r is the gap between their centres.",
+   "area": "electricity",
+   "formula": "F = k q_1 q_2 / r^2"
+  },
+  {
+   "name": "equal electric forces in a pair",
+   "aka": [
+    "same-size push on both charges",
+    "force pair of two charges"
+   ],
+   "sentence": "Coulomb's law gives one size of force for the pair, and that one size is the push or pull felt by each charge, with opposite directions.",
+   "area": "electricity",
+   "formula": "F_1 = -F_2"
+  },
+  {
+   "name": "Newton's third law",
+   "aka": [
+    "action and reaction",
+    "third law pairs"
+   ],
+   "sentence": "When two objects interact, the force on one from the other is equal in size and opposite in direction to the force on the other from the first.",
+   "area": "motion"
+  },
+  {
+   "name": "like and unlike charges",
+   "aka": [
+    "repulsion and attraction of charges"
+   ],
+   "sentence": "Two charges of the same sign push each other apart, and two charges of opposite sign pull each other together.",
+   "area": "electricity"
+  },
+  {
+   "name": "charge in coulombs",
+   "aka": [
+    "coulomb",
+    "quantity of electric charge"
+   ],
+   "sentence": "Charge is measured in coulombs, and one electron carries 1.6×10⁻¹⁹ C of negative charge.",
+   "area": "electricity"
+  },
+  {
+   "name": "gravitational force",
+   "aka": [
+    "Newton's law of gravitation"
+   ],
+   "sentence": "Two masses pull on each other with a force that falls as one over the square of the gap between them.",
+   "area": "gravity"
+  }
+ ],
+ "links": [
+  {
+   "from": "Coulomb's law",
+   "to": "charge in coulombs",
+   "type": "needs",
+   "sentence": "To get the size of the force, both charges go into the equation in coulombs and the gap between their centres goes in in metres."
+  },
+  {
+   "from": "Coulomb's law",
+   "to": "like and unlike charges",
+   "type": "needs",
+   "sentence": "The signs of the two charges decide whether the force from Coulomb's law pushes them apart or pulls them together, while the sizes of the charges and the gap give the force's size."
+  },
+  {
+   "from": "equal electric forces in a pair",
+   "to": "Newton's third law",
+   "type": "needs",
+   "sentence": "Because the two charges are the only two objects touching each other through the electric force, Newton's third law makes the force on each charge equal in size and opposite in direction."
+  },
+  {
+   "from": "equal electric forces in a pair",
+   "to": "Coulomb's law",
+   "type": "needs",
+   "sentence": "Coulomb's law supplies the one size of force for the pair, and that same number is the push on the small charge and the push on the large one."
+  },
+  {
+   "from": "Coulomb's law",
+   "to": "gravitational force",
+   "type": "is like",
+   "sentence": "Both follow the same pattern, a constant times the product of the two amounts divided by the square of the gap, but gravity always pulls and uses mass while the electric force can push or pull and uses charge."
+  }
+ ],
+ "reviewNotes": []
+}

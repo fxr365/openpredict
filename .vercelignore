@@ -1,0 +1,9 @@
+# Never uploaded with a deployment
+reference
+tests
+scripts
+.data
+.claude
+*.test.ts
+playwright.config.ts
+vitest.config.ts

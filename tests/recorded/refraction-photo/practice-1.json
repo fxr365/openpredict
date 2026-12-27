@@ -1,0 +1,28 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Now the rank question: compute four angles.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-8d6218e0be0cbf3e",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"args\": {\"n1\": \"1.33\", \"n2\": \"1.00\", \"theta1\": \"30 deg\"}, \"fn\": \"waves.refraction\", \"id\": \"into_air\"}, {\"args\": {\"n1\": \"1.33\", \"n2\": \"1.31\", \"theta1\": \"30 deg\"}, \"fn\": \"waves.refraction\", \"id\": \"into_ice\"}, {\"args\": {\"n1\": \"1.33\", \"n2\": \"1.50\", \"theta1\": \"30 deg\"}, \"fn\": \"waves.refraction\", \"id\": \"into_glass\"}, {\"args\": {\"n1\": \"1.33\", \"n2\": \"2.42\", \"theta1\": \"30 deg\"}, \"fn\": \"waves.refraction\", \"id\": \"into_diamond\"}]}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-b62d8d3a5585f7ba",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"args\": {\"n\": \"1.52\"}, \"fn\": \"waves.lightSpeedInMaterial\", \"id\": \"v_glass\"}]}"
+    }
+   }
+  ]
+ }
+}

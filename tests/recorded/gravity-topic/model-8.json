@@ -1,0 +1,27 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-bb3e853c220eac8c",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"set\", \"prompt\": \"Using the height control, move the 70 kg object until the pull per kilogram there has dropped to half of what it is on the ground. Check the reading for \\\"Compared with the ground\\\".\", \"concepts\": [\"Gravitational field strength\", \"Distance from centre\", \"Inverse square law\"], \"why\": \"To halve the field you must double the distance from Earth's centre. Half the surface value, 4.90 N/kg, comes at a height of about 2643 km, far above the top of the air, so the field is still half strength long after the air has ended.\", \"view\": \"mv1\", \"controls\": [\"h\"], \"readout\": \"ratio\", \"goal\": \"50 %\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-b920114bb8d94488",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"pattern\", \"prompt\": \"From your table and plot, describe how the field strength depends on the distance measured from the planet's centre. Then say what your readings show about the pull just above the top of the air.\", \"concepts\": [\"Gravitational field strength\", \"Inverse square law\", \"Distance from centre\"], \"why\": \"Each time the distance from the centre doubles, the field strength falls to a quarter of its value: the field follows an inverse square law, $g = GM/r^2$. It never reaches zero at any height, so the top of the air marks nothing for gravity.\", \"view\": \"mv4\", \"misconception\": true, \"hint\": \"Compare the reading with the distance from the centre, not with the height above the ground alone.\", \"change\": \"h\", \"measure\": \"g\"}"
+    }
+   }
+  ]
+ }
+}

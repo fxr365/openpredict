@@ -1,0 +1,28 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Let me resend properly.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-88b20879d8cfe7df",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"fn\": \"waves.lightSpeedInMaterial\", \"args\": {\"n\": \"1.33\"}, \"id\": \"vw\"}, {\"fn\": \"waves.lightSpeedInMaterial\", \"args\": {\"n\": \"1.00\"}, \"id\": \"vair\"}, {\"fn\": \"waves.refraction\", \"args\": {\"n1\": \"1.33\", \"theta1\": \"0.6981 rad\", \"n2\": \"1.00\"}, \"id\": \"out40\"}, {\"fn\": \"waves.refraction\", \"args\": {\"n1\": \"1.00\", \"theta1\": \"0.6981 rad\", \"n2\": \"1.33\"}, \"id\": \"in40\"}, {\"fn\": \"waves.criticalAngle\", \"args\": {\"n2\": \"1.00\", \"n1\": \"1.33\"}, \"id\": \"crit\"}]}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-a40768d63b048962",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"fn\": \"waves.refraction\", \"args\": {\"n1\": \"1.33\", \"theta1\": \"0.7854 rad\", \"n2\": \"1.00\"}, \"id\": \"out45\"}, {\"fn\": \"waves.refraction\", \"args\": {\"n1\": \"1.33\", \"theta1\": \"0.8378 rad\", \"n2\": \"1.00\"}, \"id\": \"out48\"}]}"
+    }
+   }
+  ]
+ }
+}

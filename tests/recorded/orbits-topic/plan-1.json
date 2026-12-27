@@ -1,0 +1,20 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Shorten.\n\nneeds.0: \"Gravity acts between any two masses at any distance, not only near the ground.\" (76 chars) ok.\nneeds.1: \"Circular motion needs a net force pointing to the centre of the circle.\" (69) ok.\n\nmisconception.right: shorten to <=300 chars.\n\n\"At satellite height gravity is still about 90% of its surface value, and it is the only force acting. Gravity pulls the satellite inward every second; its sideways speed makes the ground curve away just as fast, so it keeps falling round the Earth. No engine is needed.\" Count: roughly 270. Good.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-bbcb10d0f7a6c5e0",
+    "type": "function",
+    "function": {
+     "name": "submit_plan",
+     "arguments": "{\"status\": \"ok\", \"plan\": {\"area\": \"gravity\", \"equations\": [{\"equation\": \"v = sqrt(G*M/r)\", \"units\": {\"M\": \"kg\", \"r\": \"m\", \"v\": \"m/s\"}}, {\"equation\": \"T = 2*pi*sqrt(r^3/(G*M))\", \"units\": {\"M\": \"kg\", \"T\": \"s\", \"r\": \"m\"}}, {\"equation\": \"g = G*M/r^2\", \"units\": {\"M\": \"kg\", \"g\": \"N/kg\", \"r\": \"m\"}}, {\"equation\": \"v_esc = sqrt(2*G*M/r)\", \"units\": {\"M\": \"kg\", \"r\": \"m\", \"v_esc\": \"m/s\"}}], \"functions\": [\"gravity.fieldAtAltitude\", \"gravity.surfaceRatio\", \"gravity.orbitSpeed\", \"gravity.orbitPeriod\", \"gravity.orbitRadius\", \"gravity.keplerPeriod\", \"gravity.escapeSpeed\", \"gravity.force\"], \"level\": \"senior high school\", \"mainIdea\": \"A satellite stays in orbit not because gravity is absent but because gravity is the only force on it: it falls towards the Earth the whole time, and its sideways speed makes the Earth's surface curve away just as fast, so the fall never reaches the ground.\", \"misconception\": {\"right\": \"At satellite height gravity is still about 90% of its surface value, and it is the only force acting. Gravity pulls the satellite inward every second; its sideways speed makes the ground curve away just as fast, so it keeps falling round the Earth. No engine is needed there.\", \"wrong\": \"A satellite stays up because it has escaped the Earth's gravity (there is no gravity in space), or because its engines keep pushing it along.\"}, \"needs\": [\"Gravity acts between any two masses at any distance, not only near the ground.\", \"Circular motion needs a net force pointing to the centre of the circle.\", \"Everyday projectile idea: a sideways launch curves downwards.\", \"Inverse-square weakening of gravity with distance from the Earth's centre.\"], \"notCovered\": [\"Elliptical orbits and the equal-areas law\", \"Real launches: atmospheric drag, thrust phases, rocket staging\", \"Tides and third-body perturbations\"], \"situation\": \"A learner predicts what a scale would read if you stood on it at the height of the International Space Station: near zero, as if gravity had stopped, or close to your ground weight? And if instead you throw a ball sideways at 8 km/s from that height, does it drop straight down or curve round the Earth?\", \"templates\": [\"orbit\", \"climb\", \"energy-well\"], \"title\": \"Why satellites stay in orbit: falling around the Earth\"}}"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Views don't exist yet — presumably another part creates them. Just omit the view field.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-8417f9620aa46123",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"During a spacewalk, an astronaut of mass 350 kg is 400 km above the Earth's surface. The Earth has mass 5.97 × 10²⁴ kg and radius 6370 km. Find the gravitational pull of the Earth on her. Give the size of the pull in newtons and say which way it points.\", \"concepts\": [\"gravity at satellite height\", \"distance measured from the Earth's centre\", \"weight\"], \"why\": \"At 400 km the distance from the Earth's centre is the radius plus the height, and the field there is 8.69 N/kg. Multiply by 350 kg and the pull is 3040 N, pointing to the centre of the Earth. Gravity at that height is about nine tenths of its ground value, not zero.\", \"steps\": [{\"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"4.0e5 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_iss\"}, {\"args\": {\"g\": \"$g_iss\", \"m\": \"350 kg\"}, \"fn\": \"gravity.weight\", \"id\": \"w_astro\"}], \"answer_unit\": \"N\", \"hint\": \"What distance do you put into the gravity formula: the height above the ground, or the distance from the Earth's centre?\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-afb8fbf616db7c21",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A 250 kg lunar lander circles the Moon in a low orbit 100 km above the surface. The Moon has mass 7.35 × 10²² kg and radius 1737 km. Work it the same way as the astronaut problem: start from the distance to the Moon's centre, then find the gravitational pull of the Moon on the lander. Give the answer in newtons.\", \"concepts\": [\"gravity at satellite height\", \"distance measured from the centre\", \"weight\"], \"why\": \"The distance from the Moon's centre is 1737 km plus 100 km. The field there is 1.45 N/kg, so the pull on 250 kg is 363 N towards the Moon's centre. A low lunar orbit is still well inside the Moon's gravity.\", \"steps\": [{\"args\": {\"M\": \"7.35e22 kg\", \"R\": \"1.737e6 m\", \"h\": \"1.0e5 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_moon\"}, {\"args\": {\"g\": \"$g_moon\", \"m\": \"250 kg\"}, \"fn\": \"gravity.weight\", \"id\": \"w_craft\"}], \"answer_unit\": \"N\", \"hint\": \"The lander is 100 km above the ground, but gravity acts from the Moon's centre.\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-bdccf3e1d5e81c9c",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A navigation satellite is placed in a circular orbit around the Earth that takes 12 hours per orbit. Take the Earth's mass as 5.97 × 10²⁴ kg. Find the speed of the satellite in its orbit, in m/s.\", \"concepts\": [\"circular motion needs a force to the centre\", \"orbital speed\", \"orbit radius from the period\"], \"why\": \"The 12 hour period fixes the orbit radius at 2.66 × 10⁷ m from the Earth's centre. At that radius the orbital speed is 3870 m/s. The speed is set by the radius and the Earth's mass, not by the satellite's own mass.\", \"steps\": [{\"args\": {\"M\": \"5.97e24 kg\", \"T\": \"43200 s\"}, \"fn\": \"gravity.orbitRadius\", \"id\": \"r_gps\"}, {\"args\": {\"M\": \"5.97e24 kg\", \"r\": \"$r_gps\"}, \"fn\": \"gravity.orbitSpeed\", \"id\": \"v_gps\"}], \"answer_unit\": \"m/s\", \"hint\": \"The period gives you the radius of the circle first. Then ask what sideways speed keeps a circle of that radius around the Earth.\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-8c9da2d59ce1da7d",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"calculate\", \"prompt\": \"A 2 500 kg television satellite is to circle the Earth once every 24 hours from a height of 35 800 km above the ground. Find the gravitational force per kilogram acting on it at that height, in N/kg. The Earth has mass 5.97 × 10²⁴ kg and radius 6370 km.\", \"concepts\": [\"gravity at satellite height\", \"inverse-square weakening with distance from the centre\", \"field strength as force per kilogram\"], \"why\": \"The distance from the Earth's centre is 6370 km plus 35 800 km, and the field there is 0.224 N/kg. Every kilogram at that height is pulled with 0.224 N, and that pull is what keeps the satellite circling.\", \"extra_info\": \"The satellite's mass of 2 500 kg plays no part in finding the force per kilogram at that height.\", \"misconception\": true, \"hint\": \"Force per kilogram is the field strength. Ask how far the satellite is from the Earth's centre, not from the ground.\", \"steps\": [{\"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"3.58e7 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_geo\"}], \"answer_unit\": \"N/kg\"}"
+    }
+   },
+   {
+    "id": "chatcmpl-tool-a97058cbb6ec739b",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"rank\", \"prompt\": \"Four identical 800 kg weather satellites are placed at different distances from the Earth. Rank the pull of the Earth on them from largest to smallest. The Earth has mass 5.97 × 10²⁴ kg and radius 6370 km.\", \"concepts\": [\"gravity at satellite height\", \"inverse-square weakening with distance from the centre\"], \"why\": \"The pull weakens with the square of the distance from the Earth's centre: 9.81 N/kg on the pad, 8.69 N/kg at 400 km, 1.49 N/kg at 10 000 km and 0.224 N/kg at 35 800 km. Being in space does not switch gravity off, and the satellite at 400 km still feels almost nine tenths of its ground pull.\", \"misconception\": true, \"hint\": \"Compare distances measured from the Earth's centre.\", \"items\": [{\"label\": \"Orbiting 35 800 km above the ground\", \"steps\": [{\"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"3.58e7 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_a\"}]}, {\"label\": \"Resting on a launch pad at the ground\", \"steps\": [{\"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"0 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_b\"}]}, {\"label\": \"Orbiting 10 000 km above the ground\", \"steps\": [{\"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"1.0e7 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_c\"}]}, {\"label\": \"Orbiting 400 km above the ground, at space station height\", \"steps\": [{\"args\": {\"M\": \"5.97e24 kg\", \"R\": \"6.37e6 m\", \"h\": \"4.0e5 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_d\"}]}]}"
+    }
+   }
+  ]
+ }
+}

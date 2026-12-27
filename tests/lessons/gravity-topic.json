@@ -1,0 +1,1939 @@
+{
+ "version": 1,
+ "id": "test-gravity-topic",
+ "createdAt": 1766700000000,
+ "source": {
+  "kind": "topic"
+ },
+ "plan": {
+  "title": "Weight and g: on the surface and at altitude",
+  "area": "gravity",
+  "mainIdea": "A planet's gravitational field strength g = GM/r² is measured from the planet's centre, so as you climb the pull per kilogram gets weaker but never drops to zero. Weight is just W = mg at whatever height you are.",
+  "needs": [
+   "Gravitational force between two masses",
+   "Inverse square law",
+   "Weight as a force in newtons",
+   "Radius and mass of a planet"
+  ],
+  "ideas": [
+   "Gravitational field strength",
+   "Weight",
+   "Inverse square law",
+   "Distance from centre",
+   "Surface gravity",
+   "Free fall"
+  ],
+  "equations": [
+   {
+    "equation": "g = G*M/r^2",
+    "units": {
+     "g": "N/kg",
+     "M": "kg",
+     "r": "m"
+    }
+   },
+   {
+    "equation": "W = m*g",
+    "units": {
+     "W": "N",
+     "m": "kg",
+     "g": "N/kg"
+    }
+   },
+   {
+    "equation": "g_h = G*M/(R+h)^2",
+    "units": {
+     "g_h": "N/kg",
+     "M": "kg",
+     "R": "m",
+     "h": "m"
+    }
+   }
+  ],
+  "misconception": {
+   "wrong": "Gravity only reaches as far as the air does, so once you are above the atmosphere (in a plane, on a high mountain, or in orbit) there is no gravity pulling on you and you are weightless.",
+   "right": "Gravity extends from the planet's centre outwards forever, weakening as 1/r². Astronauts float because they and the station fall together, not because Earth stops pulling on them."
+  },
+  "situation": "A friend tells you that astronauts on the space station float because they are above the atmosphere, where Earth's gravity has ended. You are also asked whether you would weigh exactly the same on top of a 9 km mountain as at sea level. Predict first: at the height of the space station, is the pull of gravity on an astronaut zero, a small fraction of the surface value, or nearly the full surface value?",
+  "functions": [
+   "gravity.field",
+   "gravity.fieldAtAltitude",
+   "gravity.surfaceRatio",
+   "gravity.weight",
+   "gravity.fieldFromForce"
+  ],
+  "templates": [
+   "climb"
+  ],
+  "notCovered": [],
+  "level": "senior high school"
+ },
+ "status": "calculated",
+ "open": {
+  "question": "oq1",
+  "view": "ov1",
+  "explanation": {
+   "plain": "Earth pulls on everything from its centre, not from the edge of the air. The station at 400 km is a short step when Earth's own radius is 6380 km. Raise the object in the scene and you see the field strength ease down from 9.80 N/kg at the ground to 8.68 N/kg at the station, still 88.5% of the ground value. So a 70 kg astronaut is pulled with 686 N at the ground and 607 N up there. Astronauts float because they and the station are falling around Earth side by side, not because the pull has stopped. On top of a 9 km mountain the field is 9.77 N/kg, 99.7% of the ground value, and a 70 kg climber is pulled with 684 N instead of 686 N. Even 40000 km out, the field is still 1.89% of the ground value.",
+   "course": "Gravitational field strength comes from the whole of the planet's mass, measured from its centre: $g = \\frac{GM}{r^2}$, so the relevant distance at height $h$ is $r = R + h$, giving $g_h = \\frac{GM}{(R+h)^2}$. For Earth, $g = 9.80$ N/kg at the surface and $g_h = 8.68$ N/kg at $h = 400$ km, a fraction $\\left(\\frac{R}{R+h}\\right)^2 = 0.885$ of the surface value. Weight is $W = mg$ at whatever height you are: a 70 kg astronaut has $W = 686$ N on the ground and $W = 607$ N on the station, so the weight drops to the same 88.5% of its surface value. At the top of a 9 km mountain $g_h = 9.77$ N/kg, fraction 0.997, and $W = 684$ N for the same 70 kg, a change far too small to notice. The field falls as $1/r^2$ without ever reaching zero: at 40000 km it is 1.89% of its surface value.",
+   "deeper": "Write the field at height $h$ in terms of the surface field: $g_h = \\frac{GM}{(R+h)^2} = g_0\\left(\\frac{R}{R+h}\\right)^2 = \\frac{g_0}{(1+h/R)^2}$. The squared ratio $(R/(R+h))^2$ is what is plotted as the percentage compared with the ground. For small $h/R$ the binomial expansion gives $g_h \\approx g_0\\left(1 - 2h/R\\right)$, a fractional loss of roughly $2h/R$: that is why 9 km changes the field only from 100% to 99.7%, while the same 400 km is worth 11.5%. The formula needs $r$ measured from the centre, so using $r = h$ is the big error at orbital heights. As $h \\to \\infty$, $g \\to 0$ but stays positive at every finite $h$; the field is never zero. The $1/r^2$ law describes the outside of a spherically symmetric mass; inside a uniform sphere the field instead falls linearly towards the centre, so the model breaks down there. The apparent weightlessness of orbit is not a local gravity effect at all: the station and its crew share the same acceleration, so their free-fall motion produces no supporting force and a scale reads zero."
+  },
+  "students": [
+   {
+    "name": "Priya",
+    "picks": "v8.68",
+    "says": "The station is 400 km up, but Earth's radius is 6380 km, so from the centre it is barely any further away. The pull per kilogram drops only from 9.80 to about 8.7. Where the air stops does not decide how far the pull reaches."
+   },
+   {
+    "name": "Tomás",
+    "picks": "v0",
+    "says": "The station is out past the top of the air, with nothing left for Earth to pull on. That is why the astronauts drift around inside with no weight at all, so the pull per kilogram up there has to be zero."
+   }
+  ]
+ },
+ "model": {
+  "wrongIdea": "Earth's gravity only reaches as far as the air. Once you are above the atmosphere, at the height of a plane or a space station, Earth stops pulling on you and you are weightless. On top of a high mountain the pull is a little weaker, but the drop would be noticeable because you have climbed a long way.",
+  "contradiction": "At the station's height of 400 km, well above the top of the air, the pull per kilogram is 8.68 N/kg: 88.5% of the 9.80 N/kg at the ground. A 70 kg astronaut is still pulled with 607 N, and Earth's pull at that height is what holds the station on its curved path. The station is 6780 km from Earth's centre against 6380 km at the ground, so it has moved only a little further out.",
+  "contradictionQuestion": "mq1",
+  "model": {
+   "plain": "Every kilogram of you is pulled towards Earth's centre, and that pull never switches off. What changes is how far you are from the centre: doubling that distance cuts the pull per kilogram to a quarter of what it was. The station at 400 km is only a small step further from the centre than you are on the ground, so an astronaut there is pulled with 88.5% of the ground pull, not with none. The top of the air is a fact about air, not about gravity. A 70 kg astronaut weighs 686 N on the ground and 607 N in the station; on a 9 km summit the same person weighs 684 N, a change of under one per cent. Astronauts float because they and the station are both falling towards Earth at the same rate, so nothing inside the station presses on them, not because Earth has let go.",
+   "course": "The gravitational field strength of a planet at distance r from its centre is $g = \\frac{GM}{r^2}$, in N/kg, where G = 6.67×10⁻¹¹ N m² kg⁻² and M is the planet's mass in kg. At a height h above the surface, r = R + h, so $g_h = \\frac{GM}{(R+h)^2}$, and the fraction of the surface value is $\\left(\\frac{R}{R+h}\\right)^2$. For Earth, R = 6.38×10⁶ m and M = 5.98×10²⁴ kg give 9.80 N/kg at the ground, 8.68 N/kg at 400 km and 4.90 N/kg at 2643 km. Weight is the force of that pull on an object of mass m, $W = mg$, in newtons, directed towards the centre: 70 kg weighs 686 N at the ground, 607 N at 400 km and 684 N on a 9 km summit. g is a property of the place, not of the object; W depends on both. Because h is measured from the surface while r is measured from the centre, a tall mountain barely changes r, while the height of the air is irrelevant to the formula.",
+   "deeper": "The 1/r² form comes from Newton's law of gravitation, $F = \\frac{GMm}{r^2}$, divided by m to give the field. It follows from the influence spreading over a sphere of area 4πr². Outside a spherically symmetric body the whole mass acts as if concentrated at the centre (shell theorem), which is why r must be measured from the centre and never from the surface. Limiting cases: h = 0 gives back GM/R²; for h much smaller than R, (R/(R+h))² ≈ 1 − 2h/R, so a 9 km summit keeps 0.997 of the surface field; letting h grow makes g fall towards 0 but never equal to 0, so no height is a boundary. The model breaks down inside the planet, where only the mass within radius r counts and g falls back towards zero at the centre; it also ignores Earth's rotation, which lowers the effective g at the equator. Near a black hole or at extreme precision, general relativity replaces the flat-space 1/r² field. For satellites the acceleration towards the centre is exactly g at that radius, so the station's free fall is driven by the very field said to be absent: the crew float because they share that acceleration, not because it is zero."
+  },
+  "diagram": "mv2",
+  "graph": "mv3",
+  "activity": "mq2",
+  "experiment": "mq3",
+  "equation": {
+   "text": "g = G*M/r^2",
+   "latex": "g = \\frac{G M}{r^{2}}",
+   "symbols": [
+    {
+     "symbol": "g",
+     "meaning": "gravitational field strength at that distance, the pull per kilogram",
+     "unit": "N/kg",
+     "latex": "g"
+    },
+    {
+     "symbol": "G",
+     "meaning": "gravitational constant, 6.67×10⁻¹¹",
+     "unit": "N m^2/kg^2",
+     "latex": "G"
+    },
+    {
+     "symbol": "M",
+     "meaning": "mass of the planet",
+     "unit": "kg",
+     "latex": "M"
+    },
+    {
+     "symbol": "r",
+     "meaning": "distance from the planet's centre (radius plus height); weight is W = m*g",
+     "unit": "m",
+     "latex": "r"
+    }
+   ]
+  }
+ },
+ "practice": {
+  "worked": "pq1",
+  "whys": [
+   {
+    "step": 0,
+    "ask": "Why is Earth's radius added to the 600 km height before squaring?",
+    "answer": "The field is measured from the centre of the planet, so the distance is the radius plus the height above the ground."
+   },
+   {
+    "step": 1,
+    "ask": "Why do we multiply the field strength by the 65 kg mass?",
+    "answer": "Weight is the pull of gravity on a mass, W = m*g, and it is measured in newtons."
+   }
+  ],
+  "faded": "pq2",
+  "full": "pq3",
+  "extra": "pq4",
+  "transfer": "pq5"
+ },
+ "checks": {
+  "precheck": [
+   "cq1",
+   "cq11",
+   "cq2"
+  ],
+  "warmup": [
+   "cq12",
+   "cq4"
+  ],
+  "exit": [
+   "cq7",
+   "cq5"
+  ],
+  "later": [
+   "cq8",
+   "cq9"
+  ],
+  "refreshers": [
+   "scientific notation",
+   "ratios"
+  ]
+ },
+ "views": {
+  "ov1": {
+   "kind": "sim",
+   "id": "ov1",
+   "template": "climb",
+   "settings": {
+    "h": 400,
+    "m": 70,
+    "planet": 0
+   },
+   "controls": [
+    "h",
+    "m"
+   ],
+   "show": [
+    "forces",
+    "field",
+    "air"
+   ],
+   "readouts": [
+    "g",
+    "ratio",
+    "W"
+   ],
+   "ask": "Start at the ground and raise the object past the top of the air, then far higher. Watch the field strength, the percentage of the ground value, and the pull on the object: how does the pull change as you climb, and does it ever reach zero?"
+  },
+  "mv1": {
+   "kind": "sim",
+   "id": "mv1",
+   "template": "climb",
+   "settings": {
+    "h": 0,
+    "m": 70,
+    "planet": 0
+   },
+   "controls": [
+    "h",
+    "m",
+    "planet"
+   ],
+   "show": [
+    "forces",
+    "field",
+    "air"
+   ],
+   "readouts": [
+    "g",
+    "ratio",
+    "W"
+   ],
+   "ask": "Raise the mass past the top of the air and watch the field arrows, the field strength and the pull on the object. Does the pull ever reach zero?"
+  },
+  "mv2": {
+   "kind": "still",
+   "id": "mv2",
+   "template": "climb",
+   "settings": {
+    "h": 400,
+    "m": 70,
+    "planet": 0
+   },
+   "show": [
+    "forces",
+    "field",
+    "air"
+   ],
+   "ask": "The 70 kg astronaut is drawn at the height of the station, well above the top of the air. The field arrows still point towards Earth's centre. What does that say about the pull on the astronaut at that height?"
+  },
+  "mv3": {
+   "kind": "graph",
+   "id": "mv3",
+   "fn": "gravity.fieldAtAltitude",
+   "x": "h",
+   "from": 0,
+   "to": 20000000,
+   "args": {
+    "M": "5.98e24 kg",
+    "R": "6.38e6 m"
+   },
+   "sliders": [
+    "M"
+   ],
+   "ask": "Sketch how the pull per kilogram changes as the height above Earth grows. Does the curve reach the bottom axis at the height where the air ends?"
+  },
+  "mv5": {
+   "kind": "experiment",
+   "id": "mv5",
+   "template": "climb",
+   "settings": {
+    "h": 9000,
+    "m": 50,
+    "planet": 0
+   },
+   "change": [
+    "m"
+   ],
+   "measure": "W",
+   "hidden": "h",
+   "spread": 0.01,
+   "ask": "The object is held at a secret height above Earth. Change the mass, record the pull on the object each time, and work out the pull per kilogram at that height."
+  }
+ },
+ "questions": {
+  "oq1": {
+   "id": "oq1",
+   "spec": {
+    "type": "value",
+    "prompt": "Your cousin swears that astronauts on the space station float because they are above the air, where Earth's pull has run out. The station circles about 400 km above the ground. Earth's radius is 6380 km and its mass is 5.98×10²⁴ kg. Pick the pull of gravity on each kilogram of an astronaut at that height.",
+    "concepts": [
+     "Gravitational field strength",
+     "Distance from centre",
+     "Inverse square law"
+    ],
+    "why": "The pull is measured from Earth's centre, so at the station the distance is 6380 km plus 400 km. Squaring that distance leaves 8.68 N/kg, which is 88.5% of the ground value of 9.80 N/kg. The pull is weaker but nowhere near zero, and the air has nothing to do with where it ends.",
+    "view": "ov1",
+    "misconception": true,
+    "steps": [
+     {
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "4.0e5 m"
+      }
+     }
+    ],
+    "wrong": [
+     "0 N/kg",
+     "1.0 N/kg",
+     "4.3 N/kg"
+    ],
+    "answer_unit": "N/kg",
+    "tempting": "0 N/kg"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v0",
+      "text": "0 N/kg"
+     },
+     {
+      "key": "v1",
+      "text": "1.0 N/kg"
+     },
+     {
+      "key": "v4.3",
+      "text": "4.3 N/kg"
+     },
+     {
+      "key": "v8.68",
+      "text": "8.7 N/kg"
+     }
+    ],
+    "correct": "v8.68",
+    "temptingKey": "v0",
+    "answer": "8.68 N/kg"
+   }
+  },
+  "pq1": {
+   "id": "pq1",
+   "spec": {
+    "type": "calculate",
+    "prompt": "A survey satellite circles Earth 600 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6.38×10⁶ m. An engineer of mass 65 kg rides inside it. Work out the pull of gravity on her at that height. Give your answer in newtons.",
+    "concepts": [
+     "Gravitational field strength",
+     "Distance from centre",
+     "Weight"
+    ],
+    "why": "The field is measured from Earth's centre, so the distance is the radius plus the 600 km height, giving 8.19 N/kg. Multiplying by her 65 kg gives a pull of 532 N, so gravity at that height is far from gone.",
+    "steps": [
+     {
+      "id": "g",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "600e3 m"
+      }
+     },
+     {
+      "id": "W",
+      "fn": "gravity.weight",
+      "args": {
+       "m": "65 kg",
+       "g": "$g"
+      }
+     }
+    ],
+    "answer_unit": "N"
+   },
+   "solved": {
+    "answer": "532 N",
+    "work": [
+     {
+      "idea": "Distance is measured from the centre of the body, so add its radius to the height.",
+      "symbolic": "g = G*M/(R+h)^2",
+      "filled": "g = (6.67e-11 N*m^2/kg^2) * (5.98e24 kg) / ((6.38e6 m) + (600e3 m))^2",
+      "result": "g = 8.19 N/kg",
+      "latex": "g = \\frac{G M}{\\left(R + h\\right)^{2}}",
+      "filledLatex": "g = \\frac{\\left(6.67 \\times 10^{-11}\\,\\mathrm{N{\\cdot}m^{2}/kg^{2}}\\right) \\allowbreak \\left(5.98 \\times 10^{24}\\,\\mathrm{kg}\\right)}{\\left(\\left(6.38 \\times 10^{6}\\,\\mathrm{m}\\right) + \\left(600 \\times 10^{3}\\,\\mathrm{m}\\right)\\right)^{2}}",
+      "resultLatex": "g = 8.19\\,\\mathrm{N/kg}"
+     },
+     {
+      "idea": "The field strength says how many newtons act on each kilogram, so multiply it by the mass.",
+      "symbolic": "Fg = m*g",
+      "filled": "Fg = (65 kg) * (8.187 N/kg)",
+      "result": "Fg = 532 N",
+      "latex": "F_{g} = m g",
+      "filledLatex": "F_{g} = \\left(65\\,\\mathrm{kg}\\right) \\allowbreak \\left(8.187\\,\\mathrm{N/kg}\\right)",
+      "resultLatex": "F_{g} = 532\\,\\mathrm{N}"
+     }
+    ]
+   }
+  },
+  "pq2": {
+   "id": "pq2",
+   "spec": {
+    "type": "calculate",
+    "prompt": "A Mars orbiter flies 200 km above the Martian surface. Mars has mass 6.42×10²³ kg and radius 3.39×10⁶ m. A 25 kg camera package is bolted to the orbiter. Find the pull of gravity on the camera package. Give your answer in newtons. The final step is left for you.",
+    "concepts": [
+     "Gravitational field strength",
+     "Distance from centre",
+     "Weight"
+    ],
+    "why": "The field 200 km above Mars is 3.32 N/kg, found from Mars's mass and the distance from its centre. The pull on the 25 kg package is then its mass times that field.",
+    "steps": [
+     {
+      "id": "g",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "6.42e23 kg",
+       "R": "3.39e6 m",
+       "h": "200e3 m"
+      }
+     },
+     {
+      "id": "W",
+      "fn": "gravity.weight",
+      "args": {
+       "m": "25 kg",
+       "g": "$g"
+      }
+     }
+    ],
+    "answer_unit": "N"
+   },
+   "solved": {
+    "answer": "83.1 N",
+    "work": [
+     {
+      "idea": "Distance is measured from the centre of the body, so add its radius to the height.",
+      "symbolic": "g = G*M/(R+h)^2",
+      "filled": "g = (6.67e-11 N*m^2/kg^2) * (6.42e23 kg) / ((3.39e6 m) + (200e3 m))^2",
+      "result": "g = 3.32 N/kg",
+      "latex": "g = \\frac{G M}{\\left(R + h\\right)^{2}}",
+      "filledLatex": "g = \\frac{\\left(6.67 \\times 10^{-11}\\,\\mathrm{N{\\cdot}m^{2}/kg^{2}}\\right) \\allowbreak \\left(6.42 \\times 10^{23}\\,\\mathrm{kg}\\right)}{\\left(\\left(3.39 \\times 10^{6}\\,\\mathrm{m}\\right) + \\left(200 \\times 10^{3}\\,\\mathrm{m}\\right)\\right)^{2}}",
+      "resultLatex": "g = 3.32\\,\\mathrm{N/kg}"
+     },
+     {
+      "idea": "The field strength says how many newtons act on each kilogram, so multiply it by the mass.",
+      "symbolic": "Fg = m*g",
+      "filled": "Fg = (25 kg) * (3.323 N/kg)",
+      "result": "Fg = 83.1 N",
+      "latex": "F_{g} = m g",
+      "filledLatex": "F_{g} = \\left(25\\,\\mathrm{kg}\\right) \\allowbreak \\left(3.323\\,\\mathrm{N/kg}\\right)",
+      "resultLatex": "F_{g} = 83.1\\,\\mathrm{N}"
+     }
+    ]
+   }
+  },
+  "pq3": {
+   "id": "pq3",
+   "spec": {
+    "type": "calculate",
+    "prompt": "A television satellite of mass 2500 kg sits in a geostationary orbit, 35 800 km above Earth's surface. Earth's mass is 5.98×10²⁴ kg and its radius is 6.38×10⁶ m. Find the pull of gravity on the satellite there. Give your answer in newtons.",
+    "concepts": [
+     "Gravitational field strength",
+     "Inverse square law",
+     "Weight"
+    ],
+    "why": "At 35 800 km above the ground the field has dropped to 0.224 N/kg, about a fortieth of its surface value, but it is not zero. Times 2500 kg that is still a pull of 560 N.",
+    "steps": [
+     {
+      "id": "g",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "3.58e7 m"
+      }
+     },
+     {
+      "id": "W",
+      "fn": "gravity.weight",
+      "args": {
+       "m": "2500 kg",
+       "g": "$g"
+      }
+     }
+    ],
+    "answer_unit": "N"
+   },
+   "solved": {
+    "answer": "560 N",
+    "work": [
+     {
+      "idea": "Distance is measured from the centre of the body, so add its radius to the height.",
+      "symbolic": "g = G*M/(R+h)^2",
+      "filled": "g = (6.67e-11 N*m^2/kg^2) * (5.98e24 kg) / ((6.38e6 m) + (3.58e7 m))^2",
+      "result": "g = 0.224 N/kg",
+      "latex": "g = \\frac{G M}{\\left(R + h\\right)^{2}}",
+      "filledLatex": "g = \\frac{\\left(6.67 \\times 10^{-11}\\,\\mathrm{N{\\cdot}m^{2}/kg^{2}}\\right) \\allowbreak \\left(5.98 \\times 10^{24}\\,\\mathrm{kg}\\right)}{\\left(\\left(6.38 \\times 10^{6}\\,\\mathrm{m}\\right) + \\left(3.58 \\times 10^{7}\\,\\mathrm{m}\\right)\\right)^{2}}",
+      "resultLatex": "g = 0.224\\,\\mathrm{N/kg}"
+     },
+     {
+      "idea": "The field strength says how many newtons act on each kilogram, so multiply it by the mass.",
+      "symbolic": "Fg = m*g",
+      "filled": "Fg = (2500 kg) * (0.2242 N/kg)",
+      "result": "Fg = 560 N",
+      "latex": "F_{g} = m g",
+      "filledLatex": "F_{g} = \\left(2500\\,\\mathrm{kg}\\right) \\allowbreak \\left(0.2242\\,\\mathrm{N/kg}\\right)",
+      "resultLatex": "F_{g} = 560\\,\\mathrm{N}"
+     }
+    ]
+   }
+  },
+  "pq4": {
+   "id": "pq4",
+   "spec": {
+    "type": "compare",
+    "prompt": "Two astronauts each of mass 70 kg are above the air: one is on the space station 400 km above the ground, the other is on a high satellite 2000 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6.38×10⁶ m. Compare the pull of gravity on the astronaut on the space station with the pull on the astronaut on the high satellite.",
+    "concepts": [
+     "Gravitational field strength",
+     "Inverse square law",
+     "Distance from centre"
+    ],
+    "why": "Both astronauts are well above the air, yet Earth still pulls on each of them. The space station astronaut is closer to Earth's centre, so the field there is 8.68 N/kg against 5.68 N/kg, giving 607 N against 398 N.",
+    "misconception": true,
+    "a": [
+     {
+      "id": "ga",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "400e3 m"
+      }
+     },
+     {
+      "id": "Wa",
+      "fn": "gravity.weight",
+      "args": {
+       "m": "70 kg",
+       "g": "$ga"
+      }
+     }
+    ],
+    "b": [
+     {
+      "id": "gb",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "2000e3 m"
+      }
+     },
+     {
+      "id": "Wb",
+      "fn": "gravity.weight",
+      "args": {
+       "m": "70 kg",
+       "g": "$gb"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "The pull on the space station astronaut is larger",
+     "same": "The two pulls are equal in size",
+     "b_bigger": "The pull on the high satellite astronaut is larger"
+    },
+    "tempting": "same"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "The pull on the space station astronaut is larger"
+     },
+     {
+      "key": "same",
+      "text": "The two pulls are equal in size"
+     },
+     {
+      "key": "b_bigger",
+      "text": "The pull on the high satellite astronaut is larger"
+     }
+    ],
+    "correct": "a_bigger",
+    "temptingKey": "same",
+    "answer": "607 N and 398 N"
+   }
+  },
+  "pq5": {
+   "id": "pq5",
+   "spec": {
+    "type": "calculate",
+    "prompt": "A weather balloon carries a 4.0 kg instrument package up to 30 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6.38×10⁶ m. On its way up the balloon drifts sideways at 8 m/s. Work out the pull of gravity on the package at 30 km. Give your answer in newtons.",
+    "concepts": [
+     "Gravitational field strength",
+     "Distance from centre",
+     "Weight"
+    ],
+    "why": "The sideways drift plays no part: the pull of gravity depends on the package's mass and the field at that height. At 30 km the field is 9.71 N/kg, so the pull is 38.8 N, only a little less than at sea level.",
+    "steps": [
+     {
+      "id": "g",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "30e3 m"
+      }
+     },
+     {
+      "id": "W",
+      "fn": "gravity.weight",
+      "args": {
+       "m": "4.0 kg",
+       "g": "$g"
+      }
+     }
+    ],
+    "answer_unit": "N",
+    "extra_info": "The 8 m/s sideways drift of the balloon."
+   },
+   "solved": {
+    "answer": "38.8 N",
+    "work": [
+     {
+      "idea": "Distance is measured from the centre of the body, so add its radius to the height.",
+      "symbolic": "g = G*M/(R+h)^2",
+      "filled": "g = (6.67e-11 N*m^2/kg^2) * (5.98e24 kg) / ((6.38e6 m) + (30e3 m))^2",
+      "result": "g = 9.71 N/kg",
+      "latex": "g = \\frac{G M}{\\left(R + h\\right)^{2}}",
+      "filledLatex": "g = \\frac{\\left(6.67 \\times 10^{-11}\\,\\mathrm{N{\\cdot}m^{2}/kg^{2}}\\right) \\allowbreak \\left(5.98 \\times 10^{24}\\,\\mathrm{kg}\\right)}{\\left(\\left(6.38 \\times 10^{6}\\,\\mathrm{m}\\right) + \\left(30 \\times 10^{3}\\,\\mathrm{m}\\right)\\right)^{2}}",
+      "resultLatex": "g = 9.71\\,\\mathrm{N/kg}"
+     },
+     {
+      "idea": "The field strength says how many newtons act on each kilogram, so multiply it by the mass.",
+      "symbolic": "Fg = m*g",
+      "filled": "Fg = (4.0 kg) * (9.708 N/kg)",
+      "result": "Fg = 38.8 N",
+      "latex": "F_{g} = m g",
+      "filledLatex": "F_{g} = \\left(4.0\\,\\mathrm{kg}\\right) \\allowbreak \\left(9.708\\,\\mathrm{N/kg}\\right)",
+      "resultLatex": "F_{g} = 38.8\\,\\mathrm{N}"
+     }
+    ]
+   }
+  },
+  "cq1": {
+   "id": "cq1",
+   "spec": {
+    "type": "value",
+    "prompt": "Earth's mass is 5.98×10²⁴ kg and its radius is 6380 km. Pick the pull of gravity on each kilogram of a crate sitting on the ground.",
+    "concepts": [
+     "Gravitational field strength",
+     "Surface gravity"
+    ],
+    "why": "At the ground the distance from Earth's centre is the radius, so g = GM/R² comes to 9.80 N/kg.",
+    "steps": [
+     {
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "0 m"
+      }
+     }
+    ],
+    "wrong": [
+     "24.7 N/kg",
+     "4.90 N/kg",
+     "98.0 N/kg"
+    ],
+    "answer_unit": "N/kg"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v4.9",
+      "text": "4.9 N/kg"
+     },
+     {
+      "key": "v9.8",
+      "text": "9.8 N/kg"
+     },
+     {
+      "key": "v24.7",
+      "text": "25 N/kg"
+     },
+     {
+      "key": "v98",
+      "text": "98 N/kg"
+     }
+    ],
+    "correct": "v9.8",
+    "answer": "9.80 N/kg"
+   }
+  },
+  "cq2": {
+   "id": "cq2",
+   "spec": {
+    "type": "value",
+    "prompt": "A weather satellite circles Earth 1000 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6380 km. Pick the pull of gravity on each kilogram of the satellite at that height.",
+    "concepts": [
+     "Gravitational field strength",
+     "Distance from centre"
+    ],
+    "why": "At 1000 km the satellite is still well within Earth's pull: the field there is 7.32 N/kg. Going up weakens the pull, it does not end it.",
+    "misconception": true,
+    "steps": [
+     {
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "1.0e6 m"
+      }
+     }
+    ],
+    "wrong": [
+     "0 N/kg",
+     "3.6 N/kg",
+     "14.6 N/kg"
+    ],
+    "answer_unit": "N/kg",
+    "tempting": "0 N/kg"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v0",
+      "text": "0 N/kg"
+     },
+     {
+      "key": "v3.6",
+      "text": "3.6 N/kg"
+     },
+     {
+      "key": "v7.32",
+      "text": "7.3 N/kg"
+     },
+     {
+      "key": "v14.6",
+      "text": "15 N/kg"
+     }
+    ],
+    "correct": "v7.32",
+    "temptingKey": "v0",
+    "answer": "7.32 N/kg"
+   }
+  },
+  "cq4": {
+   "id": "cq4",
+   "spec": {
+    "type": "value",
+    "prompt": "A box of tools has a mass of 6 kg. It rests on the floor of a training room on another world, where the pull of gravity on each kilogram is 3.7 N/kg. Pick the weight of the box.",
+    "concepts": [
+     "Weight"
+    ],
+    "why": "Weight is mass times the pull per kilogram: 6 kg × 3.7 N/kg gives 22.2 N, a force measured in newtons.",
+    "steps": [
+     {
+      "fn": "gravity.weight",
+      "args": {
+       "m": "6 kg",
+       "g": "3.7 N/kg"
+      }
+     }
+    ],
+    "wrong": [
+     "1.6 N",
+     "9.7 N",
+     "60 N"
+    ],
+    "answer_unit": "N"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v1.6",
+      "text": "1.6 N"
+     },
+     {
+      "key": "v9.7",
+      "text": "9.7 N"
+     },
+     {
+      "key": "v22.2",
+      "text": "22 N"
+     },
+     {
+      "key": "v60",
+      "text": "60 N"
+     }
+    ],
+    "correct": "v22.2",
+    "answer": "22.2 N"
+   }
+  },
+  "cq5": {
+   "id": "cq5",
+   "spec": {
+    "type": "compare",
+    "prompt": "Ravi has a mass of 70 kg. Compare the pull of gravity on him standing on the ground (a) with the pull of gravity on him in a capsule 400 km above the ground (b). Earth's mass is 5.98×10²⁴ kg and its radius is 6380 km.",
+    "concepts": [
+     "Weight",
+     "Gravitational field strength",
+     "Distance from centre"
+    ],
+    "why": "On the ground the pull on Ravi is 686 N. At 400 km it is 607 N, weaker but still close to his ground weight.",
+    "a": [
+     {
+      "id": "g0",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "0 m"
+      }
+     },
+     {
+      "fn": "gravity.weight",
+      "args": {
+       "m": "70 kg",
+       "g": "$g0"
+      }
+     }
+    ],
+    "b": [
+     {
+      "id": "g1",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "4.0e5 m"
+      }
+     },
+     {
+      "fn": "gravity.weight",
+      "args": {
+       "m": "70 kg",
+       "g": "$g1"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "Ravi is pulled harder on the ground.",
+     "same": "The pull on Ravi is the same in both places.",
+     "b_bigger": "Ravi is pulled harder in the capsule."
+    }
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "Ravi is pulled harder on the ground."
+     },
+     {
+      "key": "same",
+      "text": "The pull on Ravi is the same in both places."
+     },
+     {
+      "key": "b_bigger",
+      "text": "Ravi is pulled harder in the capsule."
+     }
+    ],
+    "correct": "a_bigger",
+    "answer": "686 N and 607 N"
+   }
+  },
+  "cq7": {
+   "id": "cq7",
+   "spec": {
+    "type": "value",
+    "prompt": "A navigation satellite circles Earth 20200 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6380 km. Pick the pull of gravity on each kilogram of the satellite at that height.",
+    "concepts": [
+     "Gravitational field strength",
+     "Inverse square law"
+    ],
+    "why": "The pull has weakened a great deal at 20200 km but has not reached zero: it is 0.565 N/kg there, and that pull is what holds the satellite in its orbit.",
+    "misconception": true,
+    "steps": [
+     {
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "2.02e7 m"
+      }
+     }
+    ],
+    "wrong": [
+     "0 N/kg",
+     "9.8 N/kg",
+     "2.3 N/kg"
+    ],
+    "answer_unit": "N/kg",
+    "tempting": "0 N/kg"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v0",
+      "text": "0 N/kg"
+     },
+     {
+      "key": "v0.565",
+      "text": "0.56 N/kg"
+     },
+     {
+      "key": "v2.3",
+      "text": "2.3 N/kg"
+     },
+     {
+      "key": "v9.8",
+      "text": "9.8 N/kg"
+     }
+    ],
+    "correct": "v0.565",
+    "temptingKey": "v0",
+    "answer": "0.565 N/kg"
+   }
+  },
+  "cq8": {
+   "id": "cq8",
+   "spec": {
+    "type": "value",
+    "prompt": "A television satellite circles Earth at a height of 36000 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6380 km. Pick the pull of gravity on each kilogram of the satellite at that height.",
+    "concepts": [
+     "Gravitational field strength",
+     "Inverse square law"
+    ],
+    "why": "Well above the air, Earth still pulls with 0.222 N/kg on the satellite. That small pull is exactly what keeps it circling Earth once a day.",
+    "misconception": true,
+    "steps": [
+     {
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "3.6e7 m"
+      }
+     }
+    ],
+    "wrong": [
+     "0 N/kg",
+     "4.9 N/kg",
+     "1.1 N/kg"
+    ],
+    "answer_unit": "N/kg",
+    "tempting": "0 N/kg"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "v0",
+      "text": "0 N/kg"
+     },
+     {
+      "key": "v0.222",
+      "text": "0.22 N/kg"
+     },
+     {
+      "key": "v1.1",
+      "text": "1.1 N/kg"
+     },
+     {
+      "key": "v4.9",
+      "text": "4.9 N/kg"
+     }
+    ],
+    "correct": "v0.222",
+    "temptingKey": "v0",
+    "answer": "0.222 N/kg"
+   }
+  },
+  "cq9": {
+   "id": "cq9",
+   "spec": {
+    "type": "compare",
+    "prompt": "Two small satellites circle Earth: the low satellite is 350 km above the ground and the high satellite is 1400 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6380 km. Compare the pull of gravity on each kilogram of the low satellite (a) with the pull of gravity on each kilogram of the high satellite (b).",
+    "concepts": [
+     "Gravitational field strength",
+     "Inverse square law",
+     "Distance from centre"
+    ],
+    "why": "The low satellite feels 8.81 N/kg and the high one 6.59 N/kg. Both are real pulls; climbing higher weakens the field without removing it.",
+    "a": [
+     {
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "3.5e5 m"
+      }
+     }
+    ],
+    "b": [
+     {
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "1.4e6 m"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "The low satellite is pulled harder on each kilogram.",
+     "same": "Both satellites are pulled equally on each kilogram.",
+     "b_bigger": "The high satellite is pulled harder on each kilogram."
+    },
+    "tempting": "same"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "The low satellite is pulled harder on each kilogram."
+     },
+     {
+      "key": "same",
+      "text": "Both satellites are pulled equally on each kilogram."
+     },
+     {
+      "key": "b_bigger",
+      "text": "The high satellite is pulled harder on each kilogram."
+     }
+    ],
+    "correct": "a_bigger",
+    "temptingKey": "same",
+    "answer": "8.81 N/kg and 6.59 N/kg"
+   }
+  },
+  "cq11": {
+   "id": "cq11",
+   "spec": {
+    "type": "compare",
+    "prompt": "A sack of seed has a mass of 65 kg. One day it sits on the ground at sea level; later it is loaded onto a spacecraft and carried 2000 km above the ground. Earth's mass is 5.98×10²⁴ kg and its radius is 6380 km. Compare the weight of the sack on the ground (a) with the weight of the sack at 2000 km up (b).",
+    "concepts": [
+     "Weight",
+     "Gravitational field strength",
+     "Distance from centre"
+    ],
+    "why": "The sack weighs 637 N on the ground and 369 N at 2000 km up. Lifting it higher weakens its weight, but a strong pull is still there.",
+    "a": [
+     {
+      "id": "g0",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "0 m"
+      }
+     },
+     {
+      "fn": "gravity.weight",
+      "args": {
+       "m": "65 kg",
+       "g": "$g0"
+      }
+     }
+    ],
+    "b": [
+     {
+      "id": "g1",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "2.0e6 m"
+      }
+     },
+     {
+      "fn": "gravity.weight",
+      "args": {
+       "m": "65 kg",
+       "g": "$g1"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "The sack weighs more on the ground.",
+     "same": "The two sacks weigh the same.",
+     "b_bigger": "The sack weighs more at 2000 km up."
+    }
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "The sack weighs more on the ground."
+     },
+     {
+      "key": "same",
+      "text": "The two sacks weigh the same."
+     },
+     {
+      "key": "b_bigger",
+      "text": "The sack weighs more at 2000 km up."
+     }
+    ],
+    "correct": "a_bigger",
+    "answer": "637 N and 369 N"
+   }
+  },
+  "cq12": {
+   "id": "cq12",
+   "spec": {
+    "type": "change",
+    "prompt": "Two iron balls, one of 3 kg and one of 4 kg, sit with their centres 2 m apart. Samir moves them until their centres are 6 m apart. By what factor does the gravitational force between the balls change?",
+    "concepts": [
+     "Inverse square law"
+    ],
+    "why": "The gravitational force falls as 1/r², so making the distance three times larger leaves a much weaker force between the same two balls.",
+    "before": [
+     {
+      "fn": "gravity.force",
+      "args": {
+       "m1": "3 kg",
+       "m2": "4 kg",
+       "r": "2 m"
+      }
+     }
+    ],
+    "after": [
+     {
+      "fn": "gravity.force",
+      "args": {
+       "m1": "3 kg",
+       "m2": "4 kg",
+       "r": "6 m"
+      }
+     }
+    ],
+    "quantity": "the gravitational force between the balls"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "x0.111",
+      "text": "The gravitational force between the balls drops to a ninth"
+     },
+     {
+      "key": "x0.333",
+      "text": "The gravitational force between the balls drops to a third"
+     },
+     {
+      "key": "x1",
+      "text": "The gravitational force between the balls stays the same"
+     },
+     {
+      "key": "x9",
+      "text": "The gravitational force between the balls becomes 9 times as large"
+     }
+    ],
+    "correct": "x0.111",
+    "answer": "2.00×10⁻¹⁰ N to 2.22×10⁻¹¹ N"
+   }
+  },
+  "mq1": {
+   "id": "mq1",
+   "spec": {
+    "type": "compare",
+    "prompt": "Two astronauts, each of mass 70 kg. Nadia is inside a station circling 400 km above Earth's surface. Tomas is standing on the Moon's surface. Earth: mass 5.98×10²⁴ kg, radius 6380 km. Moon: mass 7.35×10²² kg, radius 1740 km. Compare the pull of gravity on Nadia with the pull of gravity on Tomas.",
+    "concepts": [
+     "Gravitational field strength",
+     "Distance from centre",
+     "Weight"
+    ],
+    "why": "The station is 400 km above the ground, but that is measured from the surface, so the field there is $g = GM/(R+h)^2 = 8.68$ N/kg and Nadia weighs 607 N. The Moon's field at its surface is 1.62 N/kg, giving Tomas 113 N. Being above the air does not switch gravity off: Nadia is still only a small way from Earth's centre.",
+    "view": "mv1",
+    "misconception": true,
+    "hint": "Measure the distance from the centre of each world out to the astronaut, not from the surface.",
+    "a": [
+     {
+      "id": "gN",
+      "fn": "gravity.fieldAtAltitude",
+      "args": {
+       "M": "5.98e24 kg",
+       "R": "6.38e6 m",
+       "h": "4.0e5 m"
+      }
+     },
+     {
+      "id": "WN",
+      "fn": "gravity.weight",
+      "args": {
+       "m": "70 kg",
+       "g": "$gN"
+      }
+     }
+    ],
+    "b": [
+     {
+      "id": "gT",
+      "fn": "gravity.field",
+      "args": {
+       "M": "7.35e22 kg",
+       "r": "1.74e6 m"
+      }
+     },
+     {
+      "id": "WT",
+      "fn": "gravity.weight",
+      "args": {
+       "m": "70 kg",
+       "g": "$gT"
+      }
+     }
+    ],
+    "options": {
+     "a_bigger": "Nadia is pulled harder than Tomas.",
+     "same": "They are pulled equally hard.",
+     "b_bigger": "Tomas is pulled harder than Nadia, because Nadia is above the air and so has no gravity acting on her."
+    },
+    "tempting": "b_bigger"
+   },
+   "solved": {
+    "options": [
+     {
+      "key": "a_bigger",
+      "text": "Nadia is pulled harder than Tomas."
+     },
+     {
+      "key": "same",
+      "text": "They are pulled equally hard."
+     },
+     {
+      "key": "b_bigger",
+      "text": "Tomas is pulled harder than Nadia, because Nadia is above the air and so has no gravity acting on her."
+     }
+    ],
+    "correct": "a_bigger",
+    "temptingKey": "b_bigger",
+    "answer": "607 N and 113 N"
+   }
+  },
+  "mq2": {
+   "id": "mq2",
+   "spec": {
+    "type": "set",
+    "prompt": "Using the height control, move the 70 kg object until the pull per kilogram there has dropped to half of what it is on the ground. Check the reading for \"Compared with the ground\".",
+    "concepts": [
+     "Gravitational field strength",
+     "Distance from centre",
+     "Inverse square law"
+    ],
+    "why": "To halve the field you must increase the distance from Earth's centre by a factor of the square root of two. Half the surface value, 4.90 N/kg, comes at a height of about 2643 km, far above the top of the air, so the field is still half strength long after the air has ended.",
+    "view": "mv1",
+    "controls": [
+     "h"
+    ],
+    "readout": "ratio",
+    "goal": "50 %"
+   },
+   "solved": {
+    "goal": {
+     "readout": "ratio",
+     "value": 0.5,
+     "tolerance": 0.015,
+     "example": {
+      "h": 2640,
+      "m": 70,
+      "planet": 0
+     }
+    },
+    "answer": "Height above the ground: 2640 km"
+   }
+  },
+  "mq3": {
+   "id": "mq3",
+   "spec": {
+    "type": "measure",
+    "prompt": "The object in the experiment is held at a secret height above Earth's surface. Change the mass and record the pull on the object at each setting. Work out the pull per kilogram at that height, then use the mass and radius of Earth (5.98×10²⁴ kg and 6380 km) to find the height. Give your answer in km.",
+    "concepts": [
+     "Gravitational field strength",
+     "Weight",
+     "Distance from centre"
+    ],
+    "why": "Pull divided by mass gives 1.69 N/kg at every setting, so the field there is 1.69 N/kg whatever the object weighs. Solving $g = GM/r^2$ gives a distance of 15380 km from Earth's centre, and taking off the 6380 km radius leaves 9000 km of height. Even there the pull is still 17% of its value at the ground.",
+    "view": "mv5",
+    "misconception": true,
+    "hint": "First find the pull per kilogram, then turn that field strength back into a distance from Earth's centre. Do not forget the radius."
+   },
+   "solved": {
+    "hidden": {
+     "param": "h",
+     "value": 9000000,
+     "unit": "km"
+    },
+    "answer": "9000 km"
+   }
+  }
+ },
+ "calcs": [
+  [
+   {
+    "id": "g0",
+    "fn": "gravity.field",
+    "args": {
+     "M": "5.98e24 kg",
+     "r": "6.38e6 m"
+    }
+   },
+   {
+    "id": "giss",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "4.0e5 m"
+    }
+   },
+   {
+    "id": "ratio_iss",
+    "fn": "gravity.surfaceRatio",
+    "args": {
+     "R": "6.38e6 m",
+     "h": "4.0e5 m"
+    }
+   },
+   {
+    "id": "W0",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$g0"
+    }
+   },
+   {
+    "id": "Wiss",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$giss"
+    }
+   }
+  ],
+  [
+   {
+    "id": "ratio9",
+    "fn": "gravity.surfaceRatio",
+    "args": {
+     "R": "6.38e6 m",
+     "h": "9000 m"
+    }
+   },
+   {
+    "id": "g9",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "9000 m"
+    }
+   },
+   {
+    "id": "W9",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$g9"
+    }
+   },
+   {
+    "id": "ratio_far",
+    "fn": "gravity.surfaceRatio",
+    "args": {
+     "R": "6.38e6 m",
+     "h": "40000 km"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g600",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "600e3 m"
+    }
+   },
+   {
+    "id": "W600",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "65 kg",
+     "g": "$g600"
+    }
+   }
+  ],
+  [
+   {
+    "id": "gMars",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "6.42e23 kg",
+     "R": "3.39e6 m",
+     "h": "200e3 m"
+    }
+   },
+   {
+    "id": "WMars",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "25 kg",
+     "g": "$gMars"
+    }
+   }
+  ],
+  [
+   {
+    "id": "gGeo",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "3.58e7 m"
+    }
+   },
+   {
+    "id": "WGeo",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "2500 kg",
+     "g": "$gGeo"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g400",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "400e3 m"
+    }
+   },
+   {
+    "id": "W400",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$g400"
+    }
+   },
+   {
+    "id": "g2000",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "2000e3 m"
+    }
+   },
+   {
+    "id": "W2000",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$g2000"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g30",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "30e3 m"
+    }
+   },
+   {
+    "id": "W30",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "4.0 kg",
+     "g": "$g30"
+    }
+   }
+  ],
+  [
+   {
+    "id": "gsurf",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "0 m"
+    }
+   },
+   {
+    "id": "wsea",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "65 kg",
+     "g": "$gsurf"
+    }
+   },
+   {
+    "id": "gmt",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "9000 m"
+    }
+   },
+   {
+    "id": "wmt",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "65 kg",
+     "g": "$gmt"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g400",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "4.0e5 m"
+    }
+   },
+   {
+    "id": "g1000",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "1.0e6 m"
+    }
+   },
+   {
+    "id": "g20200",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "2.02e7 m"
+    }
+   },
+   {
+    "id": "g36000",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "3.6e7 m"
+    }
+   }
+  ],
+  [
+   {
+    "id": "F1",
+    "fn": "gravity.force",
+    "args": {
+     "m1": "3 kg",
+     "m2": "4 kg",
+     "r": "2 m"
+    }
+   },
+   {
+    "id": "F2",
+    "fn": "gravity.force",
+    "args": {
+     "m1": "3 kg",
+     "m2": "4 kg",
+     "r": "6 m"
+    }
+   },
+   {
+    "id": "W6",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "6 kg",
+     "g": "3.7 N/kg"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g400",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "4.0e5 m"
+    }
+   },
+   {
+    "id": "W400",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$g400"
+    }
+   },
+   {
+    "id": "Wsea70",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "9.8 N/kg"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g350",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "3.5e5 m"
+    }
+   },
+   {
+    "id": "g1400",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "1.4e6 m"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g_surface",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "0 m"
+    }
+   },
+   {
+    "id": "g_iss",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "4.0e5 m"
+    }
+   },
+   {
+    "id": "ratio_iss",
+    "fn": "gravity.surfaceRatio",
+    "args": {
+     "R": "6.38e6 m",
+     "h": "4.0e5 m"
+    }
+   },
+   {
+    "id": "W_iss",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$g_iss"
+    }
+   },
+   {
+    "id": "W_surf",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$g_surface"
+    }
+   },
+   {
+    "id": "g_mountain",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "9000 m"
+    }
+   },
+   {
+    "id": "ratio_mountain",
+    "fn": "gravity.surfaceRatio",
+    "args": {
+     "R": "6.38e6 m",
+     "h": "9000 m"
+    }
+   },
+   {
+    "id": "W_mountain",
+    "fn": "gravity.weight",
+    "args": {
+     "m": "70 kg",
+     "g": "$g_mountain"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g_surface",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "0 m"
+    }
+   },
+   {
+    "id": "g_iss",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "4.0e5 m"
+    }
+   },
+   {
+    "id": "ratio_iss",
+    "fn": "gravity.surfaceRatio",
+    "args": {
+     "R": "6.38e6 m",
+     "h": "4.0e5 m"
+    }
+   },
+   {
+    "id": "W_iss",
+    "fn": "gravity.weight",
+    "args": {
+     "g": "$g_iss",
+     "m": "70 kg"
+    }
+   },
+   {
+    "id": "g_mountain",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "9000 m"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g_mountain",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "9000 m"
+    }
+   },
+   {
+    "id": "W_mountain",
+    "fn": "gravity.weight",
+    "args": {
+     "g": "$g_mountain",
+     "m": "70 kg"
+    }
+   },
+   {
+    "id": "g_moon",
+    "fn": "gravity.field",
+    "args": {
+     "M": "7.35e22 kg",
+     "r": "1.74e6 m"
+    }
+   },
+   {
+    "id": "W_moon",
+    "fn": "gravity.weight",
+    "args": {
+     "g": "$g_moon",
+     "m": "70 kg"
+    }
+   },
+   {
+    "id": "g_gps",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "2.02e7 m"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g_half",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "2.643e6 m"
+    }
+   },
+   {
+    "id": "ratio_half",
+    "fn": "gravity.surfaceRatio",
+    "args": {
+     "R": "6.38e6 m",
+     "h": "2.643e6 m"
+    }
+   }
+  ],
+  [
+   {
+    "id": "g_secret",
+    "fn": "gravity.fieldAtAltitude",
+    "args": {
+     "M": "5.98e24 kg",
+     "R": "6.38e6 m",
+     "h": "9.0e6 m"
+    }
+   },
+   {
+    "id": "ratio_secret",
+    "fn": "gravity.surfaceRatio",
+    "args": {
+     "R": "6.38e6 m",
+     "h": "9.0e6 m"
+    }
+   },
+   {
+    "id": "W_secret",
+    "fn": "gravity.weight",
+    "args": {
+     "g": "$g_secret",
+     "m": "50 kg"
+    }
+   }
+  ]
+ ],
+ "ideas": [
+  {
+   "name": "Gravitational field strength",
+   "aka": [
+    "g",
+    "gravitational field",
+    "pull per kilogram"
+   ],
+   "sentence": "The gravitational field strength g is the pull of gravity on each kilogram at a point, and around a planet g = GM/r².",
+   "area": "gravity",
+   "formula": "g = G*M/r^2"
+  },
+  {
+   "name": "Weight",
+   "aka": [
+    "force of gravity on an object",
+    "W"
+   ],
+   "sentence": "Weight is the gravitational force on an object, W = mg, measured in newtons.",
+   "area": "gravity",
+   "formula": "W = m*g"
+  },
+  {
+   "name": "Distance from the centre",
+   "aka": [
+    "radius from the centre"
+   ],
+   "sentence": "The r in g = GM/r² is measured from the planet's centre, so the height above the ground is added to the radius before squaring.",
+   "area": "gravity"
+  },
+  {
+   "name": "Inverse square law",
+   "aka": [
+    "1/r squared fall-off"
+   ],
+   "sentence": "An inverse square quantity falls to a quarter when the distance from the source doubles, and it never reaches zero.",
+   "area": "gravity"
+  },
+  {
+   "name": "Surface gravity",
+   "aka": [
+    "g at the surface"
+   ],
+   "sentence": "Surface gravity is the value of g at r = R, about 9.8 N/kg on Earth; outside the surface g gets smaller with height.",
+   "area": "gravity",
+   "formula": "g = G*M/R^2"
+  },
+  {
+   "name": "Free fall",
+   "aka": [
+    "weightlessness",
+    "floating"
+   ],
+   "sentence": "In free fall gravity is the only force, so every object falls with the same acceleration g and nothing presses on anything.",
+   "area": "motion"
+  },
+  {
+   "name": "Gravitational force",
+   "aka": [
+    "Newton's law of gravitation",
+    "force between two masses"
+   ],
+   "sentence": "Two masses m₁ and m₂ a distance r apart attract each other with F = G m₁ m₂ / r².",
+   "area": "gravity",
+   "formula": "F = G*m1*m2/r^2"
+  }
+ ],
+ "links": [
+  {
+   "from": "Weight",
+   "to": "Gravitational field strength",
+   "type": "needs",
+   "sentence": "A weight is the mass times the field strength at that spot, W = mg, so an object at height h weighs m times the smaller g at h."
+  },
+  {
+   "from": "Gravitational field strength",
+   "to": "Gravitational force",
+   "type": "needs",
+   "sentence": "Dividing the gravitational force on a test mass by that mass gives g = GM/r², the pull per kilogram at that point."
+  },
+  {
+   "from": "Gravitational field strength",
+   "to": "Inverse square law",
+   "type": "needs",
+   "sentence": "The field of a planet follows the inverse square law in the distance from its centre, so far above the ground g is small but never zero."
+  },
+  {
+   "from": "Gravitational field strength",
+   "to": "Distance from the centre",
+   "type": "needs",
+   "sentence": "In g = GM/(R+h)² the distance is measured from the centre, so the radius is added to the height before squaring."
+  },
+  {
+   "from": "Surface gravity",
+   "to": "Gravitational field strength",
+   "type": "is a case of",
+   "sentence": "Surface gravity is this same field formula used at r = R; at a height h the larger r gives a smaller value."
+  },
+  {
+   "from": "Free fall",
+   "to": "Gravitational field strength",
+   "type": "needs",
+   "sentence": "In free fall everything falls with the local field strength as its acceleration, so a station and its crew fall together and the crew float even though Earth still pulls on them."
+  }
+ ],
+ "handsOn": "pendulum",
+ "reviewNotes": []
+}

@@ -1,0 +1,20 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Shorten the ask to under 300 chars.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-9c325a786c94d909",
+    "type": "function",
+    "function": {
+     "name": "make_interactive",
+     "arguments": "{\"template\": \"refraction\", \"settings\": {\"angle\": 40, \"n1\": 1.33, \"n2\": 1}, \"controls\": [\"angle\", \"n2\"], \"show\": [\"angles\", \"reflected\"], \"readouts\": [\"out\", \"crit\", \"v2\"], \"ask\": \"Water is the top half here and air the bottom half, so the beam crosses downwards. Start at 40° from the normal and watch the ray. Then sweep the angle from the normal up towards 80°: at what angle does the beam stop coming out?\"}"
+    }
+   }
+  ]
+ }
+}

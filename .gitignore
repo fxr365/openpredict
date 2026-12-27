@@ -1,0 +1,16 @@
+node_modules/
+.next*/
+out/
+.env*
+!.env.example
+reference/
+/lessons/
+.data/
+.claude/
+.vercel/
+test-results/
+playwright-report/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+public/pdfjs/

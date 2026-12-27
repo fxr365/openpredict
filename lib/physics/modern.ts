@@ -1,0 +1,131 @@
+import { defineArea } from "./engine";
+import { CONST } from "./constants";
+
+type I = [string, string, number, number];
+const c = CONST.c.value, h = CONST.h.value;
+const f = (label: string): I => [label, "Hz", 1, 1e25];
+const lam: I = ["wavelength", "m", 1e-18, 1e6];
+const v: I = ["speed", "m/s", 0, 2.99999e8];
+
+export const modern = defineArea("modern", {
+  photonEnergy: {
+    title: "Photon energy from frequency",
+    eq: "E = h*f",
+    in: { f: f("frequency") },
+    use: ["h"],
+    out: ["photon energy", "J", "eV"],
+    idea: "Light arrives in packets. Each packet's energy depends on frequency, not on brightness.",
+  },
+  photonEnergyFromWavelength: {
+    title: "Photon energy from wavelength",
+    eq: "E = h*c/lambda",
+    in: { lambda: lam },
+    use: ["h", "c"],
+    out: ["photon energy", "J", "eV"],
+    idea: "Shorter wavelength means higher frequency, so more energy in each photon.",
+    check: ({ lambda }) => h * (c / lambda),
+  },
+  photoelectric: {
+    title: "Greatest kinetic energy of ejected electrons",
+    eq: "Ek = h*f-W",
+    in: { f: f("light frequency"), W: ["work function", "J", 1e-20, 1e-17] },
+    use: ["h"],
+    out: ["greatest kinetic energy", "J", "eV"],
+    signs: ["electrons come out", "no electrons come out, because each photon has too little energy"],
+    idea: "One photon gives its energy to one electron. Some of it pays the cost of leaving the metal.",
+  },
+  thresholdFrequency: {
+    title: "Threshold frequency",
+    eq: "f0 = W/h",
+    in: { W: ["work function", "J", 1e-20, 1e-17] },
+    use: ["h"],
+    out: ["threshold frequency", "Hz"],
+    idea: "Below this frequency a photon can't free an electron, however bright the light is.",
+  },
+  stoppingVoltage: {
+    title: "Stopping voltage",
+    eq: "V0 = (h*f-W)/e",
+    in: { f: f("light frequency"), W: ["work function", "J", 1e-20, 1e-17] },
+    use: ["h", "e"],
+    out: ["stopping voltage", "V"],
+    signs: ["electrons come out and this voltage stops them", "no electrons come out"],
+    idea: "The stopping voltage takes away all the kinetic energy of the fastest electrons.",
+  },
+  photonRate: {
+    title: "Photons emitted each second",
+    eq: "n = P*lambda/(h*c)",
+    in: { P: ["power of the light", "W", 0, 1e12], lambda: lam },
+    use: ["h", "c"],
+    out: ["photons each second", "Hz"],
+    idea: "Divide the energy delivered each second by the energy of one photon.",
+  },
+  photonMomentum: { title: "Photon momentum", eq: "p = h/lambda", in: { lambda: lam }, use: ["h"], out: ["momentum", "kg*m/s"], idea: "Light has no mass but it still carries momentum." },
+  deBroglie: {
+    title: "Wavelength of a moving particle",
+    eq: "lambda = h/(m*v)",
+    in: { m: ["mass", "kg", 1e-31, 1e6], v: ["speed", "m/s", 1e-12, 3e7] },
+    use: ["h"],
+    out: ["wavelength", "m"],
+    idea: "Matter behaves like a wave too. More momentum gives a shorter wavelength.",
+  },
+  massEnergy: { title: "Energy equivalent of a mass", eq: "E = m*c^2", in: { m: ["mass", "kg", 1e-36, 1e31] }, use: ["c"], out: ["energy", "J"], idea: "A small mass is equivalent to a very large energy." },
+  hydrogenLevel: {
+    title: "Energy level of hydrogen",
+    eq: "En = -E1/n^2",
+    in: { E1: ["ionisation energy from the ground state", "J", 2.17e-18, 2.18e-18], n: ["level", "", 1, 100] },
+    out: ["energy of the level", "J", "eV"],
+    idea: "The electron is bound, so its energy is negative. Higher levels are closer together and closer to zero.",
+  },
+  hydrogenPhoton: {
+    title: "Photon energy from a jump between hydrogen levels",
+    eq: "E = E1*(1/n1^2-1/n2^2)",
+    in: { E1: ["ionisation energy from the ground state", "J", 2.17e-18, 2.18e-18], n1: ["lower level", "", 1, 100], n2: ["upper level", "", 1, 100] },
+    out: ["photon energy", "J", "eV"],
+    signs: ["a photon is emitted", "a photon is absorbed"],
+    idea: "The photon carries away exactly the difference between the two levels.",
+  },
+  halfLife: {
+    title: "Amount left after radioactive decay",
+    eq: "N = N0*(1/2)^(t/Th)",
+    in: { N0: ["starting number", "", 1, 1e30], t: ["time", "s", 0, 1e19], Th: ["half-life", "s", 1e-9, 1e19] },
+    out: ["number left", ""],
+    idea: "In each half-life, half of what is left decays. No one can say which nucleus goes next.",
+    slips: [["N = N0*(1-t/(2*Th))", "decay isn't a straight line. The same fraction goes in each half-life"]],
+    check: ({ N0, t, Th }) => N0 * Math.exp((-Math.LN2 * t) / Th),
+  },
+  activity: {
+    title: "Activity of a radioactive sample",
+    eq: "A = ln(2)*N/Th",
+    in: { N: ["number of nuclei", "", 1, 1e30], Th: ["half-life", "s", 1e-9, 1e19] },
+    out: ["activity", "Bq"],
+    idea: "More nuclei or a shorter half-life means more decays each second.",
+  },
+  timeDilation: {
+    title: "Time dilation",
+    eq: "tm = ts/sqrt(1-v^2/c^2)",
+    in: { ts: ["time on the moving clock", "s", 0, 1e19], v },
+    use: ["c"],
+    out: ["time measured by the observer at rest", "s"],
+    idea: "Light has the same speed for everyone, so a moving clock is measured to run slow.",
+    fast: true,
+    check: ({ ts, v }) => ts * Math.cosh(Math.atanh(v / c)),
+  },
+  lengthContraction: {
+    title: "Length contraction",
+    eq: "Lm = Ls*sqrt(1-v^2/c^2)",
+    in: { Ls: ["length measured at rest", "m", 0, 1e22], v },
+    use: ["c"],
+    out: ["length measured when moving", "m"],
+    idea: "A moving object is measured to be shorter along its direction of motion.",
+    fast: true,
+  },
+  relativisticKinetic: {
+    title: "Kinetic energy at high speed",
+    eq: "Ek = m*c^2*(1/sqrt(1-v^2/c^2)-1)",
+    in: { m: ["mass", "kg", 1e-31, 1e9], v },
+    use: ["c"],
+    out: ["kinetic energy", "J"],
+    idea: "Near light speed the energy grows without limit, so nothing with mass can reach it.",
+    fast: true,
+  },
+});

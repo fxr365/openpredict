@@ -1,0 +1,20 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Split into two calls (they're independent? second uses $g_surface from first... so dependent). Do first call with 5 steps, then second.\n\nActually the last three (mountain) can be in second call using g_surface? It uses $g_surface only in first call. Let's do call 1: g_surface, g_iss, ratio_iss, W_iss, g_mountain; call 2: ratio_mountain, W_mountain.\n\nCall 2 depends on g_mountain from call 1, so sequential.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-aac6a21331c16594",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"0 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_surface\"}, {\"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"4.0e5 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_iss\"}, {\"args\": {\"R\": \"6.38e6 m\", \"h\": \"4.0e5 m\"}, \"fn\": \"gravity.surfaceRatio\", \"id\": \"ratio_iss\"}, {\"args\": {\"g\": \"$g_iss\", \"m\": \"70 kg\"}, \"fn\": \"gravity.weight\", \"id\": \"W_iss\"}, {\"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"9000 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_mountain\"}]}"
+    }
+   }
+  ]
+ }
+}

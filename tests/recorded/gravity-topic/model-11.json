@@ -1,0 +1,19 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-b4f3db59dfd8681c",
+    "type": "function",
+    "function": {
+     "name": "ask_question",
+     "arguments": "{\"type\": \"measure\", \"prompt\": \"The object in the experiment is held at a secret height above Earth. Change the mass, record the pull each time, and find the pull of gravity per kilogram at that height. Give your answer in N/kg.\", \"concepts\": [\"Gravitational field strength\", \"Weight\", \"Distance from centre\"], \"why\": \"Dividing the pull by the mass at any setting gives the same value, about 1.69 N/kg, so the pull per kilogram does not depend on the object. That height is 9000 km above the ground, yet the field there is still 17% of its value at the ground, not zero.\", \"view\": \"mv5\", \"misconception\": true, \"hint\": \"The pull on the object is its mass times the pull per kilogram, so divide one by the other.\"}"
+    }
+   }
+  ]
+ }
+}

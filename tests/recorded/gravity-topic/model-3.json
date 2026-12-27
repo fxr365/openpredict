@@ -1,0 +1,20 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Steps are within one call only. Redo without cross-call ids.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-bf504d74266651f2",
+    "type": "function",
+    "function": {
+     "name": "calculate",
+     "arguments": "{\"steps\": [{\"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"9000 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_mountain\"}, {\"args\": {\"g\": \"$g_mountain\", \"m\": \"70 kg\"}, \"fn\": \"gravity.weight\", \"id\": \"W_mountain\"}, {\"args\": {\"M\": \"7.35e22 kg\", \"r\": \"1.74e6 m\"}, \"fn\": \"gravity.field\", \"id\": \"g_moon\"}, {\"args\": {\"g\": \"$g_moon\", \"m\": \"70 kg\"}, \"fn\": \"gravity.weight\", \"id\": \"W_moon\"}, {\"args\": {\"M\": \"5.98e24 kg\", \"R\": \"6.38e6 m\", \"h\": \"2.02e7 m\"}, \"fn\": \"gravity.fieldAtAltitude\", \"id\": \"g_gps\"}]}"
+    }
+   }
+  ]
+ }
+}

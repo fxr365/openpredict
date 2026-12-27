@@ -1,0 +1,162 @@
+import { defineArea } from "./engine";
+import { CONST } from "./constants";
+
+type I = [string, string, number, number];
+const g = CONST.g.value;
+const m = (label = "mass"): I => [label, "kg", 1e-6, 1e9];
+const vel = (label: string): I => [label, "m/s", -1e6, 1e6];
+const speed = (label: string): I => [label, "m/s", 0, 1e6];
+const h: I = ["height", "m", 0, 1e4];
+
+export const energy = defineArea("energy", {
+  kinetic: {
+    title: "Kinetic energy",
+    eq: "Ek = 1/2*m*v^2",
+    in: { m: ["mass", "kg", 1e-31, 1e9], v: ["speed", "m/s", 0, 3e7] },
+    out: ["kinetic energy", "J"],
+    idea: "Kinetic energy grows with the square of speed, so twice the speed means four times the energy.",
+  },
+  gravitational: {
+    title: "Gravitational potential energy near the ground",
+    eq: "Eg = m*g*h",
+    in: { m: m(), h },
+    use: ["g"],
+    out: ["gravitational potential energy", "J"],
+    idea: "Lifting something stores energy equal to its weight times the height.",
+  },
+  elastic: {
+    title: "Energy stored in a spring",
+    eq: "Ee = 1/2*ks*x^2",
+    in: { ks: ["spring constant", "N/m", 1e-3, 1e8], x: ["stretch or squash", "m", 0, 100] },
+    out: ["elastic potential energy", "J"],
+    idea: "The force builds up as the spring stretches, so the energy goes with the square of the stretch.",
+    check: ({ ks, x }) => { const n = 1000, dx = x / n; let w = 0; for (let i = 0; i < n; i++) w += ks * (i + 0.5) * dx * dx; return w; },
+  },
+  work: {
+    title: "Work done by a force",
+    eq: "W = F*d*cos(theta)",
+    in: { F: ["force", "N", 0, 1e9], d: ["distance", "m", 0, 1e8], theta: ["angle between force and motion", "rad", 0, Math.PI] },
+    out: ["work", "J"],
+    signs: ["energy is added", "energy is removed"],
+    idea: "Only the part of the force along the motion does work.",
+  },
+  speedFromHeight: {
+    title: "Speed after dropping through a height without friction",
+    eq: "v = sqrt(v0^2+2*g*h)",
+    in: { v0: speed("starting speed"), h },
+    use: ["g"],
+    out: ["speed", "m/s"],
+    idea: "With no friction, the potential energy lost becomes kinetic energy. The path and the mass don't matter.",
+    check: ({ v0, h }) => { let y = h, vy = -v0; const dt = 1e-4 * Math.max(0.01, Math.sqrt(h)); if (h === 0) return v0; for (;;) { const ny = y + vy * dt - 0.5 * g * dt * dt; const nv = vy - g * dt; if (ny <= 0) return Math.sqrt(vy * vy + 2 * g * y); y = ny; vy = nv; } },
+  },
+  heightFromSpeed: {
+    title: "Height reached from a speed without friction",
+    eq: "h = v^2/(2*g)",
+    in: { v: speed("starting speed") },
+    use: ["g"],
+    out: ["height", "m"],
+    idea: "All the kinetic energy becomes gravitational potential energy at the top.",
+  },
+  heatFromFriction: {
+    title: "Energy lost to friction on a slide",
+    eq: "Eth = m*g*h-1/2*m*v^2",
+    in: { m: m(), h, v: speed("final speed") },
+    use: ["g"],
+    out: ["thermal energy", "J"],
+    idea: "Energy isn't lost. What doesn't appear as kinetic energy has warmed the surfaces.",
+  },
+  stoppingDistance: {
+    title: "Stopping distance from a braking force",
+    eq: "d = m*v^2/(2*F)",
+    in: { m: m(), v: speed("starting speed"), F: ["braking force", "N", 1e-6, 1e9] },
+    out: ["stopping distance", "m"],
+    idea: "The brakes must do work equal to the kinetic energy. Twice the speed needs four times the distance.",
+  },
+  power: {
+    title: "Power from energy and time",
+    eq: "P = E/t",
+    in: { E: ["energy", "J", 0, 1e20], t: ["time", "s", 1e-9, 1e10] },
+    out: ["power", "W"],
+    idea: "Power is how much energy is transferred each second.",
+  },
+  powerFromForce: {
+    title: "Power from force and speed",
+    eq: "P = F*v",
+    in: { F: ["force", "N", 0, 1e9], v: speed("speed") },
+    out: ["power", "W"],
+    idea: "At steady speed, power is the force times the distance covered each second.",
+  },
+  efficiency: {
+    title: "Efficiency",
+    eq: "eff = Eout/Ein",
+    in: { Eout: ["useful energy out", "J", 0, 1e20], Ein: ["energy in", "J", 1e-9, 1e20] },
+    out: ["efficiency", "", "%"],
+    idea: "Efficiency compares the useful energy out with the total energy in.",
+  },
+  momentum: {
+    title: "Momentum",
+    eq: "p = m*v",
+    in: { m: ["mass", "kg", 1e-31, 1e9], v: ["velocity", "m/s", -3e7, 3e7] },
+    out: ["momentum", "kg*m/s"],
+    signs: ["in the positive direction", "in the negative direction"],
+    idea: "Momentum is mass times velocity, so it has a direction.",
+  },
+  impulseForce: {
+    title: "Average force from a change in momentum",
+    eq: "F = m*(v2-v1)/t",
+    in: { m: m(), v2: vel("final velocity"), v1: vel("starting velocity"), t: ["contact time", "s", 1e-6, 1e6] },
+    out: ["average force", "N"],
+    signs: ["in the positive direction", "in the negative direction"],
+    idea: "A longer contact time gives the same change in momentum with a smaller force.",
+    slips: [["F = m*(v2+v1)/t", "keep the direction of each velocity as a sign, then subtract", "sign"]],
+  },
+  stickTogether: {
+    title: "Velocity after two objects stick together",
+    eq: "vf = (m1*v1+m2*v2)/(m1+m2)",
+    in: { m1: m("first mass"), v1: vel("first velocity"), m2: m("second mass"), v2: vel("second velocity") },
+    out: ["shared velocity", "m/s"],
+    signs: ["in the positive direction", "in the negative direction"],
+    idea: "Total momentum is the same before and after, even though some kinetic energy becomes heat.",
+  },
+  elasticFirst: {
+    title: "First object's velocity after an elastic collision",
+    eq: "v1f = ((m1-m2)*v1+2*m2*v2)/(m1+m2)",
+    in: { m1: m("first mass"), m2: m("second mass"), v1: vel("first velocity"), v2: vel("second velocity") },
+    out: ["first velocity after", "m/s"],
+    signs: ["in the positive direction", "in the negative direction"],
+    idea: "In an elastic collision both momentum and kinetic energy are conserved.",
+    check: ({ m1, m2, v1, v2 }) => { const vc = (m1 * v1 + m2 * v2) / (m1 + m2); return 2 * vc - v1; },
+  },
+  elasticSecond: {
+    title: "Second object's velocity after an elastic collision",
+    eq: "v2f = ((m2-m1)*v2+2*m1*v1)/(m1+m2)",
+    in: { m1: m("first mass"), m2: m("second mass"), v1: vel("first velocity"), v2: vel("second velocity") },
+    out: ["second velocity after", "m/s"],
+    signs: ["in the positive direction", "in the negative direction"],
+    idea: "In an elastic collision both momentum and kinetic energy are conserved.",
+    check: ({ m1, m2, v1, v2 }) => { const vc = (m1 * v1 + m2 * v2) / (m1 + m2); return 2 * vc - v2; },
+  },
+  recoil: {
+    title: "Recoil velocity",
+    eq: "v1 = -m2*v2/m1",
+    in: { m2: m("mass of the part pushed away"), v2: vel("its velocity"), m1: m("mass of the part that recoils") },
+    out: ["recoil velocity", "m/s"],
+    signs: ["in the positive direction", "in the negative direction"],
+    idea: "Starting from rest, the total momentum stays zero, so the two parts carry equal and opposite momentum.",
+  },
+  springPeriod: {
+    title: "Period of a mass on a spring",
+    eq: "T = 2*pi*sqrt(m/ks)",
+    in: { m: m(), ks: ["spring constant", "N/m", 1e-3, 1e8] },
+    out: ["period", "s"],
+    idea: "A stiffer spring is quicker and a bigger mass is slower. The size of the swing doesn't matter.",
+  },
+  pendulumPeriod: {
+    title: "Period of a pendulum with small swings",
+    eq: "T = 2*pi*sqrt(L/g)",
+    in: { L: ["length", "m", 1e-3, 1e3] },
+    use: ["g"],
+    out: ["period", "s"],
+    idea: "Only the length and gravity set the period. The mass cancels.",
+  },
+});

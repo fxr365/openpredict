@@ -1,0 +1,19 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-8a1272b96aa25994",
+    "type": "function",
+    "function": {
+     "name": "submit_plan",
+     "arguments": "{\"status\": \"ok\", \"message\": \"A plan for one refraction lesson: learners predict where an underwater beam goes when it leaves the water, then test it in the refraction simulator.\", \"plan\": {\"area\": \"waves\", \"equations\": [{\"equation\": \"n = c / v\", \"units\": {\"c\": \"m/s\", \"n\": \"unitless\", \"v\": \"m/s\"}}, {\"equation\": \"n1 * sin(theta1) = n2 * sin(theta2)\", \"units\": {\"n1\": \"unitless\", \"n2\": \"unitless\", \"theta1\": \"degrees\", \"theta2\": \"degrees\"}}], \"functions\": [\"waves.lightSpeedInMaterial\", \"waves.refraction\", \"waves.criticalAngle\"], \"ideas\": [\"Refraction\", \"Refractive index\", \"Speed of light in a material\", \"Normal line\", \"Angle from the normal\", \"Snell's law\", \"Critical angle\", \"Total internal reflection\"], \"level\": \"senior high school\", \"mainIdea\": \"When light crosses a boundary into a medium where its speed is different, it changes direction at the surface; the size of the bend is set by Snell's law, n1 sin θ1 = n2 sin θ2, with both angles measured from the normal. Slower light bends toward the normal, faster light bends away from it.\", \"misconception\": {\"right\": \"Bending is caused by the change in speed at the boundary. Entering a slower medium (higher n) bends the ray toward the normal; entering a faster medium (lower n) bends it away from the normal, so water to air bends the opposite way to air to water.\", \"wrong\": \"Bending is caused by the material being heavier or denser than the one the light came from, so a beam leaving water into air keeps bending toward the normal just as it did going in.\"}, \"needs\": [\"Light travels in straight lines in one medium\", \"A wave's speed depends on the medium (v = fλ)\", \"How to measure an angle from the normal\", \"Multiplying and dividing, and finding the sine of an angle\"], \"notCovered\": [], \"situation\": \"A lamp on the bottom of a pool shines a narrow beam up so it hits the flat water surface at about 40° from the vertical. Someone who thinks bending always goes toward the normal predicts the beam leaves the surface steeper, closer to vertical. Predict which way it really leaves, and what happens if you tilt the lamp so the beam hits the surface at a much shallower angle.\", \"templates\": [\"refraction\"], \"title\": \"Refraction: bending at a boundary by speed change\"}}"
+    }
+   }
+  ]
+ }
+}

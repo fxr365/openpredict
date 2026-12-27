@@ -1,0 +1,19 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-8413dcf47deb6248",
+    "type": "function",
+    "function": {
+     "name": "finish_part",
+     "arguments": "{\"precheck\":[\"cq1\",\"cq2\",\"cq3\"],\"exit\":[\"cq4\",\"cq5\"],\"later\":[\"cq6\",\"cq7\"],\"refreshers\":[\"scientific notation\",\"ratios\"]}"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: #f6f7fb;
+  --foreground: #161b2c;
+  --card: #ffffff;
+  --card-foreground: #161b2c;
+  --popover: #ffffff;
+  --popover-foreground: #161b2c;
+  --secondary: #eceff8;
+  --secondary-foreground: #161b2c;
+  --muted: #eceff8;
+  --muted-foreground: #56607c;
+  --accent: #eceff8;
+  --accent-foreground: #161b2c;
+  --primary: #6d45d9;
+  --primary-foreground: #ffffff;
+  --destructive: #b3261e;
+  --border: #d8ddeb;
+  --input: #8590ad;
+  --ring: #6d45d9;
+  /* Physics colours: never decoration, always paired with a sign, label or line style. */
+  --positive: #c62f3b;
+  --negative: #2563c9;
+  --prediction: #a35a00;
+  --result: #161b2c;
+  --good: #1a7348;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b1020;
+  --foreground: #eef1fa;
+  --card: #141b2e;
+  --card-foreground: #eef1fa;
+  --popover: #141b2e;
+  --popover-foreground: #eef1fa;
+  --secondary: #1d2640;
+  --secondary-foreground: #eef1fa;
+  --muted: #1d2640;
+  --muted-foreground: #a3aecb;
+  --accent: #1d2640;
+  --accent-foreground: #eef1fa;
+  --primary: #a78bfa;
+  --primary-foreground: #0b1020;
+  --destructive: #ff9b93;
+  --border: #2b3654;
+  --input: #64719a;
+  --ring: #a78bfa;
+  --positive: #ff7a82;
+  --negative: #74a9ff;
+  --prediction: #fbbf4d;
+  --result: #eef1fa;
+  --good: #6fd6a0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-prediction: var(--prediction);
+  --color-good: var(--good);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-padding: 6rem; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-size: 17px; line-height: 1.6; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  h1, h2, h3 { text-wrap: balance; }
+  input[type="radio"] { appearance: none; flex-shrink: 0; border: 1.5px solid var(--input); border-radius: 50%; background: transparent; }
+  input[type="radio"]:checked { border: 5px solid var(--primary); }
+}
+
+@layer utilities {
+  .prose-width { max-width: 66ch; }
+}
+
+/* Outside the layers, because KaTeX's own styles are too and would win over anything inside one. */
+.katex { font-size: 1.12em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+.katex-display > .katex > .katex-html > .katex-base { margin-block: 0.3em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

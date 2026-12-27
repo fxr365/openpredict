@@ -1,0 +1,20 @@
+{
+ "index": 0,
+ "finish_reason": "tool_calls",
+ "logprobs": null,
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "reasoning_content": "Remove that link (or add the idea). I'll drop it.",
+  "tool_calls": [
+   {
+    "id": "chatcmpl-tool-b497a55158cd2dfa",
+    "type": "function",
+    "function": {
+     "name": "update_graph",
+     "arguments": "{\"ideas\": [{\"aka\": [\"g\", \"gravitational field\", \"pull per kilogram\"], \"area\": \"gravity\", \"formula\": \"g = G*M/r^2\", \"name\": \"Gravitational field strength\", \"sentence\": \"The gravitational field strength g is the pull of gravity on each kilogram at a point, and around a planet g = GM/r².\"}, {\"aka\": [\"force of gravity on an object\", \"W\"], \"area\": \"gravity\", \"formula\": \"W = m*g\", \"name\": \"Weight\", \"sentence\": \"Weight is the gravitational force on an object, W = mg, measured in newtons.\"}, {\"aka\": [\"radius from the centre\"], \"area\": \"gravity\", \"name\": \"Distance from the centre\", \"sentence\": \"The r in g = GM/r² is measured from the planet's centre, so the height above the ground is added to the radius before squaring.\"}, {\"aka\": [\"1/r squared fall-off\"], \"area\": \"gravity\", \"name\": \"Inverse square law\", \"sentence\": \"An inverse square quantity falls to a quarter when the distance from the source doubles, and it never reaches zero.\"}, {\"aka\": [\"g at the surface\"], \"area\": \"gravity\", \"formula\": \"g = G*M/R^2\", \"name\": \"Surface gravity\", \"sentence\": \"Surface gravity is the value of g at r = R, about 9.8 N/kg on Earth, and it is the largest value a planet offers.\"}, {\"aka\": [\"weightlessness\", \"floating\"], \"area\": \"motion\", \"name\": \"Free fall\", \"sentence\": \"In free fall gravity is the only force, so every object falls with the same acceleration g and nothing presses on anything.\"}, {\"aka\": [\"Newton's law of gravitation\"], \"area\": \"gravity\", \"formula\": \"F = G*m1*m2/r^2\", \"name\": \"Gravitational force between two masses\", \"sentence\": \"Two masses m₁ and m₂ a distance r apart attract each other with F = G m₁ m₂ / r².\"}], \"links\": [{\"from\": \"Weight\", \"sentence\": \"A weight is the mass times the field strength at that spot, W = mg, so an object at height h weighs m times the smaller g at h.\", \"to\": \"Gravitational field strength\", \"type\": \"needs\"}, {\"from\": \"Gravitational field strength\", \"sentence\": \"Dividing the gravitational force on a test mass by that mass gives g = GM/r², the pull per kilogram at that point.\", \"to\": \"Gravitational force between two masses\", \"type\": \"needs\"}, {\"from\": \"Gravitational field strength\", \"sentence\": \"The field of a planet follows the inverse square law in the distance from its centre, so far above the ground g is small but never zero.\", \"to\": \"Inverse square law\", \"type\": \"needs\"}, {\"from\": \"Gravitational field strength\", \"sentence\": \"In g = GM/(R+h)² the distance is measured from the centre, so the radius is added to the height before squaring.\", \"to\": \"Distance from the centre\", \"type\": \"needs\"}, {\"from\": \"Surface gravity\", \"sentence\": \"Surface gravity is this same field formula used at r = R; at a height h the larger r gives a smaller value.\", \"to\": \"Gravitational field strength\", \"type\": \"is a case of\"}, {\"from\": \"Free fall\", \"sentence\": \"In free fall everything falls with the local field strength as its acceleration, so a station and its crew fall together and the crew float even though Earth still pulls on them.\", \"to\": \"Gravitational field strength\", \"type\": \"needs\"}]}"
+    }
+   }
+  ]
+ }
+}
